@@ -85,6 +85,12 @@ Replace the path with the absolute path to the installed CLI.
 
 On macOS or Linux, run `npm ci --ignore-scripts` and `npm run check` to build, test and verify an offline install.
 
+## Credits
+
+The scrolling lessons draw inspiration from [Code Hike](https://codehike.org/) and [Build your own React](https://pomb.us/build-your-own-react/) by [Rodrigo Pombo](https://github.com/pomber).
+
+We adapted the layout and theme from [Pombo’s site](https://github.com/pomber/site/tree/7b9e039663d908b348d5898d1ccf828d6eca5dbb). The [React](https://react.dev/) viewer uses `Wave` and `BarScroller` from [gatsby-theme-waves](https://github.com/pomber/gatsby-waves), [use-spring](https://github.com/pomber/use-spring) for transitions and [KaTeX](https://katex.org/) for formulas.
+
 ## License
 
 [MIT](./LICENSE). Retain the third-party notices in the package and generated HTML.
