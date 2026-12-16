@@ -1,0 +1,76 @@
+{
+  "name": "@dva89/flare-tutor",
+  "version": "1.0.1-alpha.3",
+  "description": "Turn tutor/1 JSON storyboards into scroll-driven, offline math lessons. Node.js API, CLI and local MCP server.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dante-Vonarmia/flare-tutor.git"
+  },
+  "homepage": "https://github.com/Dante-Vonarmia/flare-tutor#readme",
+  "bugs": {
+    "url": "https://github.com/Dante-Vonarmia/flare-tutor/issues"
+  },
+  "keywords": [
+    "math",
+    "education",
+    "generative-ui",
+    "storyboard",
+    "mcp",
+    "tutor",
+    "scrollytelling"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs"
+    },
+    "./examples/cards.json": "./examples/cards.json",
+    "./examples/triangle.json": "./examples/triangle.json"
+  },
+  "types": "./index.d.ts",
+  "bin": {
+    "flare-tutor": "cli.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "index.d.ts",
+    "cli.mjs",
+    "mcp.mjs",
+    "viewer.css",
+    "viewer.js",
+    "examples/cards.json",
+    "examples/triangle.json",
+    "THIRD_PARTY.txt",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test verify.test.mjs",
+    "check": "npm run build && npm test && node pack-test.mjs",
+    "prepack": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "@emotion/core": "10.3.1",
+    "@mdx-js/react": "1.6.22",
+    "@theme-ui/typography": "0.2.46",
+    "deepmerge": "4.3.1",
+    "esbuild": "0.28.2",
+    "katex": "0.19.1",
+    "parse5": "6.0.1",
+    "react": "16.14.0",
+    "react-dom": "16.14.0",
+    "theme-ui": "0.2.52",
+    "typescript": "5.9.3",
+    "typography-theme-wordpress-2016": "0.16.19",
+    "use-spring": "0.2.4"
+  }
+}

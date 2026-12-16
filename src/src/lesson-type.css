@@ -1,0 +1,29 @@
+/* Imported by math lessons only. Keep the original Wave layout and palette. */
+#root main {
+  --lesson-han: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Songti TC", "SimSun", serif;
+  --lesson-numbers: "KaTeX_Main", "Times New Roman";
+}
+#root main h1, #root main h3 {
+  font-family: var(--lesson-han);
+  line-height: 1.45;
+  font-weight: 600;
+  letter-spacing: .025em;
+}
+#root main p {
+  font-family: var(--lesson-numbers), var(--lesson-han);
+  letter-spacing: .015em;
+  line-height: 1.85;
+  line-break: strict;
+}
+#root main .katex { letter-spacing: normal; }
+#root main .katex .cjk_fallback { font-family: var(--lesson-han); }
+svg[data-scene] text {
+  font-family: var(--lesson-numbers), var(--lesson-han);
+  font-weight: 400;
+  font-synthesis: none;
+  stroke: none;
+}
+svg[data-scene] text[data-variable] {
+  font-family: "KaTeX_Math", var(--lesson-numbers), var(--lesson-han);
+  font-style: italic;
+}

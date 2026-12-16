@@ -1,0 +1,30 @@
+/** @jsx jsx */
+import { jsx, Styled, ThemeProvider } from "theme-ui"
+import ReactDOM from "react-dom"
+import theme from "./theme"
+import Layout from "./layout"
+import ContentWithAside from "./content-with-aside"
+import Body, { post } from "article:body"
+
+ReactDOM.render(
+  <ThemeProvider theme={theme}>
+    <Layout responsive>
+      <main>
+        <ContentWithAside
+          main={
+            <Styled.h1 sx={{ paddingBottom: "80px" }}>{post.title}</Styled.h1>
+          }
+          aside={
+            <Styled.p sx={{ paddingTop: 1 }}>
+              {post.author}
+              <br />
+              <span sx={{ fontSize: 1 }}>{post.date}</span>
+            </Styled.p>
+          }
+        />
+        <Body />
+      </main>
+    </Layout>
+  </ThemeProvider>,
+  document.getElementById("root")
+)

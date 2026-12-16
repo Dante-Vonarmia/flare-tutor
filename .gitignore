@@ -1,0 +1,12 @@
+node_modules/
+artifacts/
+index.mjs
+viewer.css
+viewer.js
+THIRD_PARTY.txt
+*.tgz
+*.html
+*.log
+.env*
+.npmrc
+.DS_Store

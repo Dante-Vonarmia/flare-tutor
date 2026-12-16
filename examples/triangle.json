@@ -1,0 +1,1238 @@
+{
+  "problem": "一个直角三角形的两条直角边分别是 6 厘米和 8 厘米。为什么它的面积等于 24 平方厘米？",
+  "story": {
+    "version": "tutor/1",
+    "layout": "draw",
+    "title": "把两条直角边的长度相乘，算到的是哪一块？",
+    "steps": [
+      {
+        "role": "observe",
+        "cue": "两条直角边分别是 6 厘米和 8 厘米",
+        "reason": "这个三角形的两条直角边互相垂直",
+        "action": "正好能作为长方形的长和宽。",
+        "formula": "8\\,\\mathrm{cm}\\quad 6\\,\\mathrm{cm}",
+        "visual": [
+          {
+            "id": "base",
+            "kind": "line",
+            "x": 120,
+            "y": 184,
+            "x2": 280,
+            "y2": 184,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "left",
+            "kind": "line",
+            "x": 120,
+            "y": 184,
+            "x2": 120,
+            "y2": 64,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "angleA",
+            "kind": "line",
+            "x": 120,
+            "y": 172,
+            "x2": 132,
+            "y2": 172,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "angleB",
+            "kind": "line",
+            "x": 132,
+            "y": 172,
+            "x2": 132,
+            "y2": 184,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "length",
+            "kind": "label",
+            "x": 200,
+            "y": 214,
+            "x2": 0,
+            "y2": 0,
+            "text": "8厘米",
+            "hot": false
+          },
+          {
+            "id": "height",
+            "kind": "label",
+            "x": 64,
+            "y": 124,
+            "x2": 0,
+            "y2": 0,
+            "text": "6厘米",
+            "hot": false
+          }
+        ]
+      },
+      {
+        "role": "observe",
+        "cue": "它的面积",
+        "reason": "把 8 厘米和 6 厘米相乘",
+        "action": "算出的是这个三角形的面积吗？",
+        "formula": "8\\,\\mathrm{cm}\\times 6\\,\\mathrm{cm}\\overset{?}{=}S_{\\text{三角形}}",
+        "visual": [
+          {
+            "id": "slope",
+            "kind": "line",
+            "x": 120,
+            "y": 64,
+            "x2": 280,
+            "y2": 184,
+            "text": "",
+            "hot": false
+          }
+        ]
+      },
+      {
+        "role": "choose",
+        "cue": "直角三角形",
+        "reason": "如果沿着两条直角边补成长方形",
+        "action": "斜边另一侧就多出一个三角形。",
+        "formula": "8\\,\\mathrm{cm}\\times 6\\,\\mathrm{cm}",
+        "visual": [
+          {
+            "id": "top",
+            "kind": "line",
+            "x": 280,
+            "y": 64,
+            "x2": 120,
+            "y2": 64,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "right",
+            "kind": "line",
+            "x": 280,
+            "y": 64,
+            "x2": 280,
+            "y2": 184,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "cornerA",
+            "kind": "line",
+            "x": 280,
+            "y": 76,
+            "x2": 268,
+            "y2": 76,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "cornerB",
+            "kind": "line",
+            "x": 268,
+            "y": 76,
+            "x2": 268,
+            "y2": 64,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "topLength",
+            "kind": "label",
+            "x": 200,
+            "y": 34,
+            "x2": 0,
+            "y2": 0,
+            "text": "8厘米",
+            "hot": true
+          },
+          {
+            "id": "rightHeight",
+            "kind": "label",
+            "x": 336,
+            "y": 124,
+            "x2": 0,
+            "y2": 0,
+            "text": "6厘米",
+            "hot": true
+          }
+        ]
+      },
+      {
+        "role": "choose",
+        "cue": "它的面积",
+        "reason": "边长 1 厘米的方格面积是 1 平方厘米",
+        "action": "整个长方形能容下多少个方格？",
+        "formula": "1\\,\\mathrm{cm}\\times 1\\,\\mathrm{cm}=1\\,\\mathrm{cm}^2",
+        "visual": [
+          {
+            "id": "angleA",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "angleB",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "cornerA",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "cornerB",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "col1",
+            "kind": "line",
+            "x": 140,
+            "y": 184,
+            "x2": 140,
+            "y2": 164,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "row1",
+            "kind": "line",
+            "x": 120,
+            "y": 164,
+            "x2": 140,
+            "y2": 164,
+            "text": "",
+            "hot": true
+          }
+        ]
+      },
+      {
+        "role": "choose",
+        "cue": "两条直角边分别是 6 厘米和 8 厘米",
+        "reason": "每个小方格的边长是 1 厘米",
+        "action": "沿着 8 厘米的边正好排下 8 个。",
+        "formula": "8\\div 1=8",
+        "visual": [
+          {
+            "id": "col1",
+            "kind": "line",
+            "x": 140,
+            "y": 184,
+            "x2": 140,
+            "y2": 164,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "col2",
+            "kind": "line",
+            "x": 160,
+            "y": 184,
+            "x2": 160,
+            "y2": 164,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "col3",
+            "kind": "line",
+            "x": 180,
+            "y": 184,
+            "x2": 180,
+            "y2": 164,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "col4",
+            "kind": "line",
+            "x": 200,
+            "y": 184,
+            "x2": 200,
+            "y2": 164,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "col5",
+            "kind": "line",
+            "x": 220,
+            "y": 184,
+            "x2": 220,
+            "y2": 164,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "col6",
+            "kind": "line",
+            "x": 240,
+            "y": 184,
+            "x2": 240,
+            "y2": 164,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "col7",
+            "kind": "line",
+            "x": 260,
+            "y": 184,
+            "x2": 260,
+            "y2": 164,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "row1",
+            "kind": "line",
+            "x": 120,
+            "y": 164,
+            "x2": 280,
+            "y2": 164,
+            "text": "",
+            "hot": true
+          }
+        ]
+      },
+      {
+        "role": "derive",
+        "cue": "两条直角边分别是 6 厘米和 8 厘米",
+        "reason": "每行有 8 个方格且共有 6 行",
+        "action": "48 平方厘米算的是整个长方形。",
+        "formula": "S_{\\text{长方形}}=8\\times 6=48\\,\\mathrm{cm}^{2}",
+        "visual": [
+          {
+            "id": "col1",
+            "kind": "line",
+            "x": 140,
+            "y": 184,
+            "x2": 140,
+            "y2": 64,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "col2",
+            "kind": "line",
+            "x": 160,
+            "y": 184,
+            "x2": 160,
+            "y2": 64,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "col3",
+            "kind": "line",
+            "x": 180,
+            "y": 184,
+            "x2": 180,
+            "y2": 64,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "col4",
+            "kind": "line",
+            "x": 200,
+            "y": 184,
+            "x2": 200,
+            "y2": 64,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "col5",
+            "kind": "line",
+            "x": 220,
+            "y": 184,
+            "x2": 220,
+            "y2": 64,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "col6",
+            "kind": "line",
+            "x": 240,
+            "y": 184,
+            "x2": 240,
+            "y2": 64,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "col7",
+            "kind": "line",
+            "x": 260,
+            "y": 184,
+            "x2": 260,
+            "y2": 64,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "row1",
+            "kind": "line",
+            "x": 120,
+            "y": 164,
+            "x2": 280,
+            "y2": 164,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "row2",
+            "kind": "line",
+            "x": 120,
+            "y": 144,
+            "x2": 280,
+            "y2": 144,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "row3",
+            "kind": "line",
+            "x": 120,
+            "y": 124,
+            "x2": 280,
+            "y2": 124,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "row4",
+            "kind": "line",
+            "x": 120,
+            "y": 104,
+            "x2": 280,
+            "y2": 104,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "row5",
+            "kind": "line",
+            "x": 120,
+            "y": 84,
+            "x2": 280,
+            "y2": 84,
+            "text": "",
+            "hot": false
+          }
+        ]
+      },
+      {
+        "role": "derive",
+        "cue": "直角三角形",
+        "reason": "要判断斜边两侧的三角形能否重合",
+        "action": "绕哪个点转能让斜边两端互换？",
+        "formula": "\\text{左段长}=\\text{右段长}",
+        "visual": [
+          {
+            "id": "col1",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "col2",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "col3",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "col4",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "col5",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "col6",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "col7",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "row1",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "row2",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "row3",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "row4",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "row5",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "angleA",
+            "kind": "line",
+            "x": 120,
+            "y": 172,
+            "x2": 132,
+            "y2": 172,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "angleB",
+            "kind": "line",
+            "x": 132,
+            "y": 172,
+            "x2": 132,
+            "y2": 184,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "cornerA",
+            "kind": "line",
+            "x": 280,
+            "y": 76,
+            "x2": 268,
+            "y2": 76,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "cornerB",
+            "kind": "line",
+            "x": 268,
+            "y": 76,
+            "x2": 268,
+            "y2": 64,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "middle",
+            "kind": "point",
+            "x": 200,
+            "y": 124,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "markLeft",
+            "kind": "line",
+            "x": 155.5,
+            "y": 100,
+            "x2": 164.5,
+            "y2": 88,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "markRight",
+            "kind": "line",
+            "x": 235.5,
+            "y": 160,
+            "x2": 244.5,
+            "y2": 148,
+            "text": "",
+            "hot": true
+          }
+        ]
+      },
+      {
+        "role": "derive",
+        "cue": "直角三角形",
+        "reason": "斜边中点到两个端点一样远",
+        "action": "绕它转半圈后两个三角形完全重合。",
+        "formula": "S_{\\text{原来}}=S_{\\text{补出}}",
+        "visual": [
+          {
+            "id": "markLeft",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "markRight",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "length",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "topLength",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "otherSlope",
+            "kind": "line",
+            "x": 280,
+            "y": 184,
+            "x2": 120,
+            "y2": 64,
+            "text": "",
+            "hot": true
+          }
+        ],
+        "turn": {
+          "x": 200,
+          "y": 124,
+          "ids": [
+            "base",
+            "left",
+            "slope",
+            "angleA",
+            "angleB"
+          ]
+        }
+      },
+      {
+        "role": "derive",
+        "cue": "它的面积",
+        "reason": "两个三角形能重合就说明面积相等",
+        "action": "每个都占 48 平方厘米的一半。",
+        "formula": "S_{\\text{三角形}}=48\\div 2=24\\,\\mathrm{cm}^{2}",
+        "visual": [
+          {
+            "id": "rightHeight",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "top",
+            "kind": "line",
+            "x": 312,
+            "y": 40,
+            "x2": 152,
+            "y2": 40,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "right",
+            "kind": "line",
+            "x": 312,
+            "y": 40,
+            "x2": 312,
+            "y2": 160,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "cornerA",
+            "kind": "line",
+            "x": 312,
+            "y": 52,
+            "x2": 300,
+            "y2": 52,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "cornerB",
+            "kind": "line",
+            "x": 300,
+            "y": 52,
+            "x2": 300,
+            "y2": 40,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "otherSlope",
+            "kind": "line",
+            "x": 312,
+            "y": 160,
+            "x2": 152,
+            "y2": 40,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "pieceA",
+            "kind": "label",
+            "x": 173,
+            "y": 155,
+            "x2": 0,
+            "y2": 0,
+            "text": "24cm²",
+            "hot": true
+          },
+          {
+            "id": "pieceB",
+            "kind": "label",
+            "x": 259,
+            "y": 69,
+            "x2": 0,
+            "y2": 0,
+            "text": "24cm²",
+            "hot": false
+          }
+        ]
+      },
+      {
+        "role": "check",
+        "cue": "两条直角边分别是 6 厘米和 8 厘米",
+        "reason": "如果保持 8 厘米的底不变",
+        "action": "能把三角形拼成高 3 厘米的长方形吗？",
+        "formula": "6\\,\\mathrm{cm}\\div 2=3\\,\\mathrm{cm}",
+        "visual": [
+          {
+            "id": "top",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "right",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "cornerA",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "cornerB",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "otherSlope",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "pieceA",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "pieceB",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "left",
+            "kind": "line",
+            "x": 120,
+            "y": 184,
+            "x2": 120,
+            "y2": 124,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "upperLeft",
+            "kind": "line",
+            "x": 120,
+            "y": 124,
+            "x2": 120,
+            "y2": 64,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "cutPoint",
+            "kind": "point",
+            "x": 120,
+            "y": 124,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "height",
+            "kind": "label",
+            "x": 64,
+            "y": 154,
+            "x2": 0,
+            "y2": 0,
+            "text": "3厘米",
+            "hot": false
+          },
+          {
+            "id": "upperHeight",
+            "kind": "label",
+            "x": 64,
+            "y": 94,
+            "x2": 0,
+            "y2": 0,
+            "text": "3厘米",
+            "hot": true
+          },
+          {
+            "id": "length",
+            "kind": "label",
+            "x": 200,
+            "y": 214,
+            "x2": 0,
+            "y2": 0,
+            "text": "8厘米",
+            "hot": false
+          }
+        ]
+      },
+      {
+        "role": "check",
+        "cue": "直角三角形",
+        "reason": "连接 6 厘米那条边的中点和斜边中点",
+        "action": "剪开后上下两部分各高 3 厘米。",
+        "formula": "6\\,\\mathrm{cm}=3\\,\\mathrm{cm}+3\\,\\mathrm{cm}",
+        "visual": [
+          {
+            "id": "slope",
+            "kind": "line",
+            "x": 200,
+            "y": 124,
+            "x2": 280,
+            "y2": 184,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "upperSlope",
+            "kind": "line",
+            "x": 120,
+            "y": 64,
+            "x2": 200,
+            "y2": 124,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "cut",
+            "kind": "line",
+            "x": 120,
+            "y": 124,
+            "x2": 200,
+            "y2": 124,
+            "text": "",
+            "hot": true
+          }
+        ]
+      },
+      {
+        "role": "check",
+        "cue": "直角三角形",
+        "reason": "斜边中点到斜边两端一样远",
+        "action": "小三角形绕它转半圈就能补齐长方形。",
+        "formula": "8\\,\\mathrm{cm}\\times 3\\,\\mathrm{cm}",
+        "visual": [
+          {
+            "id": "upperSlope",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "cutPoint",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "upperHeight",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "upperLeft",
+            "kind": "line",
+            "x": 280,
+            "y": 124,
+            "x2": 280,
+            "y2": 184,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "newTop",
+            "kind": "line",
+            "x": 280,
+            "y": 124,
+            "x2": 200,
+            "y2": 124,
+            "text": "",
+            "hot": true
+          },
+          {
+            "id": "rightWidth",
+            "kind": "label",
+            "x": 336,
+            "y": 154,
+            "x2": 0,
+            "y2": 0,
+            "text": "3厘米",
+            "hot": true
+          }
+        ],
+        "turn": {
+          "x": 200,
+          "y": 124,
+          "ids": [
+            "upperLeft",
+            "upperSlope",
+            "cut"
+          ]
+        }
+      },
+      {
+        "role": "check",
+        "cue": "24 平方厘米",
+        "reason": "剪拼前后图形的总面积不变",
+        "action": "原三角形和这个长方形的面积都是 24 平方厘米。",
+        "formula": "8\\,\\mathrm{cm}\\times 3\\,\\mathrm{cm}=24\\,\\mathrm{cm}^{2}",
+        "visual": [
+          {
+            "id": "middle",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "cut",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "newTop",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "angleA",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "angleB",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "slope",
+            "kind": "erase",
+            "x": 0,
+            "y": 0,
+            "x2": 0,
+            "y2": 0,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "col1",
+            "kind": "line",
+            "x": 140,
+            "y": 184,
+            "x2": 140,
+            "y2": 124,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "col2",
+            "kind": "line",
+            "x": 160,
+            "y": 184,
+            "x2": 160,
+            "y2": 124,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "col3",
+            "kind": "line",
+            "x": 180,
+            "y": 184,
+            "x2": 180,
+            "y2": 124,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "col4",
+            "kind": "line",
+            "x": 200,
+            "y": 184,
+            "x2": 200,
+            "y2": 124,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "col5",
+            "kind": "line",
+            "x": 220,
+            "y": 184,
+            "x2": 220,
+            "y2": 124,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "col6",
+            "kind": "line",
+            "x": 240,
+            "y": 184,
+            "x2": 240,
+            "y2": 124,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "col7",
+            "kind": "line",
+            "x": 260,
+            "y": 184,
+            "x2": 260,
+            "y2": 124,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "row1",
+            "kind": "line",
+            "x": 120,
+            "y": 164,
+            "x2": 280,
+            "y2": 164,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "row2",
+            "kind": "line",
+            "x": 120,
+            "y": 144,
+            "x2": 280,
+            "y2": 144,
+            "text": "",
+            "hot": false
+          },
+          {
+            "id": "row3",
+            "kind": "line",
+            "x": 120,
+            "y": 124,
+            "x2": 280,
+            "y2": 124,
+            "text": "",
+            "hot": false
+          }
+        ]
+      }
+    ],
+    "answer": "两个这样的直角三角形正好拼成长 8 厘米、宽 6 厘米的长方形。每个三角形占 48 平方厘米的一半，所以面积是 24 平方厘米。"
+  }
+}

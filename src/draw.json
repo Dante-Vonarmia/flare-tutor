@@ -1,0 +1,192 @@
+{
+  "version": "tutor/1",
+  "prose": "math",
+  "stepText": "sentence",
+  "system": "你是数学老师。只输出符合给定 JSON Schema 的对象。原题另行提供，不复述或改写题干。不输出代码、HTML、样式、旁白或播放器。\n标题指出具体困惑。每步只解释一个值得学生思考的问题。先从题目条件推出关系，再决定怎样配图。换方法、作辅助线或引入新量时，说清上一步还有什么未知、这一步为什么有用。answer 简明回答原题。\n按 observe → choose → derive → check 排列，每类至少一步。observe 找出已知和未知。choose 解释哪个条件决定了方法。derive 用已有关系推出新结论。check 回到原题独立验算。能直接算的就直接算，别为了凑步骤制造错误尝试。\ncue 逐字引用原题中的连续片段。每步 reason 写给学生看的前半句，给出条件、疑问或原理，末尾不放标点。action 沿用旧字段名，只写数学推论或自然引出的下一问，以一个中文句号或问号结束。系统自动补逗号。formula 只写当前一步板书，不带美元符号。行内公式成对使用 $。\n遮住动画，正文仍应讲清在算什么、为什么。镜头、拖动、颜色、分行、条块上下移动等调度仅属于视觉呈现，不能写入标题、reason、action、答案或板书，也不能单独占一个教学步骤。必要的数学构造可写，说明它利用的条件或不变量。例如“平移不改变长度，所以两条垂线段等长”。\n例如 reason 写“实付占原价的 65%”，action 写“剩下的 35% 是哪笔钱？”。图形是否移位由 visual 决定。下一步解释原价与实付的差就是优惠。换一种画法，推理也应成立。\n每个判断只解释一次。首次用陌生原理，先给直观依据。多个图形动作可共同支持一个判断，只在需要理解新关系时停顿。直接计算可以一步完成，验算后就停。\n每个独立条件各用一个 check 检验。例如水平线也能经过切点，仍须检查斜率。普遍结论需要一般理由，单个例子只能帮助理解或推翻命题。\n空间题可用正投影或截面帮助判断。bars 和 draw 只支持二维动作，不添加相机、三维坐标或脚本。不能根据透视图上的长短或角度直接下结论。\nvisual 描述帮助理解本步数学关系的图形变化，避免提前显示结果。只换颜色、透明度或标签会被拒绝。被退回时只修正指出的步骤和直接受影响的步骤。\n共 4 至 64 步。每步 reason 写 4 至 32 字，action 最多 36 字。\nlayout 选 draw。visual 是本步增量动作，画布宽 400 高 248，原点在左上。kind 可为 point、line、arrow、box、circle、label、erase。同一个 id 保留身份和类型，重写坐标可移动。没有写出的对象保持不动。每一步必须新增或移动至少一个实际几何对象。\nx,y 为点、起点、矩形一角或圆心，x2,y2 为终点、矩形对角或圆周点，不需要时填 0。hot 是是否强调。text 只用于 point、label 的短标签，其他填空字符串。擦除已有对象用 erase，坐标填 0。圆及所有点要在画布内。formula 使用单行 LaTeX。符号推导和文字结论仍需人工复核。\n描述转半圈时，必须在该步加入可选字段 turn，形如 {\"x\":200,\"y\":124,\"ids\":[\"base\",\"left\"]}。ids 必须是上一步已有的线段。以 (x,y) 为中心旋转 180 度的每条线，都必须和本步最终画面中一条线段重合。原线保留时会复制一份再旋转，需要移走则用相同 id 指定终态。全程不得出界。",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "version": {
+        "type": "string",
+        "enum": [
+          "tutor/1"
+        ]
+      },
+      "layout": {
+        "type": "string",
+        "enum": [
+          "draw"
+        ]
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 60
+      },
+      "steps": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "role": {
+              "type": "string",
+              "enum": [
+                "observe",
+                "choose",
+                "derive",
+                "check"
+              ]
+            },
+            "cue": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 4,
+              "maxLength": 32,
+              "pattern": "^(?![\\s，,、:：])(?!.*\\.(?![0-9]))[^。！？!?;；\\r\\n\\u2028\\u2029]*[^\\s。！？!?;；，,、:：…]$",
+              "description": "只写给出线索或原理的前半句，去掉末尾标点，系统会补逗号"
+            },
+            "action": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 36,
+              "pattern": "^(?![\\s，,、:：])(?!.*\\.(?![0-9]))[^。！？!?;；\\r\\n\\u2028\\u2029]*[^\\s。！？!?;；，,、:：…][。？]$",
+              "description": "只写数学结论或接着要解决的问题，以一个中文句号或问号结束，画面动作交给 visual"
+            },
+            "formula": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 140
+            },
+            "visual": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24,
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,23}$"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "point",
+                      "line",
+                      "arrow",
+                      "box",
+                      "circle",
+                      "label",
+                      "erase"
+                    ]
+                  },
+                  "x": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 400
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 248
+                  },
+                  "x2": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 400
+                  },
+                  "y2": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 248
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 16
+                  },
+                  "hot": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind",
+                  "x",
+                  "y",
+                  "x2",
+                  "y2",
+                  "text",
+                  "hot"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 32
+            },
+            "turn": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 400
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 248
+                },
+                "ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24,
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,23}$"
+                  },
+                  "minItems": 1,
+                  "maxItems": 8
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "ids"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "role",
+            "cue",
+            "reason",
+            "action",
+            "formula",
+            "visual"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 4,
+        "maxItems": 64
+      },
+      "answer": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 240
+      }
+    },
+    "required": [
+      "version",
+      "layout",
+      "title",
+      "steps",
+      "answer"
+    ],
+    "additionalProperties": false
+  }
+}
