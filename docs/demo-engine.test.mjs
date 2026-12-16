@@ -119,3 +119,20 @@ test('the JSON tab copies the exact importable story for the current problem',as
   assert.equal(storyText('求圆锥的体积。').issue.code,'scope')
   assert.equal(storyText('').issue.code,'source')
 })
+
+test('Pages links track content, preserve anchors and reject missing assets',async()=>{
+  const {assetLinks}=await import('./asset-links.mjs')
+  const external='<a href="https://example.org/?x=1#demo"></a><a href="#create"></a>'
+  const home='<link href="editor.css"><script src="generator.js"></script><a href="lesson.html#q1-s1"></a>'+external
+  const files=new Map([['editor.css','abc'],['generator.js','代码'],['lesson.html','图解']])
+  const before=assetLinks(home,files)
+  assert.match(before,/href="editor\.css\?h=ba7816bf8f01cfea"/)
+  assert.match(before,/src="generator\.js\?h=[a-f0-9]{16}"/)
+  assert.match(before,/href="lesson\.html\?h=[a-f0-9]{16}#q1-s1"/)
+  assert.ok(before.endsWith(external))
+  assert.equal(assetLinks(home,files),before)
+  files.set('editor.css','')
+  assert.equal(assetLinks(home,files),before.replace('ba7816bf8f01cfea','e3b0c44298fc1c14'))
+  files.delete('generator.js')
+  assert.throws(()=>assetLinks(home,files),/Broken link: generator\.js/)
+})

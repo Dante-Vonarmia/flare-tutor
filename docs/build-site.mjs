@@ -1,5 +1,6 @@
 import {mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:fs'
 import {build} from 'esbuild'
+import {assetLinks} from './asset-links.mjs'
 import {buildJosephus,ring} from './josephus.mjs'
 import {renderLesson} from '../index.mjs'
 import {loadViewerAssets} from '../src/viewer-assets.mjs'
@@ -9,7 +10,6 @@ const site='artifacts/pages'
 const files=new Map()
 const home=read('docs/index.html')
 const css=read('docs/editor.css')
-files.set('index.html',home)
 files.set('editor.css',css)
 files.set('cards.svg',read('docs/cards.svg'))
 files.set('josephus.svg',ring(true))
@@ -46,12 +46,10 @@ const offline=home.replace('<body>','<body class="standalone">')
 if(/<(link|img|script|a)\b[^>]* (src|href)=/i.test(offline.split('<script>')[0]) ||
   !offline.includes('<script>') || !offline.includes(css))throw Error('Incomplete offline editor')
 files.set('tutor.html',offline)
+files.set('index.html',assetLinks(home,files))
 
 // Only deploy known files, even on a machine with other local build artifacts.
 mkdirSync(site,{recursive:true})
 for(const name of readdirSync(site))if(!files.has(name))throw Error('Unexpected Pages file: '+name)
-for(const [,url] of home.matchAll(/(?:src|href)="([^"#]+)(?:#[^"]*)?"/g)){
-  if(!url.startsWith('https://')&&!files.has(url))throw Error('Broken link: '+url)
-}
 for(const [file,content] of files)writeFileSync(site+'/'+file,content)
 console.log('Built '+files.size+' public files in '+site)
