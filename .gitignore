@@ -6,6 +6,7 @@ viewer.js
 THIRD_PARTY.txt
 *.tgz
 *.html
+!docs/index.html
 *.log
 .env*
 .npmrc

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FLARE Tutor · 数学例题</title>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0 auto;
+      max-width: 1180px;
+      padding: 0 clamp(22px, 5vw, 64px);
+      background: #faf9f5;
+      color: #202624;
+      font: 16px/1.6 system-ui, sans-serif;
+    }
+    header, nav, h1, .caption, footer { display: flex; align-items: center }
+    header, footer { justify-content: space-between }
+    header { padding: 28px 0; border-bottom: 1px solid #c9cec6 }
+    h1 { margin: 0; gap: 12px; font: bold 30px/1 Georgia, serif; letter-spacing: -1.2px }
+    h1 svg { width: 34px }
+    nav { gap: 24px; font-size: 15px; font-weight: 550 }
+    a { color: inherit; text-decoration: none }
+    a:focus-visible { outline: 3px solid #14855e; outline-offset: 6px }
+    nav a:hover, main a:hover h2 { text-decoration: underline; text-underline-offset: 5px }
+    main {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(28px, 4vw, 52px);
+      margin: clamp(36px, 8vh, 88px) 0;
+    }
+    main svg { display: block; width: 100%; border-radius: 5px }
+    .caption { margin-top: 21px; gap: 12px; color: #49645b; font-size: 14px }
+    .caption::after { content: "↗"; margin-left: auto; font: 24px/1 system-ui }
+    .number { font: italic 21px Georgia, serif }
+    h2 {
+      margin: 10px 0 0;
+      font: 600 clamp(21px, 2.2vw, 28px)/1.5 "Songti SC", "Noto Serif CJK SC", serif;
+      text-wrap: balance;
+    }
+    footer { border-top: 1px solid #c9cec6; padding: 18px 0 32px; color: #59635e; font-size: 14px }
+    @media (max-width: 740px) {
+      header { padding: 22px 0 }
+      h1 { gap: 8px; font-size: 23px }
+      h1 svg { width: 26px }
+      nav { gap: 14px; font-size: 13px }
+      main { grid-template-columns: 1fr; margin: 28px 0; gap: 36px }
+      .caption { margin-top: 14px }
+      h2 { margin-top: 5px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <path fill="#173e34" d="M0 0h36L18 18H0zM0 22h14L0 36z"/>
+        <path fill="#37ac85" d="M22 18 36 4v14z"/>
+      </svg>
+      FLARE Tutor
+    </h1>
+    <nav aria-label="项目链接">
+      <a href="https://www.npmjs.com/package/@dva89/flare-tutor">npm ↗</a>
+      <a href="https://github.com/Dante-Vonarmia/flare-tutor">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main aria-label="数学例题">
+    <a href="triangle.html#q1-s1">
+      <svg viewBox="0 0 500 304" role="img" aria-label="沿对角线分开的两个直角三角形，直角边分别长 6 厘米和 8 厘米">
+        <defs>
+          <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M24 0H0V24" stroke="#fff" stroke-opacity=".11" fill="none"/>
+          </pattern>
+          <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <path d="M0 0V8" stroke="#aaf6d9" stroke-opacity=".65" stroke-width="2"/>
+          </pattern>
+        </defs>
+        <rect width="500" height="304" fill="#1b3432"/>
+        <rect width="500" height="304" fill="url(#grid)"/>
+        <g stroke-linejoin="round" stroke-width="2">
+          <path d="M122 90v144h192z" fill="#aaf6d9" stroke="#aaf6d9"/>
+          <path d="M122 218h16v16" fill="none" stroke="#1b3432"/>
+          <path d="M186 54h192v144z" fill="url(#hatch)" stroke="#aaf6d9"/>
+          <path d="M362 54v16h16" fill="#1b3432" stroke="#aaf6d9"/>
+        </g>
+        <g fill="#e0fff2" font-family="Georgia, serif" font-size="19" text-anchor="middle">
+          <text x="218" y="263">8 cm</text>
+          <text x="85" y="169">6 cm</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="number">01</span> 平面几何</div>
+      <h2>底乘高，为什么还要除以 2？</h2>
+    </a>
+
+    <a href="cards.html#q1-s1">
+      <svg viewBox="0 0 500 304" role="img" aria-label="小林和小悦共有 36 张卡片，小林比小悦多 8 张">
+        <defs>
+          <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+            <circle cx="8" cy="8" r="1" fill="#70572e" opacity=".2"/>
+          </pattern>
+          <pattern id="cards" width="12" height="50" patternUnits="userSpaceOnUse" x="126">
+            <path d="M0 0v50" stroke="#fffcf4" stroke-width="2"/>
+          </pattern>
+        </defs>
+        <rect width="500" height="304" fill="#f3e6cc"/>
+        <rect width="500" height="304" fill="url(#dots)"/>
+        <g fill="#1b554c">
+          <rect x="126" y="100" width="168" height="49" rx="3"/>
+          <rect x="126" y="174" width="168" height="49" rx="3"/>
+        </g>
+        <rect x="294" y="100" width="96" height="49" rx="3" fill="#cf562e"/>
+        <path d="M126 100h264v49H126zM126 174h168v49H126z" fill="url(#cards)"/>
+        <g fill="none" stroke-width="1.5">
+          <path d="M294 91v-9h96v9" stroke="#ae4122"/>
+          <path d="M402 100h8v54l7 7-7 7v55h-8" stroke="#343c35"/>
+        </g>
+        <g font-family="Georgia, Songti SC, serif" font-size="19" text-anchor="middle" fill="#343c35">
+          <text x="84" y="131">小林</text>
+          <text x="84" y="205">小悦</text>
+          <text x="342" y="70" fill="#a73c1b">8 张</text>
+          <text x="450" y="168">36 张</text>
+        </g>
+      </svg>
+      <div class="caption"><span class="number">02</span> 和差问题</div>
+      <h2>小林和小悦各有几张卡片？</h2>
+    </a>
+  </main>
+  <footer>选一道题，上下滚动查看每一步推导。</footer>
+</body>
+</html>

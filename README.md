@@ -9,9 +9,10 @@
 
 <p align="center">Turn a JSON storyboard into a math lesson you can scroll through offline.</p>
 
-[![An 8 × 6 rectangle splits along its diagonal. One triangle rotates onto the other, showing why each covers 24 cm².](./docs/triangle.gif)](./examples/triangle.json)
+[![An 8 × 6 rectangle splits along its diagonal. One triangle rotates onto the other, showing why each covers 24 cm².](./docs/triangle.gif)](https://dante-vonarmia.github.io/flare-tutor/triangle.html#q1-s1)
 
 <p align="center">
+  <a href="https://dante-vonarmia.github.io/flare-tutor/"><strong>Live examples</strong></a> ·
   <a href="./examples/triangle.json">Triangle storyboard</a> ·
   <a href="./examples/cards.json">Bar model</a> ·
   <a href="./index.d.ts">TypeScript API</a> ·
