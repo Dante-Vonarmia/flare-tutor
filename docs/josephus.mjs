@@ -2,18 +2,26 @@ import {dial} from './josephus-dial.mjs'
 import {positionMatrix} from './position-matrix.mjs'
 
 // A seat keeps its original number as the array of remaining seats shrinks.
-export function trace(size,interval){
-  const seats=Array.from({length:size},(_,i)=>i+1)
+export function trace(size,interval,record){
+  const ring=Array.from({length:size},(_,i)=>i+1)
   const rounds=[]
-  let start=0
-  while(seats.length>1){
-    const counted=Array.from({length:interval},(_,i)=>seats[(start+i)%seats.length])
-    const index=(start+interval-1)%seats.length
-    const [out]=seats.splice(index,1)
+  let i=0
+  const snapshot=(line,operand)=>record?.({line,ring:[...ring],i,operand})
+  snapshot('init')
+  while(ring.length>1){
+    const counted=Array.from({length:interval},(_,step)=>ring[(i+step)%ring.length])
+    const start=i
+    i=(i+interval-1)%ring.length
+    snapshot('index',start)
+    const [out]=ring.splice(i,1)
+    // Removing the tail can leave i equal to the new length. The next
+    // modulo wraps it. Do not silently reset i in the code visualization.
+    snapshot('splice',out)
     rounds.push({counted,out})
-    start=index%seats.length
   }
-  return {rounds,survivor:seats[0]}
+  snapshot('condition')
+  snapshot('print')
+  return {rounds,survivor:ring[0]}
 }
 
 // Keep turns unwrapped. In the last round 1 → 4 → 1 travels a full circle.
@@ -27,7 +35,8 @@ export function route(counted,size){
 
 const size=7
 const interval=3
-const {rounds,survivor}=trace(size,interval)
+const frames=[]
+const {rounds,survivor}=trace(size,interval,frame=>frames.push(frame))
 const notes=[
   ['从 1 号开始','顺时针数，第三个人出列。'],
   ['轮到 4 号','3 号出列后，4 号重新从 1 报起。'],
@@ -82,16 +91,17 @@ export function buildJosephus(template){
   const next=old.map(i=>remaining.includes(i)?remaining.indexOf(i):'—')
   const calculations=positions.map((p,i)=>{
     if(!i)return '<span>f(1) = 0</span>'
-    const sum=positions[i-1]+interval
-    const division=sum<i+1 ? `${sum} 小于 ${i+1}，余数仍是 ${p}` :
-      `${sum} 除以 ${i+1}，商 ${Math.floor(sum/(i+1))} 余 ${p}`
+    const answer=i===positions.length-1 ? `<span class="relation">位置 ${p} 对应 ${p+1} 号</span>` : ''
     return `<span hidden>f(${i+1}) = (${positions[i-1]} + ${interval}) mod ${i+1} = ${p}
-      <span class="relation">${division}</span></span>`
+      ${answer}</span>`
   })
   return template.replace('<!-- ring -->',ring(false))
     .replace('<!-- rounds -->',callsFor(rounds,size).map(roundText).join('\n'))
     .replace('<!-- mapping -->',row('座号',old.map(i=>i+1))+row('旧位置',old)+row('新位置',next))
     .replace('<!-- positions -->',positionMatrix(positions))
+    .replace('<!-- frames -->',JSON.stringify(frames))
+    .replace('<!-- indices -->',old.map(i=>`<span>${i}</span>`).join(''))
+    .replace('<!-- items -->',old.map(i=>`<span style="--slot:${i}">${i+1}</span>`).join(''))
     .replace('<!-- calculations -->',calculations.join(''))
     .replaceAll('<!-- survivor -->',String(survivor))
     .replace('<!-- order -->',rounds.map(r=>r.out).join(' → '))

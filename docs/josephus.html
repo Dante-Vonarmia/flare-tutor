@@ -22,7 +22,7 @@
     .brand { font:bold 25px Georgia,serif; letter-spacing:-1px; display:flex; align-items:center; gap:10px; color:white }
     .brand svg { width:25px }
     nav { display:flex; gap:26px }
-    .chapter,#code { display:grid; grid-template-columns:1.18fr 1fr; gap:8%; align-items:start }
+    .chapter { display:grid; grid-template-columns:1.18fr 1fr; gap:8%; align-items:start }
     figure {
       margin:0; position:sticky; top:0; height:100svh; display:flex; flex-direction:column;
       align-items:center; justify-content:center; background:var(--ink); z-index:1;
@@ -46,7 +46,7 @@
     .round,#expand { min-height:87svh; justify-content:start; padding:26px 0 }
     .copy { position:sticky; top:calc(var(--focus) - 76px); width:100% }
     @media screen {
-      #counting .step[data-inactive]:not(:focus-within) > * { opacity:.26 }
+      .step[data-inactive]:not(:focus-within) > * { opacity:.26 }
     }
     /* The dial and screen readers use the same description at every stop. */
     .sequence { position:absolute; width:1px; height:1px; padding:0; margin:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
@@ -54,6 +54,7 @@
     #math .step { min-height:72svh }
     #math #expand { min-height:196svh }
     #math .copy { top:calc(var(--focus) - 135px) }
+    #math p i,#code p code { white-space:nowrap }
     #math h2,#code h2 { font-size:clamp(25px,2.65vw,36px) }
     .math-display { width:100%; text-align:center }
     table { border-collapse:collapse; width:100%; table-layout:fixed; text-align:center; font-variant-numeric:tabular-nums }
@@ -98,16 +99,42 @@
       @keyframes illuminate { from { opacity:.45 } 40% { filter:drop-shadow(0 0 7px white) } }
     }
     [hidden] { display:none!important }
-    .concealed { visibility:hidden }
-    #code { align-items:center; padding:clamp(54px,7vw,100px) 0 }
-    #code p { font-size:17px }
     code { font-family:var(--mono) }
-    pre { margin:0; background:#0d0e11; padding:clamp(14px,2.6vw,36px); font:16px/1.85 var(--mono); overflow:auto; border:1px solid var(--rule); border-radius:4px; color:#c0c2c7 }
-    pre b { color:white }
+    #code figure { min-width:0; --gap:clamp(16px,3.8svh,38px); --cell:clamp(36px,6svh,54px) }
+    #code .step { min-height:64svh }
+    #code .step:has(.copy) { justify-content:start; min-height:97svh; scroll-margin-top:36svh }
+    #code #tail { min-height:158svh }
+    #code #output { min-height:118svh }
+    #code .copy { top:calc(var(--focus) - 100px) }
+    pre {
+      width:100%; margin:0 0 var(--gap); padding:1.1em 0; font:clamp(13px,1.32vw,17px)/1.65 var(--mono);
+      background:#0d0e11; color:#94979e; overflow:auto; border-radius:4px
+    }
+    pre span { display:inline-block; width:100%; padding:0 1.2em; border-left:2px solid transparent }
+    pre .executing { color:white; background:#202226; border-color:#ededf0 }
+    .memory {
+      display:grid; grid-template-columns:12% 1fr; width:100%; align-items:center; row-gap:6px;
+      color:var(--muted); font:14px/1.4 system-ui,sans-serif; text-align:left
+    }
+    #indices,#items { display:flex; position:relative; text-align:center; font-family:var(--mono) }
+    .memory span { width:calc(100% / 7) }
+    #indices .pointed { color:white }
+    #items { height:var(--cell); line-height:var(--cell); font-size:22px; color:#dadbde }
+    #items span {
+      position:absolute; left:0; transform:translateX(calc(var(--slot) * 100%));
+      background:#1b1d21; border-inline:1px solid var(--ink); border-radius:3px
+    }
+    #items .pointed { color:var(--ink); background:#f0f1f3 }
+    #items .deleted { opacity:0; transform:translate(calc(var(--slot) * 100%), -40%) }
+    #evaluation { margin-top:calc(var(--gap) * .7); font:clamp(17px,1.64vw,22px)/1.5 var(--mono); white-space:nowrap }
+    @media(prefers-reduced-motion:no-preference) {
+      #items.animate span { transition:transform .28s .09s ease, opacity .18s, color .16s, background-color .16s }
+      #items.animate .deleted { transition:transform .18s ease-in, opacity .16s }
+      #items.animate.rewind span { transition:transform .25s ease, opacity .13s .22s, color .16s, background-color .16s }
+    }
     @media(max-width:960px) {
       body { width:91%; font-size:17px }
-      .chapter,#code { gap:5% }
-      pre { font-size:14px }
+      .chapter { gap:5% }
     }
     @media(max-width:760px) and (min-height:491px), (max-width:760px) and (orientation:portrait) {
       :root { --focus:73svh; --header:56px }
@@ -119,6 +146,11 @@
       nav a { font-size:13px }
       .chapter { display:block }
       figure,#counting figure { top:0; height:46svh; border-bottom:1px solid var(--rule) }
+      #code .step { min-height:55svh }
+      #code .step:has(.copy) { min-height:80svh; scroll-margin-top:58svh }
+      #code #tail { min-height:140svh }
+      #code #output { min-height:82svh }
+      #code .copy { top:max(47svh,calc(var(--focus) - 96px)) }
       .dial { max-height:46svh }
       .step,#math .step { min-height:56svh; padding:26px 0; scroll-margin-top:46svh }
       #intro { min-height:calc(54svh - var(--header)) }
@@ -134,9 +166,6 @@
       td { font-size:18px }
       th { font-size:14px }
       .equation { margin-top:18px }
-      #code { display:flex; flex-direction:column; gap:24px; align-items:stretch; padding:42px 0 }
-      #code p { font-size:16px }
-      pre { font-size:clamp(12px,3.45vw,15px); order:2 }
       p { max-width:none }
     }
     @media(max-width:365px) {
@@ -164,6 +193,12 @@
       .equation { font-size:18px; margin-top:16px }
     }
     @media(max-width:760px), (max-height:560px) {
+      #code figure { --gap:clamp(6px,1.65svh,15px); --cell:clamp(24px,4.6svh,40px) }
+      pre { font-size:clamp(11px,min(3.65vw,1.95svh),15px); line-height:1.42; padding:.55em 0 }
+      pre span { padding:0 .7em }
+      #evaluation { font-size:clamp(13px,2.1svh,17px) }
+      #items { font-size:clamp(15px,2.3svh,20px) }
+      .memory { font-size:12px; row-gap:3px }
       .position-matrix { --pitch:min(4.1svh,36px); --glyph:min(2.55svh,21px) }
       .position-matrix thead th { font-size:12px; padding:0 0 6px }
       .position-matrix th:last-child { width:19% }
@@ -172,6 +207,13 @@
       .position-matrix tbody tr:last-child > * { padding-bottom:3px }
       #calculation { font-size:clamp(18px,2.8svh,23px); min-height:2.8em; margin-top:1.4svh }
       #calculation .relation { font-size:13px; margin-top:2px }
+    }
+    @media(max-height:490px) and (orientation:landscape) {
+      pre { font-size:clamp(10px,1.77vw,13px) }
+      #code .step { min-height:110svh }
+      #code .step:has(.copy) { min-height:145svh }
+      #code #tail { min-height:205svh }
+      #code .copy { top:10svh }
     }
   </style>
 </head>
@@ -221,83 +263,103 @@
     </figure>
     <article>
       <section class="step" id="origin" data-column="4">
-        <small>数学推导 <span>01 / 06</span></small>
-        <h2>4 号为什么在位置 3？</h2>
-        <p>座号写在椅子上，始终不变。位置只看从起点走了几步。</p>
-        <p>从 1 号出发，到自己不用走，所以起点是位置 0。到 4 号要走三步，所以他在位置 3。</p>
-        <template><span class="relation">从 1 号出发</span><span>1 号 → 2 号 → 3 号 → 4 号</span></template>
-      </section>
-      <section class="step" id="restart" data-column="4">
-        <small>数学推导 <span>02 / 06</span></small>
-        <h2>同一个人，换了位置</h2>
-        <p>第一轮，3 号出列。下一位 4 号先报 1，他就成了新起点。</p>
-        <p>从这里开始，剩下六个人按原来的规则报数。只要知道六人圈里谁留下，就知道原来七人圈里谁留下。</p>
-        <template><span class="relation">4 号成为起点</span><span>旧位置 3 → 新位置 0</span></template>
+        <small>数学推导</small>
+        <h2>先把七人圈缩成六人圈</h2>
+        <p>3 号出列后，从 4 号重新报数。谁能留在这个六人圈里，谁就能留到最后。</p>
+        <p>起点的位置记作 0。换了起点，4 号的座号没变，位置却从 3 变成了 0。</p>
+        <template><span class="relation">4 号成为新起点</span><span>旧位置 3 → 新位置 0</span></template>
       </section>
       <section class="step" id="offset" data-column="5">
-        <small>数学推导 <span>03 / 06</span></small>
-        <h2>怎么换回旧位置？</h2>
-        <p>先从 1 号走到新起点 4 号，已经走了 3 步。再走 1 步，才到 5 号。</p>
-        <p>所以 5 号的新位置是 1，旧位置是 3 加 1。这里多出来的 3，就是两个起点之间的距离。</p>
-        <template><span class="relation">5 号　从新位置换回旧位置</span><span>1 + 3 = 4</span></template>
+        <small>数学推导</small>
+        <h2>为什么要加 3？</h2>
+        <p>从原起点 1 号走到新起点 4 号，要走 3 步。</p>
+        <p>比如 5 号离新起点只有 1 步。从原起点算，就得把前面那 3 步加回来。</p>
+        <template><span class="relation">5 号的新位置 → 旧位置</span><span>1 + 3 = 4</span></template>
       </section>
       <section class="step" id="wrap" data-column="1">
-        <small>数学推导 <span>04 / 06</span></small>
-        <h2>加到 7 怎么办？</h2>
-        <p>从新起点数，1 号在位置 4。加上 3 得到 7，可旧位置只有 0 到 6。</p>
-        <p>原来一圈有 7 人，走满 7 步正好回到位置 0。除以 7 取余，就能去掉走完的整圈。这个运算记作 <i>mod</i>。</p>
-        <template><span class="relation">1 号　绕完一圈，余下 0 步</span><span>(4 + 3) mod 7 = 0</span></template>
-      </section>
-      <section class="step" id="six-to-seven">
-        <small>数学推导 <span>05 / 06</span></small>
-        <h2>把最后留下的人换回来</h2>
-        <p>先不管留下的是谁，把六人圈里最后留下的位置记作 <i>f(6)</i>。在七人圈里，同一个人的位置记作 <i>f(7)</i>。</p>
-        <p>换算方法和刚才一样。把六人圈的位置加 3，再对原来的人数 7 取余。</p>
-        <template><span class="relation">六人圈 → 七人圈</span><i>f(7) = (f(6) + 3) <span>mod</span> 7</i></template>
+        <small>数学推导</small>
+        <h2>为什么还要取余？</h2>
+        <p>1 号的新位置是 4。加 3 得到 7，正好绕完一圈，回到位置 0。</p>
+        <p>除以人数，余数就是走完整圈后多走的步数。取余记作 <i>mod</i>。</p>
+        <template><span class="relation">1 号回到原起点</span><span>(4 + 3) mod 7 = 0</span></template>
       </section>
       <section class="step" id="recurrence">
-        <small>数学推导 <span>06 / 06</span></small>
-        <h2>换成任意人数呢？</h2>
-        <p>一开始有 <i>n</i> 人，第一轮过后就剩 <i>n − 1</i> 人。每次都报到 3，从小圈换回来就仍然加 3，这次对 <i>n</i> 取余。</p>
-        <p>这样，只要知道少一个人时的答案，就能算出多一个人时的答案。</p>
-        <template><span class="relation">从 n − 1 人换回 n 人，n ≥ 2</span><i>f(n) = (f(n − 1) + 3) <span>mod</span> n</i></template>
+        <small>数学推导</small>
+        <h2>只需要知道小一圈的答案</h2>
+        <p>用 <i>f(n)</i> 表示 <i>n</i> 个人中最后留下的位置。</p>
+        <p>第一轮过后，剩下 <i>n − 1</i> 人。把小圈的答案 <i>f(n − 1)</i> 换回原来的位置，就得到了递推式。</p>
+        <template><span class="relation">n ≥ 2</span><i>f(n) = (f(n − 1) + 3) <span>mod</span> n</i></template>
       </section>
       <section class="step" id="expand">
         <div class="copy">
           <small>代入计算</small>
           <h2>从一个人算起</h2>
-          <p>位置从 0 数起。只有一个人时，他就在位置 0，所以 <i>f(1) = 0</i>。</p>
-          <p>每多一人，把上次的结果加 3，再除以当前人数。余数就是亮起的人所在的位置。</p>
+          <p>只有一个人，他就在位置 0。</p>
+          <p>每行亮起的是最后留下的人。位置从 0 数，座号从 1 数。</p>
         </div>
-      </section>
-      <section class="step" id="answer" data-column="4">
-        <small>换回座号</small>
-        <h2>位置 3，就是 4 号</h2>
-        <p>六人圈留下的位置是 0。换回七人圈，0 加 3 得到 3，小于 7，余数仍是 3。</p>
-        <p>座号从 1 开始，位置从 0 开始。最后把位置加 1，就得到了刚才留在圈里的 <strong><!-- survivor --> 号</strong>。</p>
-        <template><span class="relation">位置 + 1 = 座号</span><span>3 + 1 = 4</span></template>
       </section>
     </article>
   </div>
-  </main>
-  <section id="code">
-    <pre lang="en"><code>const ring = [1, 2, 3, 4, 5, 6, 7]
-let i = 0
+  <section id="code" class="chapter" aria-label="JavaScript 逐行模拟">
+    <figure>
+      <pre lang="en"><code><span data-line="init">const ring = [1, 2, 3, 4, 5, 6, 7]</span>
+<span data-line="init">let i = 0</span>
 
-while (ring.length &gt; 1) {
-  <b>i = (i + 2) % ring.length</b>
-  ring.splice(i, 1)
-}
+<span data-line="condition">while (ring.length &gt; 1) {</span>
+<span data-line="index">  i = (i + 2) % ring.length</span>
+<span data-line="splice">  ring.splice(i, 1)</span>
+<span>}</span>
 
-console.log(ring[0]) // <!-- survivor --></code></pre>
-    <div>
-      <small>JavaScript <span>/</span> 逐轮模拟</small>
-      <h2>公式加 3，代码为什么加 2？</h2>
-      <p>看第一轮。1 号已经报了 1。往前走两步，到达<strong>出列的 3 号</strong>。再走一步，才到<strong>新起点 4 号</strong>。</p>
-      <p>代码用 <code>i + 2</code> 找出列的人。<code>splice</code> 删掉他，下一人就补到这个下标。<code>%</code> 负责绕回开头。</p>
-      <p>公式里的 3 则是从旧起点到新起点走的步数。</p>
-    </div>
+<span data-line="print">console.log(ring[0])</span></code></pre>
+      <div class="memory" aria-hidden="true">
+        <div>下标</div><div id="indices"><!-- indices --></div>
+        <div>座号</div><div id="items"><!-- items --></div>
+      </div>
+      <figcaption id="evaluation"></figcaption>
+    </figure>
+    <article>
+      <section class="step" data-frame="0">
+        <small>JavaScript</small>
+        <h2>用数组存座号</h2>
+        <p><code>ring</code> 里装着还在圈里的人。<code>i</code> 记录下标，第一格的下标是 0，里面是 1 号。</p>
+      </section>
+      <section class="step" data-frame="1" id="advance">
+        <small>JavaScript</small>
+        <h2>代码为什么只加 2？</h2>
+        <p>起点的人已经报了 1，再走两步就找到报 3 的人。公式要找到下一轮的起点，才需要多走一步。</p>
+      </section>
+      <section class="step" data-frame="2" id="splice">
+        <div class="copy">
+          <small>JavaScript</small>
+          <h2>删掉一个，后面的人补上</h2>
+          <p><code>splice(i, 1)</code> 删掉下标 <code>i</code> 处的人。后面的人往前补一格，所以下一轮仍从这个下标开始。</p>
+        </div>
+      </section>
+      <section class="step" data-frame="5" id="modulo">
+        <div class="copy">
+          <small>JavaScript</small>
+          <h2>从数组末尾绕回开头</h2>
+          <p>只剩 5 人时，7 号在下标 4。再走两步，经过 1 号，轮到 2 号。</p>
+          <p>代码里的 <code>%</code> 就是取余。<code>6 % 5</code> 得到 1，正是 2 号的下标。</p>
+        </div>
+      </section>
+      <section class="step" data-frame="7" id="tail">
+        <div class="copy">
+          <small>JavaScript</small>
+          <h2>删掉末尾，谁来补位？</h2>
+          <p>末尾没有人来补位。这时 <code>i</code> 恰好等于新的数组长度，下一轮取余就相当于从第一格重新报 1。</p>
+        </div>
+      </section>
+      <section class="step" data-frame="13" id="output">
+        <div class="copy">
+          <small>JavaScript</small>
+          <h2>只剩一个，循环结束</h2>
+          <p>数组长度变成 1，循环条件不再成立。第一格里的值就是留下的座号。</p>
+        </div>
+      </section>
+    </article>
   </section>
+  </main>
   <footer><a href="./">← 全部示例</a><a href="#top">回到开头 ↑</a></footer>
   <script>
     const one = selector => document.querySelector(selector)
@@ -323,6 +385,13 @@ console.log(ring[0]) // <!-- survivor --></code></pre>
     const positions = all('.position-matrix thead th')
     const view = one('#values')
     const compare = one('#compare')
+    const frames = <!-- frames -->
+    const walkthrough = all('#code .step')
+    const lines = all('pre [data-line]')
+    const indices = all('#indices span')
+    const items = all('#items span')
+    const evaluation = one('#evaluation')
+    let lastFrame = -1
     let current = null
     let angleNow = restingAngle
     let lastMath = ''
@@ -387,6 +456,7 @@ console.log(ring[0]) // <!-- survivor --></code></pre>
       if (key===lastMath) return
       lastMath = key
       const step = math[index]
+      math.forEach(node => node.toggleAttribute('data-inactive',node!==step))
       const expanding = step.id==='expand'
       compare.hidden = expanding
       view.hidden = !expanding
@@ -401,13 +471,48 @@ console.log(ring[0]) // <!-- survivor --></code></pre>
         return
       }
       one('#relation').replaceChildren(step.querySelector('template').content.cloneNode(true))
-      mapping[2].classList.toggle('concealed',index===0)
       mapping.forEach(row => {
         for (const cell of row.cells) {
           cell.classList.toggle('lit',cell.cellIndex===Number(step.dataset.column))
-          cell.classList.toggle('removed',cell.cellIndex===3 && index>0)
+          cell.classList.toggle('removed',cell.cellIndex===3)
         }
       })
+    }
+
+    // Index labels stay fixed. Each seat keeps its own element across splices
+    // so that scrolling backwards restores the same seat in the same gap.
+    function execute(section,part) {
+      const start = Number(walkthrough[section].dataset.frame)
+      const end = Number(walkthrough[section+1]?.dataset.frame ?? frames.length)
+      const frame = Math.min(end-1,start+Math.floor(part*(end-start)))
+      if (frame===lastFrame) return
+      const {line,ring,i,operand} = frames[frame]
+      const adjacent = lastFrame>=0 && Math.abs(frame-lastFrame)===1
+      one('#items').classList.toggle('animate',adjacent)
+      one('#items').classList.toggle('rewind',frame<lastFrame)
+      lastFrame = frame
+      walkthrough.forEach((node,n) => node.toggleAttribute('data-inactive',n!==section))
+      lines.forEach(node => node.classList.toggle('executing',node.dataset.line===line))
+      const slot = line==='print' ? 0 : i
+      indices.forEach((node,n) => {
+        node.hidden = n>=ring.length
+        node.classList.toggle('pointed',n===slot)
+      })
+      items.forEach(node => {
+        const position = ring.indexOf(Number(node.textContent))
+        node.classList.toggle('deleted',position<0)
+        node.classList.toggle('pointed',position===slot)
+        if (position>=0) node.style.setProperty('--slot',position)
+      })
+      const value = {
+        init:'ring[0] → ' + ring[0],
+        index:'(' + operand + ' + 2) % ' + ring.length + ' → i = ' + i,
+        splice:operand + ' 号出列，i = ' + i,
+        condition:ring.length + ' > 1 → false',
+        print:'输出 ' + ring[0]
+      }
+      evaluation.textContent = value[line]
+      evaluation.setAttribute('aria-label',value[line] + '。剩余座号 ' + ring.join('、'))
     }
 
     function locate(group,focus) {
@@ -424,6 +529,7 @@ console.log(ring[0]) // <!-- survivor --></code></pre>
       show(index)
       const [proof,part] = locate(math,focus)
       explain(proof,math[proof].id==='expand' ? Math.min(calculations.length-1,Math.floor(part*calculations.length)) : 0)
+      execute(...locate(walkthrough,focus))
     }
     addEventListener('scroll',follow,{passive:true})
     addEventListener('resize',follow)

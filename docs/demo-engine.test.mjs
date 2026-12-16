@@ -125,6 +125,34 @@ test('all 18 scroll stops pair the pointer with a seat and an unambiguous count'
   assert.equal(stops.at(-1).angle-stops.at(-3).angle,360)
 })
 
+test('the displayed JavaScript and every animated array state agree with the dial',async()=>{
+  const {readFileSync}=await import('node:fs')
+  const {runInNewContext}=await import('node:vm')
+  const {buildJosephus,trace}=await import('./josephus.mjs')
+  const html=buildJosephus(readFileSync(new URL('./josephus.html',import.meta.url),'utf8'))
+  const frames=JSON.parse(html.match(/const frames = (\[.*\])/)[1])
+  const {rounds,survivor}=trace(7,3)
+  const program=html.match(/<pre lang="en"><code>([\s\S]+?)<\/code><\/pre>/)[1]
+    .replace(/<\/?span[^>]*>/g,'').replaceAll('&gt;','>')
+  const output=[]
+  runInNewContext(program,{console:{log:value=>output.push(value)}},{timeout:1000})
+  assert.deepEqual(output,[survivor])
+  const remaining=[1,2,3,4,5,6,7]
+  let i=0
+  assert.deepEqual(frames[0],{line:'init',ring:remaining,i})
+  rounds.forEach(({out},n)=>{
+    const start=i
+    i=(start+2)%remaining.length
+    assert.deepEqual(frames[2*n+1],{line:'index',ring:remaining,i,operand:start})
+    assert.equal(remaining.splice(i,1)[0],out)
+    assert.deepEqual(frames[2*n+2],{line:'splice',ring:remaining,i,operand:out})
+  })
+  assert.deepEqual(frames.slice(13),[
+    {line:'condition',ring:[survivor],i:0},
+    {line:'print',ring:[survivor],i:0}
+  ])
+})
+
 test('the offline derivation keeps seats fixed while changing origin and substituting terms',async()=>{
   const {readFileSync}=await import('node:fs')
   const {buildJosephus,ring}=await import('./josephus.mjs')
