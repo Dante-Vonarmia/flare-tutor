@@ -1,36 +1,48 @@
-# FLARE Tutor
+<h1 align="center">FLARE Tutor</h1>
 
-FLARE Tutor renders a JSON math storyboard as a single offline HTML file. Diagrams and formulas update as students scroll through each step.
+<p align="center">
+  <a href="https://www.npmjs.com/package/@dva89/flare-tutor"><img src="https://img.shields.io/npm/v/@dva89/flare-tutor?color=cb3837" alt="npm version"></a>
+  <a href="https://github.com/Dante-Vonarmia/flare-tutor/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/Dante-Vonarmia/flare-tutor/verify.yml?branch=main&amp;label=CI" alt="CI status"></a>
+  <a href="./package.json"><img src="https://img.shields.io/node/v/@dva89/flare-tutor?color=43853d" alt="Node.js requirement"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/Dante-Vonarmia/flare-tutor?color=4078c0" alt="MIT license"></a>
+</p>
 
-[npm](https://www.npmjs.com/package/@dva89/flare-tutor) · [TypeScript API](./index.d.ts) · [Examples](./examples) · [Changelog](./CHANGELOG.md)
+<p align="center">Turn a JSON storyboard into a math lesson you can scroll through offline.</p>
 
-## Quick start
+[![An 8 × 6 rectangle splits along its diagonal. One triangle rotates onto the other, showing why each covers 24 cm².](./docs/triangle.gif)](./examples/triangle.json)
 
-Node.js 22.12+ · macOS or Linux · No API key required
+<p align="center">
+  <a href="./examples/triangle.json">Triangle storyboard</a> ·
+  <a href="./examples/cards.json">Bar model</a> ·
+  <a href="./index.d.ts">TypeScript API</a> ·
+  <a href="./CHANGELOG.md">Changelog</a>
+</p>
+
+## Run the example
 
 ```sh
 npm install @dva89/flare-tutor
-npx flare-tutor example cards > cards.json
-npx flare-tutor render cards.json cards.html
+npx flare-tutor example triangle > triangle.json
+npx flare-tutor render triangle.json triangle.html
 ```
 
-Open `cards.html` in a browser. The [Chinese lesson](./examples/cards.json) uses bars to show how two students can share 36 cards when one has 8 more than the other.
+Open `triangle.html` and scroll to replay the proof above. The file includes the diagrams, formulas and Chinese explanation. No server or API key required.
 
-Edit `cards.json` and run `npx flare-tutor check cards.json` to validate your changes. Render to a new filename each time.
+After editing the storyboard, run `npx flare-tutor check triangle.json`. Render to a new filename to keep the original.
 
 ## Node.js API
 
-Save as `lesson.mjs` and run `node lesson.mjs` to render the geometry example.
+Save as `lesson.mjs` and run `node lesson.mjs` to try the bar model.
 
 ```js
 import { writeFile } from 'node:fs/promises'
 import { renderLesson } from '@dva89/flare-tutor'
-import lesson from '@dva89/flare-tutor/examples/triangle.json' with { type: 'json' }
+import lesson from '@dva89/flare-tutor/examples/cards.json' with { type: 'json' }
 
 const result = renderLesson(lesson)
 if (!result.ok) throw new Error(result.issue.hint)
 
-await writeFile('triangle.html', result.html, { flag: 'wx' })
+await writeFile('cards.html', result.html, { flag: 'wx' })
 ```
 
 `checkLesson({ problem, story })` validates a storyboard without rendering it. Both functions report errors through `issue.path`, `issue.step` and `issue.hint`.
@@ -70,7 +82,7 @@ Replace the path with the absolute path to the installed CLI.
 
 ## Development
 
-Run `npm ci --ignore-scripts` and `npm run check` to build, test and verify an offline install.
+On macOS or Linux, run `npm ci --ignore-scripts` and `npm run check` to build, test and verify an offline install.
 
 ## License
 
