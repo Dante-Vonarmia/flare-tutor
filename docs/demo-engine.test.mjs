@@ -100,3 +100,22 @@ test('Josephus counts clockwise, skips empty seats and resumes at the next perso
   assert.deepEqual(trace(1,3),{rounds:[],survivor:1})
   assert.equal(trace(5,2).survivor,3)
 })
+
+test('the JSON tab copies the exact importable story for the current problem',async()=>{
+  const {storyText}=await import('./demo-engine.mjs')
+  const problems=[...Object.values(examples),variant]
+  problems.forEach(problem=>{
+    const {ok,text}=storyText(problem)
+    assert.equal(ok,true)
+    assert.deepEqual(JSON.parse(text),generate(problem).lesson.story)
+    assert.deepEqual(generate(problem,text).lesson,generate(problem).lesson)
+  })
+  const custom=generate(variant).lesson
+  custom.story.title='读懂题目里的数量关系'
+  assert.deepEqual(JSON.parse(storyText(variant,JSON.stringify(custom)).text),custom.story)
+  assert.equal(storyText(examples.cards,JSON.stringify(custom)).issue.code,'source')
+  assert.equal(storyText(variant,'oops').issue.code,'json')
+  assert.equal(storyText(variant,'{}').ok,false)
+  assert.equal(storyText('求圆锥的体积。').issue.code,'scope')
+  assert.equal(storyText('').issue.code,'source')
+})

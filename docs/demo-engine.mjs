@@ -3,7 +3,7 @@ import triangle from '../examples/triangle.json' with {type:'json'}
 import {checkAnswer,parseSumDifference} from '../src/answer-check.mjs'
 import {checkDiscountAnswer,parseDiscount} from '../src/discount-check.mjs'
 import {decodeDraft} from '../src/authoring.mjs'
-import {renderWith} from '../src/render.mjs'
+import {checkLesson,renderWith} from '../src/render.mjs'
 
 export {authorPrompt} from '../src/authoring.mjs'
 export {listStyles} from '../src/render.mjs'
@@ -111,10 +111,23 @@ function simulate(problem){
   return {ok:true,lesson:{problem,story:sumStory(problem,facts)}}
 }
 
-export function generate(problem,reply=null,{style,reference=''}={}){
+function resolveDraft(problem,reply){
   if(typeof problem!=='string'||!problem.trim()||problem.length>2000)
     return review('source','problem','请提供 1 至 2000 字的完整原题。')
-  const draft=reply===null ? simulate(problem) : decodeDraft(problem,reply)
+  return reply===null ? simulate(problem) : decodeDraft(problem,reply)
+}
+
+// Match the object requested by authorPrompt, including for imported lesson files.
+export function storyText(problem,reply=null){
+  const draft=resolveDraft(problem,reply)
+  if(!draft.ok)return draft
+  const report=checkLesson(draft.lesson)
+  if(!report.ok)return report
+  return {ok:true,text:JSON.stringify(draft.lesson.story,null,2)}
+}
+
+export function generate(problem,reply=null,{style,reference=''}={}){
+  const draft=resolveDraft(problem,reply)
   if(!draft.ok)return draft
   if(reference.trim()){
     let check=checkAnswer(problem,reference)
