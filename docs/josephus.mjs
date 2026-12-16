@@ -1,4 +1,5 @@
 import {dial} from './josephus-dial.mjs'
+import {positionMatrix} from './position-matrix.mjs'
 
 // A seat keeps its original number as the array of remaining seats shrinks.
 export function trace(size,interval){
@@ -27,14 +28,13 @@ export function route(counted,size){
 const size=7
 const interval=3
 const {rounds,survivor}=trace(size,interval)
-const pad=n=>String(n).padStart(2,'0')
 const notes=[
-  ['从 1 号开始','第一轮，座号恰好和报的数一样。'],
-  ['4 号为什么报 1？','3 号出列后，轮到 4 号。每轮都从 1 重新数。'],
-  ['过了 7 号呢？','7 号和 1 号相邻。7 号报 1，接着就该 1 号报 2。'],
-  ['空位不算','6 号已经出列。5 号报完 2，下一位是谁？'],
-  ['还剩三个人','从 1 号开始，只剩 1 号、4 号和 5 号依次报数。'],
-  ['两个人怎么数到 3？','1 号报 1，4 号报 2。再往前，又轮到 1 号。']
+  ['从 1 号开始','顺时针数，第三个人出列。'],
+  ['轮到 4 号','3 号出列后，4 号重新从 1 报起。'],
+  ['过了 7 号呢？','首尾相连，7 号的下一位是 1 号。'],
+  ['跳过空位','6 号已出列，5 号之后轮到 7 号。'],
+  ['还剩三个人','1 号、4 号、5 号各报一次，正好数到 3。'],
+  ['两个人怎么数到 3？','1 号报 1，4 号报 2，又轮到 1 号报 3。']
 ]
 
 export function ring(preview){
@@ -60,13 +60,11 @@ function roundText(calls,i){
   const [heading,explanation]=notes[i]
   return `<section class="step round" id="round-${i+1}" data-out="${calls.at(-1).seat}">
     <div class="copy">
-      <small>第 ${pad(i+1)} 轮 <span>/ ${pad(rounds.length)}</span></small>
+      <small>第 ${i+1} 轮</small>
       <h2>${heading}</h2>
       <p>${explanation}</p>
       <ol class="sequence" aria-label="报数顺序">
-        ${calls.map(({seat,angle,count,leaves})=>`<li data-seat="${seat}" data-angle="${angle}">
-          <span>报 ${count}</span><b>${seat} 号${leaves?'<em>出列</em>':''}</b>
-        </li>`).join('')}
+        ${calls.map(({seat,angle,count,leaves})=>`<li data-seat="${seat}" data-angle="${angle}">${seat} 号报 ${count}${leaves?'，出列':''}</li>`).join('')}
       </ol>
     </div>
   </section>`
@@ -93,9 +91,8 @@ export function buildJosephus(template){
   return template.replace('<!-- ring -->',ring(false))
     .replace('<!-- rounds -->',callsFor(rounds,size).map(roundText).join('\n'))
     .replace('<!-- mapping -->',row('座号',old.map(i=>i+1))+row('旧位置',old)+row('新位置',next))
-    .replace('<!-- positions -->',row('人数',old.map(i=>i+1))+row('位置',positions))
+    .replace('<!-- positions -->',positionMatrix(positions))
     .replace('<!-- calculations -->',calculations.join(''))
     .replaceAll('<!-- survivor -->',String(survivor))
     .replace('<!-- order -->',rounds.map(r=>r.out).join(' → '))
-    .replace('<!-- ledger -->',rounds.map(()=>'<i>–</i>').join(''))
 }

@@ -129,16 +129,50 @@ test('the offline derivation keeps seats fixed while changing origin and substit
   const {readFileSync}=await import('node:fs')
   const {buildJosephus,ring}=await import('./josephus.mjs')
   const html=buildJosephus(readFileSync(new URL('./josephus.html',import.meta.url),'utf8'))
-  const rows=[...html.matchAll(/<tr>(.*?)<\/tr>/g)].map(([,row])=>
+  const mapping=html.match(/<table aria-label="同一座号[^>]*>([\s\S]*?)<\/table>/)[1]
+  const rows=[...mapping.matchAll(/<tr>(.*?)<\/tr>/g)].map(([,row])=>
     [...row.matchAll(/<td>(.*?)<\/td>/g)].map(([,value])=>value).join(''))
-  assert.deepEqual(rows,['1234567','0123456','45—0123','1234567','0110303'])
+  assert.deepEqual(rows,['1234567','0123456','45—0123'])
+  const {positionMatrix}=await import('./position-matrix.mjs')
+  assert.ok(html.includes(positionMatrix([0,1,1,0,3,0,3])))
   assert.match(html,/f\(7\) = \(0 \+ 3\) mod 7 = 3/)
+  assert.equal(html.match(/出列顺序/g).length,1)
+  assert.match(html,/3 → 6 → 2 → 7 → 5 → 1/)
+  assert.equal(html.match(/<li data-seat=/g).length,18)
+  assert.match(html,/>5 号报 2<\/li>/)
   assert.doesNotMatch(html,/<(?:script|img) [^>]*src=|setTimeout|setInterval/)
   for(const svg of [ring(true),ring(false)]){
-    assert.equal(svg.match(/<stop offset=/g).length,13)
+    const plate=svg.match(/<radialGradient id="lens-plate"[^>]*>([\s\S]*?)<\/radialGradient>/)[1]
+    assert.equal(plate.match(/<stop offset=/g).length,13)
+    assert.doesNotMatch(svg,/M-5 0h10M0-5v10|pointer-angle-readout/)
+    assert.match(svg,/<use href="#waveform-ticks"\/>/)
+    assert.match(svg,/prefers-reduced-motion:no-preference/)
     assert.equal(svg.match(/id="waveform-ticks" d="([^"]+)"/)[1].match(/M/g).length,360)
     assert.equal(svg.match(/id="inner-index-ticks" d="([^"]+)"/)[1].match(/M/g).length,180)
   }
+})
+
+test('each matrix row shows its group size and only the survivor at the computed zero-based position',async()=>{
+  const {positionMatrix}=await import('./position-matrix.mjs')
+  const {default:parse5}=await import('parse5')
+  const children=(node,tag)=>node.childNodes.filter(el=>el.tagName===tag)
+  const role=node=>node.attrs.find(a=>a.name==='class')?.value
+  for(const positions of [[0,1,1,0,3,0,3],[0,0,2]]){
+    const [table]=children(parse5.parseFragment(positionMatrix(positions)),'table')
+    const rows=children(children(table,'tbody')[0],'tr')
+    assert.equal(rows.length,positions.length)
+    rows.forEach((row,i)=>{
+      const cells=children(row,'td')
+      const result=cells.pop()
+      assert.equal(children(result,'span')[0].childNodes[0].value,String(positions[i]))
+      assert.equal(cells.length,positions.length)
+      cells.forEach((cell,column)=>{
+        assert.equal(role(cell),column===positions[i]?'survivor':column<=i?'member':'vacant')
+        assert.equal(children(children(cell,'svg')[0],'g').length,column<=i?1:0)
+      })
+    })
+  }
+  assert.throws(()=>positionMatrix([0,2]),RangeError)
 })
 
 test('zero-based Josephus recurrence matches the seats left by simulation',async()=>{

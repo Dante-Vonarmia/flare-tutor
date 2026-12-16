@@ -28,12 +28,9 @@
       align-items:center; justify-content:center; background:var(--ink); z-index:1;
     }
     #counting figure { height:calc(100svh - var(--header)); top:calc(var(--header)/2) }
-    .dial { display:block; width:100%; max-height:calc(100svh - var(--header) - 55px) }
-    figcaption { display:flex; align-items:center; gap:clamp(10px,1.5vw,21px); font-size:14px; color:var(--muted); margin-top:8px }
-    figcaption i { color:#65676b; font:17px var(--mono); min-width:1.1em; text-align:center }
-    i.done { color:#ddd }
+    .dial { display:block; width:100%; max-height:calc(100svh - var(--header)) }
     .step { display:flex; flex-direction:column; align-items:start; justify-content:center; min-height:75svh; padding:32px 0; scroll-margin-top:14svh }
-    .round { scroll-margin-top:24svh }
+    .round { scroll-margin-top:34svh }
     #expand { scroll-margin-top:39svh }
     #intro { min-height:calc(100svh - var(--header)) }
     .step + .step,#math,#code,footer { border-top:1px solid var(--rule) }
@@ -46,15 +43,13 @@
     .question { font:600 23px/1.7 var(--book); color:white; margin:12px 0 }
     .hint { color:var(--muted); font-size:14px; margin-top:42px; display:flex; align-items:center; gap:14px }
     .hint svg { width:14px }
-    .round,#expand { min-height:104svh; justify-content:start; padding:26px 0 }
-    .copy { position:sticky; top:calc(var(--focus) - 142px); width:100% }
-    .sequence { list-style:none; padding:0; margin:32px 0 0; display:grid; grid-template-columns:repeat(3,1fr); width:min(100%,22em); gap:14px }
-    .sequence li { border-top:1px solid #393a3d; padding:12px 0; font-size:22px; color:#9a9ca1; font-variant-numeric:tabular-nums }
-    .sequence span { display:block; font-size:14px }
-    .sequence em { font:13px system-ui,sans-serif; margin-left:8px }
-    .sequence b { font-weight:400 }
-    .sequence .waiting b { visibility:hidden }
-    .sequence .now { color:#fff; border-color:currentColor }
+    .round,#expand { min-height:87svh; justify-content:start; padding:26px 0 }
+    .copy { position:sticky; top:calc(var(--focus) - 76px); width:100% }
+    @media screen {
+      #counting .step[data-inactive]:not(:focus-within) > * { opacity:.26 }
+    }
+    /* The dial and screen readers use the same description at every stop. */
+    .sequence { position:absolute; width:1px; height:1px; padding:0; margin:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
     #result a { margin-top:24px }
     #math .step { min-height:72svh }
     #math #expand { min-height:196svh }
@@ -73,6 +68,35 @@
     .equation span { font-style:normal }
     .equation .relation { font:15px system-ui,sans-serif; letter-spacing:.04em; color:#bbbcc1; margin-bottom:6px }
     #calculation .relation { display:block; margin:8px 0 0 }
+    .position-matrix { --pitch:clamp(31px,5.5svh,49px); --glyph:clamp(19px,3.1svh,26px) }
+    .position-matrix thead th { font-size:14px; padding:0 0 12px; color:var(--muted); white-space:nowrap }
+    .position-matrix th { width:auto; text-align:center }
+    .position-matrix th:first-child { width:15%; text-align:left }
+    .position-matrix th:last-child { width:18%; text-align:right }
+    .position-matrix tbody tr { border:none }
+    .position-matrix tbody tr:first-child > * { padding-top:8px }
+    .position-matrix tbody tr:last-child > * { padding-bottom:8px }
+    .position-matrix tbody { border-bottom:1px solid var(--rule) }
+    .position-matrix tbody tr > * { font:400 16px/1.2 system-ui,sans-serif; height:var(--pitch); padding:0; color:#afb1b6 }
+    .position-matrix .outcome { text-align:right; font:18px var(--mono) }
+    .position-matrix svg { display:block; margin:auto; height:var(--glyph); overflow:visible; fill:currentColor }
+    .position-matrix .pin { fill:#2c2e33 }
+    .position-matrix .person { fill:#53565c }
+    .position-matrix .survivor .person { fill:#c0c4cb }
+    .position-matrix tr[data-state="future"] th { color:#777b81 }
+    .position-matrix [data-state="future"] :is(.person,.outcome span),
+    .position-matrix tr:not([data-state="future"]) td:not(.vacant) .pin { visibility:hidden }
+    .position-matrix [data-state="active"] .person { fill:#898c91 }
+    .position-matrix [data-state="active"] .survivor .person { fill:white; filter:drop-shadow(0 0 4px #ffffff88) }
+    .position-matrix tr[data-state="active"] :is(th,.outcome),.position-matrix thead .focus {
+      color:white; text-shadow:0 0 10px #ffffff80; font-weight:600
+    }
+    @media(prefers-reduced-motion:no-preference) {
+      .position-matrix tr[data-state="active"] .person { animation:reveal-person .28s ease-out both; transform-origin:50% 50% }
+      .position-matrix tr[data-state="active"] .survivor .person { animation:illuminate .55s ease-out both }
+      @keyframes reveal-person { from { opacity:.25; transform:scaleY(.35) } to { opacity:1; transform:scaleY(1) } }
+      @keyframes illuminate { from { opacity:.45 } 40% { filter:drop-shadow(0 0 7px white) } }
+    }
     [hidden] { display:none!important }
     .concealed { visibility:hidden }
     #code { align-items:center; padding:clamp(54px,7vw,100px) 0 }
@@ -84,8 +108,6 @@
       body { width:91%; font-size:17px }
       .chapter,#code { gap:5% }
       pre { font-size:14px }
-      .sequence { gap:8px }
-      .sequence li { font-size:19px }
     }
     @media(max-width:760px) and (min-height:491px), (max-width:760px) and (orientation:portrait) {
       :root { --focus:73svh; --header:56px }
@@ -97,12 +119,11 @@
       nav a { font-size:13px }
       .chapter { display:block }
       figure,#counting figure { top:0; height:46svh; border-bottom:1px solid var(--rule) }
-      .dial { max-height:calc(46svh - 38px) }
-      figcaption { gap:12px; font-size:13px; margin-top:0 }
-      figcaption i { font-size:15px }
+      .dial { max-height:46svh }
       .step,#math .step { min-height:56svh; padding:26px 0; scroll-margin-top:46svh }
       #intro { min-height:calc(54svh - var(--header)) }
-      .round { min-height:89svh }
+      .round { min-height:75svh; scroll-margin-top:59svh }
+      .round .copy { top:max(47svh,calc(var(--focus) - 71px)) }
       .copy,#math .copy { top:max(47svh,calc(var(--focus) - 114px)) }
       #math #expand { min-height:182svh; scroll-margin-top:56svh }
       h1 { font-size:40px; margin:10px 0 }
@@ -110,8 +131,6 @@
       small,small span { font-size:13px }
       .question { font-size:20px; margin:8px 0 0 }
       .hint { margin-top:18px; font-size:13px }
-      .sequence { margin-top:18px }
-      .sequence em { font-size:12px; margin-left:4px }
       td { font-size:18px }
       th { font-size:14px }
       .equation { margin-top:18px }
@@ -136,14 +155,23 @@
       :root { --header:52px }
       #counting figure { height:100svh; top:0 }
       .chapter { grid-template-columns:44% 1fr }
-      .dial { max-height:calc(100svh - 48px) }
+      .dial { max-height:100svh }
       .step,#math .step { min-height:100svh }
       #math #expand { min-height:215svh }
-      .round { min-height:155svh }
-      figcaption { gap:6px; margin-top:0 }
-      .hint,.sequence { margin-top:10px }
+      .round { min-height:113svh }
+      .hint { margin-top:10px }
       td,th { font-size:14px }
       .equation { font-size:18px; margin-top:16px }
+    }
+    @media(max-width:760px), (max-height:560px) {
+      .position-matrix { --pitch:min(4.1svh,36px); --glyph:min(2.55svh,21px) }
+      .position-matrix thead th { font-size:12px; padding:0 0 6px }
+      .position-matrix th:last-child { width:19% }
+      .position-matrix tbody tr > * { font-size:14px }
+      .position-matrix tbody tr:first-child > * { padding-top:3px }
+      .position-matrix tbody tr:last-child > * { padding-bottom:3px }
+      #calculation { font-size:clamp(18px,2.8svh,23px); min-height:2.8em; margin-top:1.4svh }
+      #calculation .relation { font-size:13px; margin-top:2px }
     }
   </style>
 </head>
@@ -159,7 +187,6 @@
   <div id="counting" class="chapter">
     <figure aria-hidden="true">
       <!-- ring -->
-      <figcaption class="concealed">出列顺序 <!-- ledger --></figcaption>
     </figure>
     <article>
       <section class="step" id="intro">
@@ -188,7 +215,7 @@
         <div class="equation" id="relation"></div>
       </div>
       <div id="values" class="math-display" hidden>
-        <table aria-label="不同人数下最后留下的位置"><!-- positions --></table>
+        <!-- positions -->
         <div class="equation" id="calculation"><!-- calculations --></div>
       </div>
     </figure>
@@ -239,8 +266,8 @@
         <div class="copy">
           <small>代入计算</small>
           <h2>从一个人算起</h2>
-          <p>只剩一个人时，他既是起点，也是最后留下的人。所以 <i>f(1) = 0</i>。</p>
-          <p>每多一人，就用上一格的结果加 3，再除以现在的人数取余。</p>
+          <p>位置从 0 数起。只有一个人时，他就在位置 0，所以 <i>f(1) = 0</i>。</p>
+          <p>每多一人，把上次的结果加 3，再除以当前人数。余数就是亮起的人所在的位置。</p>
         </div>
       </section>
       <section class="step" id="answer" data-column="4">
@@ -278,13 +305,22 @@ console.log(ring[0]) // <!-- survivor --></code></pre>
     const steps = all('#counting .step')
     const calls = all('.sequence li')
     const seats = all('#seats .seat')
-    const ledger = all('figcaption i')
+    const dial = one('.dial')
+    const readout = one('#readout')
+    const rule = readout.textContent
     const hand = one('#hand')
+    const lighting = one('#lighting')
+    const wake = one('#wake')
     const restingAngle = Number(hand.getAttribute('transform').slice(7,-1))
+    const lastAngle = Number(calls.at(-1).dataset.angle)
+    const winnerAngle = (Number(steps.at(-1).dataset.winner)-1)*360/seats.length
+    const finishAngle = winnerAngle+360*Math.ceil((lastAngle-winnerAngle)/360)
     const reduced = matchMedia('(prefers-reduced-motion:reduce)')
     const math = all('#math .step')
     const mapping = all('#compare tr')
     const calculations = all('#calculation > span')
+    const groups = all('.position-matrix tbody tr')
+    const positions = all('.position-matrix thead th')
     const view = one('#values')
     const compare = one('#compare')
     let current = null
@@ -294,34 +330,25 @@ console.log(ring[0]) // <!-- survivor --></code></pre>
 
     function aim(angle) {
       angleNow = angle
-      hand.setAttribute('transform','rotate(' + angle + ')')
-      const percent = ((angle-18)%360 + 360)%360/3.6
-      one('#pointer-angle-readout').textContent = percent.toFixed(3)
+      const turn = 'rotate(' + angle + ')'
+      hand.setAttribute('transform',turn)
+      lighting.setAttribute('transform',turn)
     }
 
-    function settle(index) {
+    function describe(index) {
       const intro = index < 0
       const result = index === calls.length
-      const count = index%3+1
-      const seat = result ? steps.at(-1).dataset.winner : calls[index]?.dataset.seat
-      const gone = steps.slice(1,1+Math.floor((index+1)/3)).map(step => step.dataset.out)
-      one('#seats').setAttribute('opacity',intro ? '0' : '1')
-      one('figcaption').classList.toggle('concealed',intro)
-      one('#who').textContent = intro ? '七人围成一圈' : seat + ' 号'
-      one('#what').textContent = intro ? '报到三就出列' : result ? '最后留下' : count===3 ? '报 3 出列' : '报 ' + count
+      const round = Math.floor(index/3)+1
+      const seat = result ? steps.at(-1).dataset.winner : calls[intro ? 0 : index].dataset.seat
+      const gone = steps.slice(1,round).map(step => step.dataset.out)
+      steps.forEach((step,i) => step.toggleAttribute('data-inactive',i!==round))
+      readout.textContent = intro ? rule : result ? seat + ' 号留下' : calls[index].textContent
       seats.forEach(node => {
         const selected = node.dataset.seat === seat
         node.classList.toggle('current',selected)
         node.classList.toggle('empty',!selected && gone.includes(node.dataset.seat))
       })
-      ledger.forEach((node,i) => {
-        node.textContent = gone[i] || '–'
-        node.classList.toggle('done',i < gone.length)
-      })
-      calls.forEach((node,i) => {
-        node.classList.toggle('now',i === index)
-        node.classList.toggle('waiting',i > index)
-      })
+      return intro ? 'intro' : result ? 'winner' : index%3===2 ? 'exit' : 'count'
     }
 
     // Each stop is selected by scroll position. There is no timer advancing
@@ -331,25 +358,25 @@ console.log(ring[0]) // <!-- survivor --></code></pre>
       cancelAnimationFrame(motion)
       const previous = current
       current = index
-      const target = index<0 ? restingAngle : index===calls.length
-        ? (Number(steps.at(-1).dataset.winner)-1)*360/seats.length
-        : Number(calls[index].dataset.angle)
+      const phase = describe(index)
+      const target = index<0 ? restingAngle : index===calls.length ? finishAngle : Number(calls[index].dataset.angle)
       const start = angleNow
       function finish() {
         aim(target)
-        settle(index)
-        one('#readout').setAttribute('opacity','1')
+        wake.removeAttribute('transform')
+        dial.dataset.phase = phase
       }
       if (instant || reduced.matches || previous===null || Math.abs(index-previous)!==1 ||
-          Math.min(previous,index)<0 || Math.max(previous,index)>=calls.length ||
+          Math.min(previous,index)<0 ||
           Math.abs(target-start)>260) return finish()
+      dial.dataset.phase = 'moving'
+      wake.setAttribute('transform',target<start ? 'scale(-1 1)' : 'scale(1 1)')
       const began = performance.now()
-      const duration = 165 + Math.abs(target-start)*.75
+      const duration = 125 + Math.abs(target-start)*.55
       function sweep(now) {
         const t = Math.min(1,Math.max(0,(now-began)/duration))
         if (t===1) return finish()
         aim(start+(target-start)*t*t*(3-2*t))
-        one('#readout').setAttribute('opacity',String(Math.max(0,1-4*t)))
         motion = requestAnimationFrame(sweep)
       }
       motion = requestAnimationFrame(sweep)
@@ -365,12 +392,12 @@ console.log(ring[0]) // <!-- survivor --></code></pre>
       view.hidden = !expanding
       if (expanding) {
         calculations.forEach((line,i) => { line.hidden = i!==term })
-        all('#values tr').forEach((row,r) => {
-          Array.from(row.cells).forEach((cell,i) => {
-            cell.classList.toggle('lit',i===term+1)
-            cell.classList.toggle('concealed',r===1 && i>term+1)
-          })
+        groups.forEach((row,i) => {
+          row.dataset.state = i<term ? 'past' : i===term ? 'active' : 'future'
+          row.setAttribute('aria-hidden',String(i>term))
         })
+        const column = groups[term].querySelector('.survivor').cellIndex
+        positions.forEach((label,i) => label.classList.toggle('focus',i===column))
         return
       }
       one('#relation').replaceChildren(step.querySelector('template').content.cloneNode(true))
