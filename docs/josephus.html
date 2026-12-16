@@ -6,68 +6,140 @@
   <title>约瑟夫环 · FLARE Tutor</title>
   <style>
     * { box-sizing:border-box }
-    :root { --paper:#faf9f5; --green:#155942; --rule:#c9cec6; --book:"Songti SC","Noto Serif CJK SC",serif }
-    body { max-width:1100px; margin:auto; padding:0 clamp(18px,5vw,58px); background:var(--paper); color:#202624; font:17px/1.8 system-ui,sans-serif }
-    a,small { color:var(--green); font-size:15px; font-weight:600; text-underline-offset:4px }
-    header { display:flex; justify-content:space-between; align-items:center; padding:22px 0; border-bottom:1px solid var(--rule) }
-    header a:first-child { font:bold 23px Georgia,serif; letter-spacing:-1px; text-decoration:none }
-    h1,h2 { font:600 clamp(26px,3vw,36px)/1.4 var(--book); margin:10px 0 }
-    h1 { font-size:clamp(34px,4vw,48px) }
-    p { margin:12px 0; max-width:27em }
-    main { display:grid; grid-template-columns:1.15fr 1fr; align-items:start; gap:8% }
-    figure { margin:0; position:sticky; top:0; height:100svh; display:grid; align-content:center; justify-items:center }
-    svg { display:block; width:100%; max-height:70svh; border-radius:6px; background:#222b46 }
-    figcaption { color:#52685e; font-size:15px; margin-top:14px; font-variant-numeric:tabular-nums }
-    .seat circle { transition:fill .24s,stroke .24s,transform .24s }
-    .seat.empty circle { fill:none; stroke:#7888ae; stroke-dasharray:3 4; transform:scale(.86) }
-    .seat.empty text { fill:#98a5c5 }
-    .seat.call circle,.seat.last circle { fill:#adf4d6; stroke:#adf4d6; transform:scale(1.12) }
-    .seat.out circle { fill:#ffac79; stroke:#ffac79; transform:scale(1.12) }
-    .seat.call text,.seat.out text,.seat.last text { fill:#192743 }
-    .step { min-height:72svh; display:flex; flex-direction:column; align-items:start; justify-content:center; padding:36px 0 }
-    .step + .step { border-top:1px solid var(--rule) }
-    .step:first-child { min-height:85svh }
-    .sequence { font-weight:600; color:var(--green); margin-top:6px; font-variant-numeric:tabular-nums }
-    .hint { margin-top:12px; font-size:15px; color:#52685e }
-    #code { padding:48px 0; border-top:1px solid var(--rule); display:grid; grid-template-columns:1.15fr 1fr; gap:8%; align-items:center }
-    pre { margin:0; background:#222b46; color:#eff3ff; padding:clamp(14px,2vw,26px); border-radius:6px; font:15px/1.8 ui-monospace,monospace; overflow:auto }
-    pre b { color:#adf4d6 }
-    pre span { color:#ffbc94 }
-    footer { border-top:1px solid var(--rule); padding:22px 0 36px; display:flex; justify-content:space-between }
-    @media(max-width:760px){
-      body { font-size:16px }
-      header { padding:14px 0 }
-      main { display:block }
-      figure { height:44svh; background:var(--paper); border-bottom:1px solid var(--rule); z-index:1 }
-      svg { max-height:calc(44svh - 52px); width:auto; max-width:100% }
-      figcaption { margin-top:6px; font-size:14px }
-      .step,.step:first-child { min-height:52svh; padding:24px 0 }
-      #code { display:flex; flex-direction:column-reverse; gap:18px; align-items:stretch; padding:30px 0 }
-      pre { font-size:clamp(12px,3vw,15px) }
+    :root {
+      color-scheme:dark;
+      --ink:#080a0c; --paper:#f4f6f7; --muted:#a1adb1; --rule:#2b3236;
+      --mint:#a3ffdf; --exit:#ff916e;
+      --book:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",serif;
+      --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
     }
-    @media(prefers-reduced-motion:reduce){.seat circle { transition:none }}
+    body { margin:0 auto; width:min(89%,1230px); background:var(--ink); color:var(--paper); font:18px/1.85 system-ui,sans-serif }
+    a { color:var(--paper); text-decoration:none; font-size:15px }
+    a:hover,a:focus-visible,strong { color:var(--mint) }
+    strong { font-weight:550 }
+    header,footer { display:flex; align-items:center; justify-content:space-between; padding:24px 0 }
+    header { border-bottom:1px solid var(--rule) }
+    .brand { font:bold 25px Georgia,serif; letter-spacing:-1px; display:flex; align-items:center; gap:10px }
+    .brand svg { width:25px }
+    header a:last-child,footer a { color:#ccd5d6 }
+    header a:last-child:hover,footer a:hover { color:var(--mint) }
+    main,.panel { display:grid; grid-template-columns:1.18fr 1fr; gap:8%; align-items:start }
+    main { --space:80svh }
+    figure {
+      margin:0; position:sticky; top:0; height:calc(100svh - 76px); display:grid;
+      align-content:center; justify-items:center; background:var(--ink); z-index:1;
+    }
+    .dial { display:block; width:100%; max-height:calc(100svh - 165px); overflow:visible }
+    #status { text-shadow:0 0 21px #a3ffdf30 }
+    .out #status { text-shadow:0 0 21px #ff916e38 }
+    figcaption { display:flex; align-items:center; gap:clamp(10px,1.5vw,21px); font-size:14px; color:var(--muted); margin-top:20px }
+    figcaption i { color:#61696c; font:17px var(--mono); min-width:1.1em; text-align:center }
+    i.done { color:#d7dfe0 }
+    i.recent { color:var(--exit) }
+    .step { min-height:var(--space); padding:42px 0; display:flex; flex-direction:column; align-items:start; justify-content:center; scroll-margin-top:10svh }
+    .step:first-child { min-height:calc(100svh - 76px) }
+    .step + .step,.panel,footer { border-top:1px solid var(--rule) }
+    small { color:var(--mint); font:500 14px/1.6 system-ui,sans-serif; letter-spacing:.1em; display:flex; gap:12px; align-items:center }
+    small::before { content:""; width:26px; height:1px; background:currentColor }
+    small span { color:var(--muted); font:14px var(--mono) }
+    h1,h2 { font:600 clamp(27px,3vw,40px)/1.36 var(--book); margin:20px 0 10px; text-wrap:balance }
+    h1 { font-size:clamp(46px,5vw,72px); letter-spacing:.06em; margin:20px 0 16px }
+    p { margin:8px 0; color:#ccd3d6; max-width:23em; text-wrap:pretty }
+    .question { font:600 23px/1.7 var(--book); color:white; margin:12px 0 }
+    .hint { color:var(--muted); font-size:14px; margin-top:42px; display:flex; align-items:center; gap:14px }
+    .hint svg { width:14px; color:var(--mint) }
+    .sequence { list-style:none; padding:0; margin:32px 0 0; display:grid; grid-template-columns:repeat(3,1fr); width:min(100%,22em); gap:14px }
+    .sequence li { border-top:1px solid #515e62; padding:12px 0; font-size:22px; color:#afbbbf; font-variant-numeric:tabular-nums }
+    .sequence span { display:block; font-size:14px }
+    .sequence em { font:13px system-ui,sans-serif; margin-left:8px }
+    .sequence li.reached { color:var(--mint); border-color:currentColor }
+    .sequence li.reached:last-child { color:var(--exit) }
+    #result a { margin-top:24px; color:var(--mint) }
+    .panel { align-items:center; padding:clamp(54px,7vw,100px) 0 }
+    .panel p { font-size:17px }
+    #math { grid-template-areas:"map intro" "formula reason"; row-gap:44px }
+    #math .intro { grid-area:intro }
+    table { grid-area:map; border-collapse:collapse; width:100%; text-align:center; font-variant-numeric:tabular-nums }
+    tr { border-bottom:1px solid var(--rule) }
+    td,th { padding:10px 0; font-weight:400 }
+    th { width:24%; text-align:left; font-size:14px; color:var(--muted) }
+    tr:last-child td { color:var(--mint) }
+    .formula { grid-area:formula; text-align:center }
+    .equation { margin-bottom:18px; font:italic clamp(21px,2.4vw,32px)/1.7 Georgia,serif; color:var(--mint) }
+    .formula span { font-style:normal }
+    code { font-family:var(--mono) }
+    pre { margin:0; background:#101518; padding:clamp(14px,2.6vw,36px); font:16px/1.85 var(--mono); overflow:auto; border:1px solid var(--rule); border-radius:4px }
+    pre b { color:var(--mint); font-weight:500 }
+    pre span { color:var(--exit) }
+    @media(max-width:960px) {
+      body { width:91%; font-size:17px }
+      main,.panel { gap:5% }
+      pre { font-size:14px }
+      .sequence { gap:8px }
+      .sequence li { font-size:19px }
+    }
+    @media(max-width:760px) {
+      body { font-size:16px; width:89% }
+      header,footer { padding:16px 0 }
+      .brand { font-size:20px; gap:8px }
+      .brand svg { width:20px }
+      header a:last-child { font-size:13px }
+      main { display:block; --space:54svh }
+      figure { height:46svh; border-bottom:1px solid var(--rule) }
+      .dial { max-height:calc(46svh - 46px) }
+      figcaption { gap:12px; font-size:13px; margin-top:6px }
+      figcaption i { font-size:15px }
+      .step,.step:first-child { min-height:var(--space); padding:30px 0; scroll-margin-top:46svh }
+      .step:first-child { min-height:calc(54svh - 56px) }
+      h1 { font-size:40px; margin:10px 0 }
+      h2 { margin:14px 0 6px }
+      small,small span { font-size:13px }
+      .question { font-size:20px; margin:8px 0 0 }
+      .hint { margin-top:18px; font-size:13px }
+      .sequence { margin-top:22px }
+      .sequence em { font-size:12px; margin-left:4px }
+      .panel { display:flex; flex-direction:column; gap:24px; align-items:stretch; padding:42px 0 }
+      .panel p { font-size:16px }
+      #math { row-gap:20px }
+      pre { font-size:clamp(12px,3.45vw,15px); order:2 }
+      p { max-width:none }
+    }
+    @media(max-height:490px) and (orientation:landscape) {
+      main { display:grid; gap:4%; grid-template-columns:43% 1fr }
+      figure { height:100svh; border:0 }
+      .dial { max-height:calc(100svh - 60px) }
+      .step,.step:first-child { min-height:100svh; padding:24px 0; scroll-margin-top:0 }
+      figcaption { gap:6px; margin-top:6px }
+      .hint,.sequence { margin-top:10px }
+    }
   </style>
 </head>
 <body>
   <header id="top">
-    <a href="./" aria-label="返回 FLARE Tutor 首页">← FLARE Tutor</a>
-    <a href="#code">JavaScript 代码 ↓</a>
+    <a href="./" class="brand" aria-label="返回 FLARE Tutor 首页">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M0 0h36L18 18H0zM0 22h14L0 36z"/><path fill="#a3ffdf" d="M22 18 36 4v14z"/></svg>
+      FLARE Tutor
+    </a>
+    <a href="#code">JavaScript 代码 ↘</a>
   </header>
   <main>
     <figure aria-hidden="true">
       <!-- ring -->
-      <figcaption>顺时针报数</figcaption>
+      <figcaption>出列顺序 <!-- ledger --></figcaption>
     </figure>
     <article>
       <section class="step">
-        <small>编程 · 循环与取模</small>
+        <small>算法图解 <span>/</span> 循环与取模</small>
         <h1>约瑟夫环</h1>
-        <p>7 个人围成一圈，从 1 号开始顺时针报数。报到 3 就出列，下一人从 1 重新报起。</p>
-        <h2>谁会留到最后？</h2>
-        <div class="hint">↓ 向下滚动，逐轮报数</div>
+        <p>7 个人围成一圈，从 1 号开始顺时针报数。<br>每次<strong>报到 3</strong> 的人出列，下一位重新报 1。</p>
+        <p class="question">谁会留到最后？</p>
+        <div class="hint">
+          <svg viewBox="0 0 14 26" aria-hidden="true"><path d="M7 0v24m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          向下滚动，逐轮查看
+        </div>
       </section>
       <!-- rounds -->
-      <section class="step" data-winner="<!-- survivor -->">
+      <section class="step" id="result" data-winner="<!-- survivor -->">
         <small>最后一人</small>
         <h2><!-- survivor --> 号留在圈里</h2>
         <p>出列顺序为 <!-- order -->。</p>
@@ -75,7 +147,27 @@
       </section>
     </article>
   </main>
-  <section id="code">
+  <section class="panel" id="math">
+    <div class="intro">
+      <small>数学推导</small>
+      <h2>少一个人，还是同一道题</h2>
+      <p>座号不变，位置从 0 数起。3 号出列后，剩下六个人。新起点是 4 号，他的新位置是 0，旧位置是 3。</p>
+      <p>所以，把新位置<strong>加 3</strong> 就能找回旧位置，满 7 就绕回去。比如 1 号的新位置是 4，4 加 3 正好是 7，绕回来就是 0。</p>
+    </div>
+    <table aria-label="第一轮出列后，六个人的新旧位置">
+      <!-- mapping -->
+    </table>
+    <div class="formula">
+      <div class="equation">f(1) = 0<br>f(n) = ( f(n − 1) + 3 ) <span>mod</span> n</div>
+      <table aria-label="从一人环逐步算到七人环"><!-- positions --></table>
+    </div>
+    <div>
+      <h2>从一个人往回推</h2>
+      <p>用 <i>f(n)</i> 表示 <i>n</i> 个人里最后留下的位置。只有一人时，位置就是 0。每多一人，就把上一次的位置加 3，再除以当前人数取余。</p>
+      <p>六人时留下的位置是 0。换回七人环，0 加 3 得到位置 3，也就是 <strong><!-- survivor --> 号</strong>。</p>
+    </div>
+  </section>
+  <section class="panel" id="code">
     <pre lang="en"><code>const ring = [1, 2, 3, 4, 5, 6, 7]
 let i = 0
 
@@ -86,66 +178,109 @@ while (ring.length &gt; 1) {
 
 console.log(ring[0]) <span>// <!-- survivor --></span></code></pre>
     <div>
-      <small>JavaScript</small>
-      <h2>为什么只加 2？</h2>
-      <p>起点已经报了 1，再走两步就报到 3。用剩余人数取模，走到末尾就能绕回开头。</p>
-      <p><code>splice</code> 删除出列者，后一人补到原下标。若删掉的是末位，下一轮取模时就会绕回去。</p>
+      <small>JavaScript <span>/</span> 逐轮模拟</small>
+      <h2>公式加 3，代码为什么加 2？</h2>
+      <p>公式加 3，是因为<strong>下一轮的起点</strong>往前移了三位。这段代码要找<strong>本轮出列的人</strong>。起点已经报了 1，往前走两步就报到 3。</p>
+      <p><code>splice</code> 删掉出列者，下一人补到原下标。<code>%</code> 负责绕回开头。</p>
     </div>
   </section>
   <footer><a href="./">← 全部示例</a><a href="#top">回到开头 ↑</a></footer>
   <script>
     const steps = [...document.querySelectorAll('.step')]
     const seats = [...document.querySelectorAll('.seat')]
-    const caption = document.querySelector('figcaption')
+    const ledger = [...document.querySelectorAll('figcaption i')]
+    const hand = document.querySelector('#hand')
+    const trail = document.querySelector('#trail')
+    const readout = document.querySelector('#readout')
     const statusText = document.querySelector('#status')
     const detail = document.querySelector('#detail')
-    const compact = matchMedia('(max-width:760px)')
     const reduced = matchMedia('(prefers-reduced-motion:reduce)')
+    const stacked = matchMedia('(max-width:760px) and (min-height:491px), (max-width:760px) and (orientation:portrait)')
     let active = -1
-    let timer
+    let frame
 
-    function display(number, state, title, subtitle) {
-      seats.forEach(seat => seat.classList.remove('call','out','last'))
-      if (number) seats[number - 1].classList.add(state)
-      statusText.textContent = title
-      detail.textContent = subtitle
+    function point(angle, start) {
+      hand.setAttribute('transform','rotate(' + angle + ')')
+      trail.setAttribute('transform','rotate(' + start + ')')
+      trail.setAttribute('stroke-dasharray',Math.max(0,angle-start) + ' 360')
     }
 
-    function count(numbers, index) {
-      const seat = numbers[index]
-      if (index === numbers.length - 1) {
-        display(seat, 'out', seat + ' 号', '报 3 · 出列')
-        return
-      }
-      display(seat, 'call', seat + ' 号', '报 ' + (index + 1))
-      timer = setTimeout(() => count(numbers, index + 1), 540)
+    function display(number,label,out=false) {
+      statusText.textContent = String(number).padStart(2,'0')
+      detail.textContent = label
+      readout.classList.toggle('out',out)
     }
 
     function show(index) {
-      clearTimeout(timer)
-      const { counted, winner } = steps[index].dataset
+      cancelAnimationFrame(frame)
+      const {stops,winner} = steps[index].dataset
       const gone = steps.slice(1,index).map(step => step.dataset.out)
-      seats.forEach(seat => seat.classList.toggle('empty',gone.includes(seat.dataset.seat)))
-      caption.textContent = '顺时针报数'
-      if (winner) {
-        caption.textContent = '出列顺序　' + gone.join(' → ')
-        return display(winner, 'last', winner + ' 号', '最后一人')
+      seats.forEach(seat => seat.setAttribute('class',gone.includes(seat.dataset.seat) ? 'seat empty' : 'seat'))
+      ledger.forEach((slot,i) => {
+        slot.textContent = gone[i] || '–'
+        slot.className = gone[i] ? 'done' : ''
+      })
+      if (!stops) {
+        const number = Number(winner || 1)
+        const angle = (number-1)*360/seats.length
+        seats[number-1].classList.add('called')
+        point(angle,angle)
+        display(winner || seats.length,winner ? '最后留下' : '圈内人数')
+        return
       }
-      if (!counted) return display(null, '', '7 人围圈', '报 3 出列')
-      const numbers = counted.split(',')
-      caption.textContent = '第 ' + index + ' 轮　' + numbers.join(' 号 → ') + ' 号'
-      count(numbers, reduced.matches ? numbers.length - 1 : 0)
+
+      const angles = stops.split(',').map(Number)
+      const calls = [...steps[index].querySelectorAll('li')]
+      calls.forEach(call => call.classList.remove('reached'))
+      function arrive(i) {
+        const number = calls[i].dataset.number
+        const last = i === calls.length-1
+        calls[i].classList.add('reached')
+        seats[number-1].classList.add(last ? 'out' : 'called')
+        display(number,last ? '本轮出列' : '报 ' + (i+1),last)
+        if (last) {
+          ledger[index-1].textContent = number
+          ledger[index-1].className = 'recent'
+        }
+      }
+      if (reduced.matches) {
+        angles.forEach((_,i) => arrive(i))
+        point(angles.at(-1),angles[0])
+        return
+      }
+
+      // Move past empty seats without registering a count. Only arrivals count.
+      let from = gone.length ? (gone.at(-1)-1)*360/seats.length : angles[0]
+      if (from > angles[0]) from -= 360
+      let next = 0
+      let start = performance.now()
+      display(seats.length-gone.length,'圈内人数')
+      function sweep(now) {
+        const distance = angles[next]-from
+        const duration = 175 + distance*1.4
+        const t = Math.max(0,Math.min(1,(now-start)/duration))
+        point(from+distance*t*t*(3-2*t),angles[0])
+        if (t === 1) {
+          arrive(next)
+          from = angles[next++]
+          if (next === angles.length) return
+          start = now+320
+        }
+        frame = requestAnimationFrame(sweep)
+      }
+      frame = requestAnimationFrame(sweep)
     }
 
     function follow() {
-      const focus = innerHeight * (compact.matches ? .72 : .50)
+      const focus = innerHeight*(stacked.matches ? .73 : .50)
       const index = Math.max(0,steps.findLastIndex(step => step.getBoundingClientRect().top <= focus))
       if (active === index) return
       active = index
       show(index)
     }
-    addEventListener('scroll', follow, { passive:true })
-    addEventListener('resize', follow)
+    addEventListener('scroll',follow,{passive:true})
+    addEventListener('resize',follow)
+    reduced.addEventListener('change',() => show(active))
     follow()
   </script>
 </body>

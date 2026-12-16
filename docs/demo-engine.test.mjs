@@ -101,6 +101,25 @@ test('Josephus counts clockwise, skips empty seats and resumes at the next perso
   assert.equal(trace(5,2).survivor,3)
 })
 
+test('the Josephus dial moves clockwise across gaps and makes the final full turn',async()=>{
+  const {trace,route}=await import('./josephus.mjs')
+  const paths=trace(7,3).rounds.map(({counted})=>route(counted,7))
+  assert.deepEqual(paths.map(angles=>angles.map(a=>Math.round(a*7/360))),[
+    [0,1,2],[3,4,5],[6,7,8],[3,4,6],[0,3,4],[0,3,7]
+  ])
+  assert.equal(paths.at(-1).at(-1),360)
+})
+
+test('zero-based Josephus recurrence matches the seats left by simulation',async()=>{
+  const {trace,survivorPositions}=await import('./josephus.mjs')
+  assert.deepEqual(survivorPositions(7,3),[0,1,1,0,3,0,3])
+  for(const interval of [1,2,3,6,11]){
+    survivorPositions(20,interval).forEach((position,i)=>{
+      assert.equal(position+1,trace(i+1,interval).survivor)
+    })
+  }
+})
+
 test('the JSON tab copies the exact importable story for the current problem',async()=>{
   const {storyText}=await import('./demo-engine.mjs')
   const problems=[...Object.values(examples),variant]
