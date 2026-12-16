@@ -9,7 +9,9 @@ import Diagram from "./diagram"
 import RopeBoard from "./rope-board"
 import Formula from "./formula"
 
-const accent = theme => theme.styles.CodeSurfer.tokens["builtin changed keyword punctuation operator tag deleted string attr-value char number inserted"].color
+import {lessonStyle,boardTexture} from "./lesson-styles.mjs"
+import CountBoard from "./count-board"
+
 
 // Wave owns scroll, focus threshold, sticky layout and both springs.
 // Only the contents of its left column change for a non-code lesson.
@@ -50,7 +52,7 @@ function useConstruction(ref,currentStep,count,kind) {
       let from=cursor.current
       if(Math.abs(to-from)>2.1)from=to-Math.sign(to-from)
       if(to===from)return
-      const duration=(kind==="rope"?1850:kind==="median"&&to===1?2200:1450)*Math.min(1.25,Math.max(.35,Math.abs(to-from)))
+      const duration=(kind==="units"?1900:kind==="rope"?1850:kind==="median"&&to===1?2200:1450)*Math.min(1.25,Math.max(.35,Math.abs(to-from)))
       const start=performance.now()
       const advance=now=>{
         const u=Math.max(0,Math.min(1,(now-start)/duration))
@@ -76,16 +78,25 @@ function useConstruction(ref,currentStep,count,kind) {
 const Surface=React.memo(function Surface({steps,currentStep,variant}) {
   const container=React.useRef(null)
   const { theme }=useThemeUI()
-  const mint=accent(theme)
-  const {scene,title,rope}=steps[0]
-  const p=useConstruction(container,currentStep,steps.length,rope?"rope":scene?.kind)
-  return <div ref={container} sx={{variant:"styles.waves."+variant+".StickerContainer",bg:"darkBackground",color:"lightText"}}>
+  const {scene,title,rope,presentation}=steps[0]
+  const board=lessonStyle(presentation?.id)
+  const texture=boardTexture(board)
+  const units=presentation?.unitPlan
+  const p=useConstruction(container,currentStep,steps.length,units?"units":rope?"rope":scene?.kind)
+  // Resolve the container before adding responsive colours. A second
+  // media query on a theme-ui variant can drop its desktop dimensions.
+  return <div ref={container} sx={{...theme.styles.waves[variant].StickerContainer,
+    bg:["darkBackground","transparent"],color:"lightText",
+    ...(texture.backgroundImage?{backgroundImage:[texture.backgroundImage,"none"],backgroundSize:texture.backgroundSize}:{})}}>
     <div sx={{variant:"styles.waves."+variant+".Sticker",overflow:"hidden"}}>
-      {scene&&<div style={{height:rope?"70%":"62%"}}>
-        {rope?<RopeBoard plan={rope} p={p} title={title}/>:<Diagram scene={scene} p={p} mint={mint} theme={theme} title={title}/>}
+      {scene&&<div style={{height:rope?"70%":"62%",position:"relative"}}>
+        {rope?<RopeBoard plan={rope} p={p} title={title} palette={board}/>:
+          units?<CountBoard plan={units} p={p} style={board} title={title}/>:
+          <Diagram scene={scene} p={p} mint={board.accent} theme={theme} title={title}
+            palette={board} solid={presentation?.bars && board.bars==="solid"}/>}
       </div>}
       <div style={{height:rope?"30%":scene?"38%":"100%"}}>
-        <Formula steps={steps} p={p} mint={mint} ink={theme.colors.lightText}/>
+        <Formula steps={steps} p={p} mint={board.formula} ink={board.ink}/>
       </div>
     </div>
   </div>
@@ -94,9 +105,9 @@ function Board({steps,currentStep,variant}) {
   return <Surface steps={steps} currentStep={currentStep} variant={variant}/>
 }
 
-function Section({ q, single, last }) {
+function Section({ q, single, last, presentation }) {
   const columns=()=>{
-    const boards=q.steps.map(step=>({...step,scene:q.scene,rope:q.rope,title:q.title}))
+    const boards=q.steps.map(step=>({...step,presentation,scene:q.scene,rope:q.rope,title:q.title}))
     const prose=q.steps.map(({text},i)=>(
       <div key={i}>
         {i===0 && <React.Fragment>
@@ -115,7 +126,7 @@ function Section({ q, single, last }) {
   </section>
 }
 
-export default function Lesson({questions,intro}) {
+export default function Lesson({questions,intro,presentation}) {
   React.useEffect(()=>{
     // The final section can be shorter than the viewport. Recompute after fonts load.
     const sync=()=>{
@@ -140,6 +151,6 @@ export default function Lesson({questions,intro}) {
   },[])
   return <React.Fragment>
     <Paragraphs lines={intro}/>
-    {questions.map((q,i)=><Section key={q.number} q={q} single={questions.length===1} last={i===questions.length-1}/>)}
+    {questions.map((q,i)=><Section key={q.number} q={q} presentation={presentation} single={questions.length===1} last={i===questions.length-1}/>)}
   </React.Fragment>
 }

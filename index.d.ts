@@ -1,4 +1,18 @@
 export type Layout = 'bars' | 'draw'
+export type StyleId = 'slate' | 'paper'
+export interface LessonStyle {
+  id: StyleId
+  animation: AnimationId
+  name: string
+  description: string
+  version: number
+}
+export type AnimationId = 'units' | 'continuous'
+export interface RenderOptions {
+  style?:StyleId
+  animation?:AnimationId
+}
+export function listStyles(): LessonStyle[]
 export interface Bar {
   id: string
   row: 1 | 2 | 3
@@ -64,5 +78,5 @@ export function authorSpec(layout?:Layout|'auto'):Spec
 export function authorPrompt(problem?:string):string
 export function draftLesson(problem:string, provider:(request:ModelRequest)=>unknown|Promise<unknown>,
   options?:{maxRepairs?:0|1|2}):Promise<((Candidate & {lesson:Lesson})|Repair|Review) & {attempts:number}>
-export function checkLesson(lesson:unknown): Candidate | Repair
-export function renderLesson(lesson:unknown): (Candidate & {html:string}) | Repair
+export function checkLesson(lesson:unknown, options?:RenderOptions): Candidate | Repair
+export function renderLesson(lesson:unknown, options?:RenderOptions): (Candidate & {html:string}) | Repair

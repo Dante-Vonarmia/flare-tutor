@@ -4,7 +4,7 @@ import {tmpdir} from 'node:os'
 import {join, resolve} from 'node:path'
 import {createInterface} from 'node:readline'
 import pkg from './package.json' with {type: 'json'}
-import {teachingSpec, authorSpec, checkLesson, renderLesson} from './index.mjs'
+import {teachingSpec, authorSpec, checkLesson, renderLesson, listStyles} from './index.mjs'
 
 const versions = ['2025-11-25', '2025-06-18']
 const schema = (properties, required) => ({type: 'object', properties, required, additionalProperties: false})
@@ -20,6 +20,8 @@ const tools = [
     inputSchema: schema({
       problem: {type: 'string', minLength: 1, maxLength: 2000},
       story: {type: 'object', description: '符合 get_teaching_spec 返回的 schema 的分镜对象'},
+      style: {type: 'string', enum: listStyles().map(s => s.id), description: '可选的讲解风格。切换风格时沿用同一份分镜。'},
+      animation: {type: 'string', enum: ['units', 'continuous'], description: '省略时随风格选择。units 用于支持的整数和差题，逐个计数和分组。continuous 使用连续比例条。'},
       mode: {type: 'string', enum: ['check', 'render'], default: 'check'}
     }, ['problem', 'story'])
   }
@@ -59,9 +61,9 @@ async function call(tool, args) {
     }
   }
   if (tool.name === 'get_teaching_spec') return !args.layout || args.layout==='auto' ? authorSpec() : teachingSpec(args.layout)
-  const {problem, story, mode} = args
-  if (mode !== 'render') return checkLesson({problem, story})
-  const {html, ...report} = renderLesson({problem, story})
+  const {problem, story, mode, style, animation} = args
+  if (mode !== 'render') return checkLesson({problem, story}, {style, animation})
+  const {html, ...report} = renderLesson({problem, story}, {style, animation})
   if (report.ok) report.path = await save(html)
   return report
 }

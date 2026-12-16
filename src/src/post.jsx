@@ -6,9 +6,14 @@ import Layout from "./layout"
 import ContentWithAside from "./content-with-aside"
 import Body, { post } from "article:body"
 
+import {lessonStyle,boardTexture} from "./lesson-styles.mjs"
+
+const board=lessonStyle(document.documentElement.dataset.tutorStyle) || lessonStyle()
+const viewerTheme={...theme,colors:{...theme.colors,darkBackground:board.board,lightText:board.ink}}
+
 ReactDOM.render(
-  <ThemeProvider theme={theme}>
-    <Layout responsive>
+  <ThemeProvider theme={viewerTheme}>
+    <Layout responsive surface={boardTexture(board)}>
       <main>
         <ContentWithAside
           main={

@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FLARE Tutor · 数学例题</title>
+  <meta name="color-scheme" content="only light">
+  <title>FLARE Tutor · 数学图解</title>
   <style>
     * { box-sizing: border-box }
     body {
@@ -29,7 +30,7 @@
       gap: clamp(28px, 4vw, 52px);
       margin: clamp(36px, 8vh, 88px) 0;
     }
-    main svg { display: block; width: 100%; border-radius: 5px }
+    main svg, main img { display: block; width: 100%; height: auto; border-radius: 5px }
     .caption { margin-top: 21px; gap: 12px; color: #49645b; font-size: 14px }
     .caption::after { content: "↗"; margin-left: auto; font: 24px/1 system-ui }
     .number { font: italic 21px Georgia, serif }
@@ -53,8 +54,10 @@
       h2 { margin-top: 5px }
     }
   </style>
+  <link rel="stylesheet" href="editor.css">
 </head>
 <body>
+<div id="home">
   <header>
     <h1>
       <svg viewBox="0 0 36 36" aria-hidden="true">
@@ -64,72 +67,135 @@
       FLARE Tutor
     </h1>
     <nav aria-label="项目链接">
-      <a href="https://www.npmjs.com/package/@dva89/flare-tutor">npm ↗</a>
-      <a href="https://github.com/Dante-Vonarmia/flare-tutor">GitHub ↗</a>
+      <a class="external" href="https://www.npmjs.com/package/@dva89/flare-tutor">npm ↗</a>
+      <a class="external" href="https://github.com/Dante-Vonarmia/flare-tutor">GitHub ↗</a>
+      <a href="#create" class="solid">生成图解
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2v15m-7-7 7 7 7-7"/></svg>
+      </a>
     </nav>
   </header>
 
-  <main aria-label="数学例题">
-    <a href="triangle.html#q1-s1">
-      <svg viewBox="0 0 500 304" role="img" aria-label="沿对角线分开的两个直角三角形，直角边分别长 6 厘米和 8 厘米">
-        <defs>
-          <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-            <path d="M24 0H0V24" stroke="#fff" stroke-opacity=".11" fill="none"/>
-          </pattern>
-          <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-            <path d="M0 0V8" stroke="#aaf6d9" stroke-opacity=".65" stroke-width="2"/>
-          </pattern>
-        </defs>
-        <rect width="500" height="304" fill="#1b3432"/>
-        <rect width="500" height="304" fill="url(#grid)"/>
-        <g stroke-linejoin="round" stroke-width="2">
-          <path d="M122 90v144h192z" fill="#aaf6d9" stroke="#aaf6d9"/>
-          <path d="M122 218h16v16" fill="none" stroke="#1b3432"/>
-          <path d="M186 54h192v144z" fill="url(#hatch)" stroke="#aaf6d9"/>
-          <path d="M362 54v16h16" fill="#1b3432" stroke="#aaf6d9"/>
-        </g>
-        <g fill="#e0fff2" font-family="Georgia, serif" font-size="19" text-anchor="middle">
-          <text x="218" y="263">8 cm</text>
-          <text x="85" y="169">6 cm</text>
-        </g>
-      </svg>
-      <div class="caption"><span class="number">01</span> 平面几何</div>
-      <h2>底乘高，为什么还要除以 2？</h2>
-    </a>
+  <main id="gallery" aria-label="数学例题">
+    <article>
+      <a href="triangle.html#q1-s1">
+        <svg viewBox="0 0 500 304" role="img" aria-label="沿对角线分开的两个直角三角形，直角边分别长 6 厘米和 8 厘米">
+          <defs>
+            <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M24 0H0V24" stroke="#fff" stroke-opacity=".11" fill="none"/>
+            </pattern>
+            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+              <path d="M0 0V8" stroke="#aaf6d9" stroke-opacity=".65" stroke-width="2"/>
+            </pattern>
+          </defs>
+          <rect width="500" height="304" fill="#1b3432"/>
+          <rect width="500" height="304" fill="url(#grid)"/>
+          <g stroke-linejoin="round" stroke-width="2">
+            <path d="M122 90v144h192z" fill="#aaf6d9" stroke="#aaf6d9"/>
+            <path d="M122 218h16v16" fill="none" stroke="#1b3432"/>
+            <path d="M186 54h192v144z" fill="url(#hatch)" stroke="#aaf6d9"/>
+            <path d="M362 54v16h16" fill="#1b3432" stroke="#aaf6d9"/>
+          </g>
+          <g fill="#e0fff2" font-family="Georgia, serif" font-size="19" text-anchor="middle">
+            <text x="218" y="263">8 cm</text>
+            <text x="85" y="169">6 cm</text>
+          </g>
+        </svg>
+        <div class="caption"><span class="number">01</span> 平面几何 · 旋转拼合</div>
+        <h2>底乘高，为什么还要除以 2？</h2>
+      </a>
+      <div class="secondary">
+        <a href="triangle.html" download="三角形面积.html">下载课件</a>
+        <a href="triangle.json" download="三角形面积.json">下载分镜 JSON</a>
+      </div>
+    </article>
 
-    <a href="cards.html#q1-s1">
-      <svg viewBox="0 0 500 304" role="img" aria-label="小林和小悦共有 36 张卡片，小林比小悦多 8 张">
-        <defs>
-          <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
-            <circle cx="8" cy="8" r="1" fill="#70572e" opacity=".2"/>
-          </pattern>
-          <pattern id="cards" width="12" height="50" patternUnits="userSpaceOnUse" x="126">
-            <path d="M0 0v50" stroke="#fffcf4" stroke-width="2"/>
-          </pattern>
-        </defs>
-        <rect width="500" height="304" fill="#f3e6cc"/>
-        <rect width="500" height="304" fill="url(#dots)"/>
-        <g fill="#1b554c">
-          <rect x="126" y="100" width="168" height="49" rx="3"/>
-          <rect x="126" y="174" width="168" height="49" rx="3"/>
-        </g>
-        <rect x="294" y="100" width="96" height="49" rx="3" fill="#cf562e"/>
-        <path d="M126 100h264v49H126zM126 174h168v49H126z" fill="url(#cards)"/>
-        <g fill="none" stroke-width="1.5">
-          <path d="M294 91v-9h96v9" stroke="#ae4122"/>
-          <path d="M402 100h8v54l7 7-7 7v55h-8" stroke="#343c35"/>
-        </g>
-        <g font-family="Georgia, Songti SC, serif" font-size="19" text-anchor="middle" fill="#343c35">
-          <text x="84" y="131">小林</text>
-          <text x="84" y="205">小悦</text>
-          <text x="342" y="70" fill="#a73c1b">8 张</text>
-          <text x="450" y="168">36 张</text>
-        </g>
-      </svg>
-      <div class="caption"><span class="number">02</span> 和差问题</div>
-      <h2>小林和小悦各有几张卡片？</h2>
-    </a>
+    <article>
+      <a href="cards.html#q1-s1">
+        <img src="cards.svg" width="500" height="304" alt="小林和小悦共有 36 张卡片，小林比小悦多 8 张">
+        <div class="caption"><span class="number">02</span> 和差问题 · 逐张分组</div>
+        <h2>小林和小悦各有几张卡片？</h2>
+      </a>
+      <div class="secondary">
+        <a href="cards.html" download="和差问题-点阵纸.html">下载课件</a>
+        <a href="cards-lines.html#q1-s1">用连续线段看同一道题 ↗</a>
+      </div>
+    </article>
   </main>
+
+  <section id="create" aria-labelledby="create-title">
+    <div class="intro">
+      <p class="mode">本地模拟 · 未接入在线 AI</p>
+      <h2 id="create-title">生成图解</h2>
+      <p>试着改一改和差题或折扣题的数字。浏览器会用内置模板模拟 AI 生成图解的过程，题目不会上传。</p>
+      <p>想讲别的题？可以让自己的 AI 按规范编写分镜，再导入这里预览。</p>
+      <a class="offline soft" href="tutor.html" download="FLARE-Tutor.html">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 12v5h16v-5"/></svg>
+        下载离线生成器
+      </a>
+    </div>
+    <form id="composer" autocomplete="off">
+      <div class="row">
+        <label for="question">原题</label>
+        <span>
+          <button type="button" class="soft" data-example="cards">和差题</button>
+          <button type="button" class="soft" data-example="discount">折扣题</button>
+          <button type="button" class="soft" data-example="triangle">三角形</button>
+        </span>
+      </div>
+      <textarea id="question" required maxlength="2000" rows="3" placeholder="输入题目，或选择一条例题"></textarea>
+      <details id="check">
+        <summary>核对参考答案（选填）</summary>
+        <input type="text" id="reference" aria-label="参考答案" maxlength="500" placeholder="小林有 22 张，小悦有 14 张。">
+      </details>
+      <details id="ai">
+        <summary>使用自己的 AI</summary>
+        <p>先填原题，去掉个人信息。复制题目和分镜规范，发给你的 AI，再把它返回的 JSON 粘贴到下面。请在授课前核对推导。</p>
+        <button id="copy" type="button" class="soft">复制规范和原题</button>
+        <span id="copied" role="status"></span>
+        <textarea id="prompt" rows="4" hidden readonly aria-label="规范和原题"></textarea>
+        <label for="draft">AI 分镜 JSON</label>
+        <textarea id="draft" rows="5" spellcheck="false" placeholder="粘贴与上方原题对应的分镜"></textarea>
+      </details>
+      <fieldset>
+        <legend>图示与动画</legend>
+        <div class="choices">
+          <label>
+            <svg viewBox="0 0 72 44" aria-hidden="true">
+              <defs><pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".65" fill="#d6c7aa"/></pattern></defs>
+              <rect width="72" height="44" fill="#f3e6cc"/>
+              <rect width="72" height="44" fill="url(#dots)"/>
+              <path class="tri" fill="#1b554c" d="M16 35V11l32 24zM24 8h32v24z"/>
+              <g class="strips" stroke-width="9" stroke-dasharray="4 1">
+                <path d="M11 15h30M11 29h30" stroke="#1b554c"/>
+                <path d="M41 15h20" stroke="#bf4e28"/>
+              </g>
+            </svg>
+            <span>点阵纸<small>逐个分组</small></span>
+            <input type="radio" name="styleId" value="paper" checked>
+          </label>
+          <label>
+            <svg viewBox="0 0 72 44" aria-hidden="true">
+              <rect width="72" height="44" fill="#202226"/>
+              <path class="tri" fill="#aaf6d9" d="M16 35V11l32 24zM24 8h32v24z"/>
+              <g class="strips" fill="none" stroke-width="1.3">
+                <path d="M11 11h30v8H11zM11 25h30v8H11z" stroke="#dfddd9"/>
+                <path d="M41 11h20v8H41z" stroke="#aaf6d9"/>
+              </g>
+            </svg>
+            <span>深色板书<small>连续线段</small></span>
+            <input type="radio" name="styleId" value="slate">
+          </label>
+        </div>
+      </fieldset>
+      <p id="error" role="alert"></p>
+      <div class="submit">
+        <p class="hint">生成后可下载 HTML 课件和分镜 JSON。</p>
+        <button type="submit" class="solid" id="make" disabled>生成图解</button>
+      </div>
+      <noscript>请启用 JavaScript 后使用生成器。</noscript>
+    </form>
+  </section>
+
   <footer>
     <span>选一道题，上下滚动查看每一步推导。</span>
     <span>
@@ -137,6 +203,21 @@
       <a href="https://github.com/pomber">Rodrigo Pombo</a>《<a href="https://pomb.us/build-your-own-react/" lang="en">Build your own React</a>》
     </span>
     <span>课件渲染　<a href="https://react.dev/">React</a></span>
+    <span class="wide-links">
+      <a href="https://www.npmjs.com/package/@dva89/flare-tutor">npm ↗</a>
+      <a href="https://github.com/Dante-Vonarmia/flare-tutor">GitHub ↗</a>
+    </span>
   </footer>
+</div>
+<section id="reader" aria-label="图解预览" hidden>
+  <nav aria-label="课件操作">
+    <button type="button" id="back">← 返回改题</button>
+    <span id="review"></span>
+    <a id="save-page" download>下载课件</a>
+    <a id="save-json" download>下载分镜 JSON</a>
+  </nav>
+  <iframe id="lesson" title="逐步图解" sandbox="allow-scripts"></iframe>
+</section>
+<script src="generator.js"></script>
 </body>
 </html>

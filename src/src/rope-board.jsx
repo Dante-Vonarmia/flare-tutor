@@ -3,7 +3,7 @@ import {clamp,phase,mix} from './ink.mjs'
 import {drawScissors} from './rope-scissors.mjs'
 import {ropeTexture,drawEnd,lengthPx as L,heightPx as H,supersample as SS} from './rope-texture.mjs'
 
-const cream='#e4e0d9', mint='#aaf6d9'
+import {lessonStyle} from './lesson-styles.mjs'
 const uncut={parts:[{a:0,b:1,label:'全长 ？',hot:true}],whole:''}
 const width=b=>L*(b.b-b.a)
 function pose(frame,i) {
@@ -80,7 +80,7 @@ function measure(c,x1,x2,y,text,color,above=false){
   c.restore()
 }
 
-function annotations(ctx,frame,alpha){
+function annotations(ctx,frame,alpha,{ink:cream,accent:mint}){
   if(alpha<=.001)return
   ctx.save();ctx.globalAlpha=alpha
   frame.parts.forEach((b,i)=>{
@@ -102,7 +102,7 @@ function clipPoint(frame,cut){
   const part=frame.parts[i]
   return point(pose(frame,i),width(part),(cut-part.a)/(part.b-part.a))
 }
-function drawFrame(c,from,to,t,nextCut,arrive=false){
+function drawFrame(c,from,to,t,nextCut,arrive,palette){
   const cut=to.cut, split=cut!=null
   const snap=split?.41:0, fall=phase(t,snap,split?.9:.86)
   const relax=phase(t,snap,snap+.11)
@@ -142,11 +142,11 @@ function drawFrame(c,from,to,t,nextCut,arrive=false){
     })
   }
   blades('front')
-  annotations(c,from,1-phase(t,.02,.23))
-  annotations(c,to,phase(t,.65,.97))
+  annotations(c,from,1-phase(t,.02,.23),palette)
+  annotations(c,to,phase(t,.65,.97),palette)
 }
 
-function paint(canvas,plan,p){
+function paint(canvas,plan,p,palette){
   const ctx=canvas.getContext('2d')
   const scale=Math.min(canvas.width/400,canvas.height/248)
   ctx.setTransform(1,0,0,1,0,0)
@@ -158,12 +158,12 @@ function paint(canvas,plan,p){
   const next=plan[i+1]?.reset?null:plan[i+1]?.cut
   if(after.reset){
     // Verification retraces the same cuts on the original whole, no extra rope.
-    if(t<.33)drawFrame(ctx,uncut,before,1-t/.33,null)
-    else drawFrame(ctx,uncut,after,(t-.33)/.67,next,true)
-  }else drawFrame(ctx,before,after,t,next)
+    if(t<.33)drawFrame(ctx,uncut,before,1-t/.33,null,false,palette)
+    else drawFrame(ctx,uncut,after,(t-.33)/.67,next,true,palette)
+  }else drawFrame(ctx,before,after,t,next,false,palette)
 }
 
-export default function RopeBoard({plan,p,title}){
+export default function RopeBoard({plan,p,title,palette=lessonStyle()}){
   const canvas=React.useRef(null),current=React.useRef(p)
   current.current=p
   React.useLayoutEffect(()=>{
@@ -172,15 +172,15 @@ export default function RopeBoard({plan,p,title}){
       const ratio=Math.min(3,Math.max(2,window.devicePixelRatio||1))
       el.width=Math.max(1,Math.round(el.clientWidth*ratio))
       el.height=Math.max(1,Math.round(el.clientHeight*ratio))
-      paint(el,plan,current.current)
+      paint(el,plan,current.current,palette)
     }
     const observer=new ResizeObserver(resize)
     observer.observe(el)
     resize()
     document.fonts.ready.then(()=>{if(el===canvas.current)resize()})
     return ()=>observer.disconnect()
-  },[plan])
-  React.useLayoutEffect(()=>{paint(canvas.current,plan,p)},[plan,p])
+  },[plan,palette])
+  React.useLayoutEffect(()=>{paint(canvas.current,plan,p,palette)},[plan,p,palette])
   const active=plan[Math.round(p)-1]
   return <canvas ref={canvas} role="img" data-scene="rope" data-progress={p.toFixed(3)}
     aria-label={title+' '+(active?active.parts.map(b=>b.label).join('，'):'一根完整的绳子')}

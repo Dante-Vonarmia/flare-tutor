@@ -145,3 +145,153 @@ test('A single repair response lists multiple narrow labels',()=>{
   assert.equal(result.status,'repair')
   assert.match(result.issue.hint,/可用宽度.*可用宽度/)
 })
+
+test('Style discovery is stable and identifiers are unique',async()=>{
+  const {listStyles}=await import('./index.mjs')
+  const styles=listStyles(), ids=styles.map(s=>s.id)
+  assert.ok(ids.includes('slate') && ids.includes('paper'))
+  assert.equal(new Set(ids).size,ids.length)
+  assert.deepEqual(listStyles(),styles)
+})
+
+test('Reject unknown or untrusted style identifiers before producing HTML',()=>{
+  const lesson=load('cards')
+  for(const style of ['unknown-style','constructor','__proto__','</script><script>alert(1)</script>','paper" onload="alert(1)']){
+    for(const run of [checkLesson,renderLesson]){
+      const result=run(lesson,{style})
+      assert.equal(result.ok,false)
+      assert.equal(result.status,'repair')
+      assert.equal(result.issue.code,'style')
+      assert.equal(result.issue.path,'style')
+      assert.ok(!('html' in result))
+    }
+  }
+})
+
+function styledPayload(html){
+  const scripts=[]
+  let policy
+  const visit=node=>{
+    if(node.tagName==='script')scripts.push(node)
+    if(node.tagName==='meta'){
+      const attrs=Object.fromEntries(node.attrs.map(a=>[a.name,a.value]))
+      if(attrs['http-equiv']==='Content-Security-Policy')policy=attrs.content
+    }
+    node.childNodes?.forEach(visit)
+  }
+  visit(parse(html))
+  assert.equal(scripts.length,2)
+  const [payload,viewer]=scripts
+  assert.ok(payload.attrs.some(a=>a.name==='id' && a.value==='tutor-data'))
+  assert.ok(payload.attrs.some(a=>a.name==='type' && a.value==='application/json'))
+  assert.ok(!viewer.attrs.some(a=>a.name==='src'))
+  const hash=createHash('sha256').update(viewer.childNodes[0].value).digest('base64')
+  const directives=policy.split(';').map(s=>s.trim())
+  assert.ok(directives.includes("default-src 'none'"))
+  assert.ok(directives.includes("script-src 'sha256-"+hash+"'"))
+  return JSON.parse(payload.childNodes[0].value)
+}
+
+for(const name of ['cards','triangle']){
+  test(name+' keeps teaching data, verification and hashed script policy across styles',()=>{
+    const lesson=load(name), before=structuredClone(lesson)
+    const report=checkLesson(lesson)
+    assert.equal(report.ok,true)
+    const {html:defaultHtml}=renderLesson(lesson)
+    const versions=['slate','paper'].map(style=>{
+      const {html,...renderReport}=renderLesson(lesson,{style})
+      assert.deepEqual(checkLesson(lesson,{style}),report)
+      assert.deepEqual(renderReport,report)
+      assert.deepEqual(lesson,before)
+      return {html,payload:styledPayload(html)}
+    })
+    const [slate,paper]=versions
+    assert.ok(defaultHtml===slate.html)
+    assert.ok(slate.html!==paper.html)
+    assert.deepEqual(slate.payload.data,paper.payload.data)
+    assert.notDeepEqual(slate.payload.presentation,paper.payload.presentation)
+  })
+}
+
+import {sampleUnits} from './src/src/unit-motion.mjs'
+import {unitPlan} from './src/src/count-model.mjs'
+import {parseSumDifference} from './src/answer-check.mjs'
+const planFor=(options={style:'paper'})=>styledPayload(renderLesson(load('cards'),options).html).presentation.unitPlan
+
+test('A single plan carries every real item through the entire lesson, with separate trial copies',()=>{
+  const plan=planFor()
+  assert.equal(plan.frames.length,12)
+  const view=p=>sampleUnits(plan,p)
+  const actual=p=>view(p).items.filter(c=>!c.copy)
+  const extra=p=>actual(p).filter(c=>c.orange===1).map(c=>c.id).sort((a,b)=>a-b)
+  assert.equal(view(0).items.length,0)
+  assert.ok(actual(.5).length>1 && actual(.5).length<36)
+  assert.equal(view(2).items.filter(c=>c.y===100).length,18)
+  assert.equal(view(3).items.filter(c=>c.copy).length,8)
+  assert.equal(view(4).marks.find(m=>m.type==='brace').label,'44 张')
+  assert.equal(view(4).items.filter(c=>c.copy&&c.strike===1).length,8)
+  assert.equal(view(5).marks.find(m=>m.type==='brace').label,'36 张')
+  assert.equal(extra(5).length,8)
+  for(const p of [6,7,8,9,10,11,12])assert.deepEqual(extra(p),extra(5))
+  assert.equal(view(7).items.filter(c=>c.y===158).length,28)
+  assert.equal(view(8).items.filter(c=>c.y===196).length,14)
+  assert.equal(view(10).items.filter(c=>c.y===100).length,22)
+  assert.equal(new Set(actual(12).map(c=>c.y)).size,1)
+  assert.equal(view(12).marks.find(m=>m.id==='whole').label,'36 张')
+  // Movement is staggered, not a rigid displacement of all eight units.
+  for(const p of [5.3,9.7])assert.ok(new Set(actual(p).filter(c=>c.orange===1).map(c=>c.y)).size>=3)
+  const ids=Array.from({length:36},(_,i)=>i)
+  for(let i=60;i<=720;i++){
+    const {items,dx,height}=view(i/60)
+    assert.deepEqual(items.filter(c=>!c.copy).map(c=>c.id).sort((a,b)=>a-b),ids)
+    for(const [index,c] of items.entries()){
+      assert.ok(c.left>=0 && c.left+dx<=500 && c.y>=0 && c.y+height<=304)
+      for(const other of items.slice(index+1)){
+        assert.ok(Math.abs(c.left-other.left)>=dx-Math.min(dx*.18,1.25)-.001 ||
+          Math.abs(c.y-other.y)>=height-.001,'overlap at '+i/60)
+      }
+    }
+  }
+  const before=view(5.37)
+  view(12); view(1)
+  assert.deepEqual(view(5.37),before)
+})
+
+test('Palette and motion override independently, explicit unsupported requests do not render',()=>{
+  const plan=planFor()
+  assert.deepEqual(planFor({style:'slate',animation:'units'}),plan)
+  assert.equal(planFor({style:'paper',animation:'continuous'}),undefined)
+  assert.equal(planFor({style:'slate'}),undefined)
+  for(const [lesson,animation] of [[load('cards'),'injected'],[load('triangle'),'units']]){
+    const report=renderLesson(lesson,{animation})
+    assert.equal(report.issue.code,'animation')
+    assert.equal(report.html,undefined)
+    assert.deepEqual(report,checkLesson(lesson,{animation}))
+  }
+  const other=load('cards')
+  other.story.steps[4].visual[0].label='另一组'
+  const automatic=renderLesson(other,{style:'paper'})
+  assert.ok(automatic.ok)
+  assert.equal(styledPayload(automatic.html).presentation.animation,'continuous')
+  assert.equal(renderLesson(other,{style:'paper',animation:'units'}).issue.code,'animation')
+})
+
+test('Counts use names, labels and quantities without relying on a step number or a bar id',()=>{
+  const facts=parseSumDifference('甲和乙共有21本书，甲比乙少3本书，两人各有多少本书？')
+  assert.equal(facts.more,'乙')
+  const frame=[
+    {row:3,start:0,length:21,label:'21 本'}, {row:2,start:0,length:9,label:'甲 ?'},
+    {row:1,start:9,length:3,label:'3本'}, {row:1,start:0,length:9,label:'乙？'}
+  ]
+  const classify=(visual,input)=>unitPlan([{visual}],input)
+  assert.deepEqual(classify(frame,facts),{facts,frames:['included']})
+  for(const change of [x=>x[0].length++,x=>x[1].start++,x=>x[2].label='4 本',x=>delete x[2].label,
+    x=>x[3].label='甲 ?',x=>x[2].start++,x=>x.pop()]){
+    const other=structuredClone(frame)
+    change(other)
+    assert.equal(classify(other,facts),null)
+  }
+  assert.equal(classify(frame,null),null)
+  assert.equal(classify(frame,{...facts,unit:'元'}),null)
+  assert.equal(classify(frame,{...facts,larger:80}),null)
+})

@@ -1,0 +1,54 @@
+import {mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:fs'
+import {build} from 'esbuild'
+import {renderLesson} from '../index.mjs'
+import {loadViewerAssets} from '../src/viewer-assets.mjs'
+
+const read=file=>readFileSync(file,'utf8')
+const site='artifacts/pages'
+const files=new Map()
+const home=read('docs/index.html')
+const css=read('docs/editor.css')
+files.set('index.html',home)
+files.set('editor.css',css)
+files.set('cards.svg',read('docs/cards.svg'))
+
+for(const [name,source,style,animation] of [
+  ['triangle','triangle','slate','continuous'],
+  ['cards','cards','paper','units'],
+  ['cards-lines','cards','slate','continuous']
+]){
+  const json=read('examples/'+source+'.json')
+  const result=renderLesson(JSON.parse(json),{style,animation})
+  if(!result.ok)throw Error(result.issue.hint)
+  files.set(source+'.json',json)
+  files.set(name+'.html',result.html)
+}
+
+// Embed precisely the same renderer, notices and script hash in both editors.
+const viewer=loadViewerAssets(new URL('../',import.meta.url))
+const bundle=await build({
+  entryPoints:['docs/generator.mjs'],bundle:true,write:false,minify:true,
+  platform:'browser',format:'iife',target:'es2022',charset:'utf8',
+  define:{__VIEWER__:JSON.stringify(viewer)}
+})
+const js=bundle.outputFiles[0].text
+files.set('generator.js',js)
+const offline=home.replace('<body>','<body class="standalone">')
+  .replace(/<nav aria-label="项目链接">[\s\S]*?<\/nav>/,'')
+  .replace(/<main [\s\S]*?<\/main>/,'')
+  .replace(/<footer>[\s\S]*?<\/footer>/,'')
+  .replace(/<a class="offline soft"[\s\S]*?<\/a>/,'')
+  .replace('<link rel="stylesheet" href="editor.css">',()=>'<style>'+css+'</style>')
+  .replace('<script src="generator.js"></script>',()=>'<script>'+js.replace(/<\/script/gi,'<\\/script')+'</script>')
+if(/<(link|img|script|a)\b[^>]* (src|href)=/i.test(offline.split('<script>')[0]) ||
+  !offline.includes('<script>') || !offline.includes(css))throw Error('Incomplete offline editor')
+files.set('tutor.html',offline)
+
+// Only deploy known files, even on a machine with other local build artifacts.
+mkdirSync(site,{recursive:true})
+for(const name of readdirSync(site))if(!files.has(name))throw Error('Unexpected Pages file: '+name)
+for(const [,url] of home.matchAll(/(?:src|href)="([^"#]+)(?:#[^"]*)?"/g)){
+  if(!url.startsWith('https://')&&!files.has(url))throw Error('Broken link: '+url)
+}
+for(const [file,content] of files)writeFileSync(site+'/'+file,content)
+console.log('Built '+files.size+' public files in '+site)

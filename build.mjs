@@ -2,8 +2,16 @@ import {readFileSync, writeFileSync, readdirSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {build} from 'esbuild'
+import {listStyles} from './src/src/lesson-styles.mjs'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
 const read=path=>readFileSync(path,'utf8')
+// Keep the public TypeScript union in sync with the runtime allowlist.
+const ids=listStyles().map(s=>s.id)
+if(new Set(ids).size!==ids.length || ids.some(id=>!/^[a-z][a-z0-9-]*$/.test(id)))throw Error('Invalid style IDs')
+const types=read('index.d.ts')
+const union=ids.map(id=>"'"+id+"'").join(' | ')
+const updated=types.replace(/^export type StyleId = .+$/m,'export type StyleId = '+union)
+if(types!==updated)writeFileSync('index.d.ts',updated)
 const options={bundle:true,metafile:true,legalComments:'inline',outdir:'.',charset:'utf8',write:false,
   define:{'process.env.NODE_ENV':'"production"'}}
 const node=await build({...options,entryPoints:{index:'src/api.mjs'},platform:'node',format:'esm',

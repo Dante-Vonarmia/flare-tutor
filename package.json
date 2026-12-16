@@ -54,7 +54,9 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test verify.test.mjs",
+    "previews": "esbuild docs/previews.jsx --bundle --platform=node --packages=external --external:../index.mjs --format=esm --outfile=artifacts/previews.mjs && node artifacts/previews.mjs",
+    "pages": "npm run build && npm run previews && node docs/build-site.mjs",
+    "test": "node --test verify.test.mjs docs/demo-engine.test.mjs",
     "check": "npm run build && npm test && node pack-test.mjs",
     "prepack": "npm run build && npm test"
   },

@@ -38,10 +38,20 @@ function mark(s,i,colors,prefix) {
 }
 
 export default function Diagram(props) {
-  const {scene,p,theme,mint,title}=props
-  const colors={mint,ink:theme.colors.lightText,bg:theme.colors.darkBackground,dim:'#939690',muted:'#51555a'}
+  const {scene,p,theme,mint,title,palette,solid}=props
+  const colors={mint,ink:theme.colors.lightText,bg:theme.colors.darkBackground,
+    dim:palette?.dim||'#939690',muted:palette?.muted||'#51555a',onBar:palette?.onBar,
+    base:palette?.base,focus:palette?.focus}
+  const styled=shape=>{
+    const s=boardInk(scene,shape)
+    if(!solid)return s
+    if(s.kind==='label')return {...s,style:{...s.style,color:'onBar'}}
+    if(s.kind==='rect')return {...s,style:{...s.style,color:'bg',width:1.2,
+      fill:s.style.color==='mint'?'focus':'base',fillOpacity:1,rx:2}}
+    return s
+  }
   return <svg width="100%" height="100%" viewBox="0 0 400 248" role="img"
     aria-label={title} data-scene={scene.kind} data-progress={p.toFixed(3)} style={{display:'block'}}>
-    {shapesFor(scene,p).map((s,i)=>mark(boardInk(scene,s),i,colors))}
+    {shapesFor(scene,p).map((s,i)=>mark(styled(s),i,colors))}
   </svg>
 }

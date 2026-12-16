@@ -1,0 +1,90 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {examples,generate,authorPrompt,listStyles} from './demo-engine.mjs'
+import {sampleUnits} from '../src/src/unit-motion.mjs'
+
+// The Pages bundle injects the fixed viewer at build time.
+globalThis.__VIEWER__={js:'',css:'',csp:'',notices:''}
+const paper={style:'paper'}
+const variant='小林和小悦一共有 52 张卡片。小林比小悦多 12 张。两人各有多少张卡片？'
+const data=html=>JSON.parse(html.match(/<script id="tutor-data" type="application\/json">(.+)<\/script>/)[1])
+
+test('both public examples retain their original storyboard and review status',()=>{
+  assert.deepEqual(listStyles().map(s=>s.id).sort(),['paper','slate'])
+  assert.ok(authorPrompt(variant).includes(variant))
+  const cards=generate(examples.cards,null,paper)
+  assert.equal(cards.answerCheck,'verified')
+  assert.match(cards.html,/data-animation="units"/)
+  assert.equal(data(cards.html).presentation.unitPlan.facts.total,36)
+  const triangle=generate(examples.triangle,null,paper)
+  assert.equal(triangle.answerCheck,'unverified')
+  assert.equal(triangle.lesson.story.layout,'draw')
+  assert.match(triangle.html,/data-animation="continuous"/)
+})
+
+test('52/12 animates individual items on paper, with the same derivation on slate',()=>{
+  const result=generate(variant,null,{...paper,reference:'小林有 32 张，小悦有 20 张。'})
+  assert.equal(result.answerCheck,'verified')
+  assert.equal(result.lesson.story.answer,'小林有 32 张，小悦有 20 张。')
+  const plan=data(result.html).presentation.unitPlan
+  assert.deepEqual(plan.frames,['inventory','included','remainder','share','return','difference','combine'])
+  assert.ok(sampleUnits(plan,0.5).items.length<52)
+  for(let i=1;i<=plan.frames.length;i++){
+    const {items}=sampleUnits(plan,i)
+    assert.equal(new Set(items.map(item=>item.id)).size,52)
+    assert.equal(items.filter(item=>item.orange).length,i===1?0:12)
+  }
+  const slate=generate(variant,null,{style:'slate'})
+  assert.match(slate.html,/data-animation="continuous"/)
+  assert.deepEqual(slate.lesson,result.lesson)
+  assert.deepEqual(generate(variant,JSON.stringify(result.lesson),paper).lesson,result.lesson)
+})
+
+test('reversed comparison, odd total and full-width digits keep their meaning',()=>{
+  const problem='小李和小王一共有２１本书。小李比小王少３本。两人各有多少本书？'
+  const result=generate(problem,null,paper)
+  assert.equal(result.answerCheck,'verified')
+  assert.equal(result.lesson.story.answer,'小王有 12 本，小李有 9 本。')
+  assert.match(result.html,/data-animation="units"/)
+})
+
+test('single discounts preserve exact amounts, including cents, in both styles',()=>{
+  for(const [problem,reference] of [
+    [examples.discount,'实付 78 元，省下 42 元。'],
+    ['原价 100 元，现打七折。实付多少元？省下多少元？','实付 70 元，省下 30 元。'],
+    ['一本书原价 99 元，打 8.5 折。实付多少元？省下多少元？','实付 84.15 元，省下 14.85 元。'],
+    ['原价 999 元，现打九五折。实付多少元？省下多少元？','实付 949.05 元，省下 49.95 元。']
+  ])for(const style of ['slate','paper']){
+    const result=generate(problem,null,{style,reference})
+    assert.equal(result.answerCheck,'verified')
+    assert.equal(result.lesson.story.answer,reference)
+    assert.match(result.html,/data-animation="continuous"/)
+  }
+  assert.equal(generate(examples.discount,null,{reference:'实付 42 元，省下 78 元。'}).issue.code,'reference')
+  assert.equal(generate(examples.discount.replace('六五折','六五折，再减 5 元')).issue.code,'scope')
+})
+
+test('invalid input, out-of-scope questions and conflicting answers do not render',()=>{
+  for(const [problem,options,code] of [
+    ['',paper,'source'],['求圆锥的体积。',paper,'scope'],
+    [variant.replace('52','51'),paper,'scope'],
+    [variant.replace('52','91').replace('12','1'),paper,'layout'],
+    [variant,{reference:'小林有 20 张，小悦有 32 张。'},'reference'],
+    [examples.triangle,{reference:'24 平方厘米'},'reference']
+  ]){
+    const result=generate(problem,null,options)
+    assert.equal(result.ok,false)
+    assert.equal(result.issue.code,code)
+    assert.ok(result.issue.hint)
+    assert.equal(result.html,undefined)
+  }
+})
+
+test('import never silently substitutes a local example or ignores the original question',()=>{
+  const saved=generate(examples.cards,null,paper).lesson
+  assert.equal(generate(variant,JSON.stringify(saved),paper).issue.code,'source')
+  for(const text of ['', '{bad json'])assert.equal(generate(variant,text,paper).issue.code,'json')
+  saved.story.answer='小林有 26 张，小悦有 10 张。'
+  assert.equal(generate(examples.cards,JSON.stringify(saved.story),paper).issue.code,'answer')
+  assert.equal(generate(examples.cards,null,paper).answerCheck,'verified')
+})

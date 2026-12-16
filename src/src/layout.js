@@ -2,7 +2,7 @@
 import { jsx, Styled } from "theme-ui"
 import { Global, css } from "@emotion/core"
 
-function Layout({ children, responsive }) {
+function Layout({ children, responsive, surface }) {
   return (
     <Styled.root
       sx={{
@@ -23,7 +23,7 @@ function Layout({ children, responsive }) {
           }
         `}
       />
-      <aside
+      <aside style={surface}
         sx={{
           bg: "darkBackground",
           color: "lightText",
