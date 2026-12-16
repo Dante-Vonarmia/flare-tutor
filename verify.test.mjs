@@ -218,9 +218,52 @@ import {unitPlan} from './src/src/count-model.mjs'
 import {parseSumDifference} from './src/answer-check.mjs'
 const planFor=(options={style:'paper'})=>styledPayload(renderLesson(load('cards'),options).html).presentation.unitPlan
 
-test('A single plan carries every real item through the entire lesson, with separate trial copies',()=>{
+function verifyMotion(plan){
+  const view=p=>sampleUnits(plan,p)
+  const ids=Array.from({length:36},(_,i)=>i)
+  for(let i=60;i<=plan.frames.length*60;i++){
+    const {items,dx,height}=view(i/60)
+    assert.deepEqual(items.filter(c=>!c.copy).map(c=>c.id).sort((a,b)=>a-b),ids)
+    for(const [index,c] of items.entries()){
+      assert.ok(c.left>=0 && c.left+dx<=500 && c.y>=0 && c.y+height<=304)
+      for(const other of items.slice(index+1)){
+        assert.ok(Math.abs(c.left-other.left)>=dx-Math.min(dx*.18,1.25)-.001 ||
+          Math.abs(c.y-other.y)>=height-.001,'overlap at '+i/60)
+      }
+    }
+  }
+  const before=view(1.37)
+  view(plan.frames.length); view(1)
+  assert.deepEqual(view(1.37),before)
+}
+
+test('The cards example pairs directly and keeps the same eight extras through a single check',()=>{
   const plan=planFor()
-  assert.equal(plan.frames.length,12)
+  assert.deepEqual(plan.frames,['included','remainder','share','return','combine'])
+  assert.deepEqual(load('cards').story.steps.map(s=>s.formula),['36','36−8=28','28÷2=14','14+8=22','22+14=36'])
+  const view=p=>sampleUnits(plan,p)
+  const extras=p=>view(p).items.filter(c=>c.orange).map(c=>c.id).sort((a,b)=>a-b)
+  assert.equal(view(0).items.length,0)
+  assert.ok(view(.5).items.length>1 && view(.5).items.length<36)
+  assert.equal(extras(1).length,8)
+  assert.equal(view(1).marks.find(m=>m.type==='brace').label,'36 张')
+  for(const p of [1,2,3,4,5]){
+    assert.equal(view(p).items.length,36)
+    assert.deepEqual(extras(p),extras(1))
+  }
+  assert.equal(view(2).items.filter(c=>c.y===158).length,28)
+  assert.equal(view(3).items.filter(c=>c.y===196).length,14)
+  assert.equal(view(4).items.filter(c=>c.y===100).length,22)
+  assert.equal(view(5).marks.find(m=>m.id==='whole').label,'36 张')
+  for(const p of [1.17,3.7])assert.ok(new Set(view(p).items.filter(c=>c.orange).map(c=>c.y)).size>=3)
+  verifyMotion(plan)
+})
+
+test('Optional trial animations keep the hypothetical copies separate from the real cards',()=>{
+  const plan={facts:parseSumDifference(load('cards').problem),frames:[
+    'inventory','split','tryMore','overcount','included','setAside',
+    'remainder','share','ready','return','difference','combine'
+  ]}
   const view=p=>sampleUnits(plan,p)
   const actual=p=>view(p).items.filter(c=>!c.copy)
   const extra=p=>actual(p).filter(c=>c.orange===1).map(c=>c.id).sort((a,b)=>a-b)
@@ -240,21 +283,7 @@ test('A single plan carries every real item through the entire lesson, with sepa
   assert.equal(view(12).marks.find(m=>m.id==='whole').label,'36 张')
   // Movement is staggered, not a rigid displacement of all eight units.
   for(const p of [5.3,9.7])assert.ok(new Set(actual(p).filter(c=>c.orange===1).map(c=>c.y)).size>=3)
-  const ids=Array.from({length:36},(_,i)=>i)
-  for(let i=60;i<=720;i++){
-    const {items,dx,height}=view(i/60)
-    assert.deepEqual(items.filter(c=>!c.copy).map(c=>c.id).sort((a,b)=>a-b),ids)
-    for(const [index,c] of items.entries()){
-      assert.ok(c.left>=0 && c.left+dx<=500 && c.y>=0 && c.y+height<=304)
-      for(const other of items.slice(index+1)){
-        assert.ok(Math.abs(c.left-other.left)>=dx-Math.min(dx*.18,1.25)-.001 ||
-          Math.abs(c.y-other.y)>=height-.001,'overlap at '+i/60)
-      }
-    }
-  }
-  const before=view(5.37)
-  view(12); view(1)
-  assert.deepEqual(view(5.37),before)
+  verifyMotion(plan)
 })
 
 test('Palette and motion override independently, explicit unsupported requests do not render',()=>{

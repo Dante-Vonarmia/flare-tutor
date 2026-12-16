@@ -3,145 +3,13 @@
   "story": {
     "version": "tutor/1",
     "layout": "bars",
-    "title": "为什么把 36 张卡片平分，算不出两人各有多少张？",
+    "title": "为什么先减去 8 张？",
     "steps": [
       {
         "role": "observe",
-        "cue": "一共有 36 张卡片",
-        "reason": "两人一共有 36 张卡片",
-        "action": "能不能直接平分呢？",
-        "formula": "36",
-        "visual": [
-          {
-            "id": "total",
-            "row": 3,
-            "start": 0,
-            "length": 36,
-            "label": "36 张",
-            "hot": true
-          }
-        ]
-      },
-      {
-        "role": "observe",
-        "cue": "两人各有多少张卡片",
-        "reason": "如果两人各有 36 张的一半",
-        "action": "每人就有 18 张。",
-        "formula": "36÷2=18",
-        "visual": [
-          {
-            "id": "lin",
-            "row": 1,
-            "start": 0,
-            "length": 18,
-            "label": "小林 18",
-            "hot": true
-          },
-          {
-            "id": "yue",
-            "row": 2,
-            "start": 0,
-            "length": 18,
-            "label": "小悦 18",
-            "hot": true
-          },
-          {
-            "id": "total",
-            "row": 3,
-            "start": 0,
-            "length": 36,
-            "label": "36 张",
-            "hot": false
-          }
-        ]
-      },
-      {
-        "role": "observe",
         "cue": "小林比小悦多 8 张",
-        "reason": "如果小悦仍有 18 张卡片",
-        "action": "比她多 8 张的小林就有 26 张。",
-        "formula": "18+8=26",
-        "visual": [
-          {
-            "id": "lin",
-            "row": 1,
-            "start": 0,
-            "length": 18,
-            "label": "小林 18",
-            "hot": false
-          },
-          {
-            "id": "extra",
-            "row": 1,
-            "start": 18,
-            "length": 8,
-            "label": "8 张",
-            "hot": true
-          },
-          {
-            "id": "yue",
-            "row": 2,
-            "start": 0,
-            "length": 18,
-            "label": "小悦 18",
-            "hot": false
-          },
-          {
-            "id": "total",
-            "row": 3,
-            "start": 0,
-            "length": 36,
-            "label": "36 张",
-            "hot": false
-          }
-        ]
-      },
-      {
-        "role": "observe",
-        "cue": "一共有 36 张卡片",
-        "reason": "可 26 张和 18 张加起来有 44 张",
-        "action": "比题目里的总数多了 8 张。",
-        "formula": "26+18=44",
-        "visual": [
-          {
-            "id": "lin",
-            "row": 1,
-            "start": 0,
-            "length": 18,
-            "label": "小林 18",
-            "hot": false
-          },
-          {
-            "id": "extra",
-            "row": 1,
-            "start": 18,
-            "length": 8,
-            "label": "8 张",
-            "hot": true
-          },
-          {
-            "id": "yue",
-            "row": 2,
-            "start": 26,
-            "length": 18,
-            "label": "小悦 18",
-            "hot": true
-          },
-          {
-            "id": "total",
-            "row": 3,
-            "start": 0,
-            "length": 36,
-            "label": "36 张",
-            "hot": false
-          }
-        ]
-      },
-      {
-        "role": "choose",
-        "cue": "小林比小悦多 8 张",
-        "reason": "小林多出的 8 张本来就在总数里",
-        "action": "怎样才能只算一次呢？",
+        "reason": "把两人的卡片一一配对",
+        "action": "小林会剩下 8 张。",
         "formula": "36",
         "visual": [
           {
@@ -180,50 +48,9 @@
       },
       {
         "role": "choose",
-        "cue": "小林比小悦多 8 张",
-        "reason": "小林比小悦恰好多 8 张",
-        "action": "扣除这 8 张后两人还相差多少？",
-        "formula": "36−8",
-        "visual": [
-          {
-            "id": "lin",
-            "row": 1,
-            "start": 0,
-            "length": 14,
-            "label": "小林 ?",
-            "hot": true
-          },
-          {
-            "id": "extra",
-            "row": 1,
-            "start": 36,
-            "length": 8,
-            "label": "8 张",
-            "hot": true
-          },
-          {
-            "id": "yue",
-            "row": 2,
-            "start": 0,
-            "length": 14,
-            "label": "小悦 ?",
-            "hot": true
-          },
-          {
-            "id": "total",
-            "row": 3,
-            "start": 0,
-            "length": 36,
-            "label": "36 张",
-            "hot": false
-          }
-        ]
-      },
-      {
-        "role": "derive",
         "cue": "一共有 36 张卡片",
-        "reason": "扣除多出的 8 张后两人一样多",
-        "action": "剩下的 28 张就能平分了。",
+        "reason": "这 8 张也算在 36 张里",
+        "action": "减去它们就剩 28 张。",
         "formula": "36−8=28",
         "visual": [
           {
@@ -236,7 +63,7 @@
           },
           {
             "id": "extra",
-            "row": 3,
+            "row": 1,
             "start": 28,
             "length": 8,
             "label": "8 张",
@@ -263,8 +90,8 @@
       {
         "role": "derive",
         "cue": "两人各有多少张卡片",
-        "reason": "小悦的卡片刚好占其中一半",
-        "action": "所以小悦有 14 张。",
+        "reason": "每对里小林和小悦各有一张",
+        "action": "所以小悦有这 28 张的一半，也就是 14 张。",
         "formula": "28÷2=14",
         "visual": [
           {
@@ -277,7 +104,7 @@
           },
           {
             "id": "extra",
-            "row": 3,
+            "row": 1,
             "start": 28,
             "length": 8,
             "label": "8 张",
@@ -306,63 +133,14 @@
             "length": 14,
             "label": "14 张",
             "hot": true
-          }
-        ]
-      },
-      {
-        "role": "derive",
-        "cue": "小林比小悦多 8 张",
-        "reason": "刚才平分时没有算那 8 张",
-        "action": "谁的卡片还没算全？",
-        "formula": "14+8",
-        "visual": [
-          {
-            "id": "lin",
-            "row": 1,
-            "start": 0,
-            "length": 14,
-            "label": "小林 14",
-            "hot": false
-          },
-          {
-            "id": "extra",
-            "row": 1,
-            "start": 28,
-            "length": 8,
-            "label": "8 张",
-            "hot": true
-          },
-          {
-            "id": "yue",
-            "row": 2,
-            "start": 0,
-            "length": 14,
-            "label": "小悦 14",
-            "hot": false
-          },
-          {
-            "id": "total",
-            "row": 3,
-            "start": 0,
-            "length": 14,
-            "label": "14 张",
-            "hot": false
-          },
-          {
-            "id": "half",
-            "row": 3,
-            "start": 14,
-            "length": 14,
-            "label": "14 张",
-            "hot": false
           }
         ]
       },
       {
         "role": "derive",
         "cue": "两人各有多少张卡片",
-        "reason": "多出的 8 张都属于小林",
-        "action": "所以小林有 22 张。",
+        "reason": "小林除了配成对的 14 张",
+        "action": "还有多出的 8 张，一共 22 张。",
         "formula": "14+8=22",
         "visual": [
           {
@@ -409,42 +187,9 @@
       },
       {
         "role": "check",
-        "cue": "小林比小悦多 8 张",
-        "reason": "两人的卡片数分别是 22 张和 14 张",
-        "action": "小林的确比小悦多 8 张。",
-        "formula": "22−14=8",
-        "visual": [
-          {
-            "id": "lin",
-            "row": 1,
-            "start": 0,
-            "length": 22,
-            "label": "小林 22",
-            "hot": false
-          },
-          {
-            "id": "yue",
-            "row": 2,
-            "start": 0,
-            "length": 14,
-            "label": "小悦 14",
-            "hot": false
-          },
-          {
-            "id": "gap",
-            "row": 2,
-            "start": 14,
-            "length": 8,
-            "label": "差 8",
-            "hot": true
-          }
-        ]
-      },
-      {
-        "role": "check",
         "cue": "一共有 36 张卡片",
-        "reason": "刚才算错的那组也相差 8 张",
-        "action": "这次总数正好是题里的 36 张。",
+        "reason": "两人的卡片合起来是 36 张",
+        "action": "也正好相差 8 张。",
         "formula": "22+14=36",
         "visual": [
           {
