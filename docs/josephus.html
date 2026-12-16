@@ -53,50 +53,52 @@
     #result a { margin-top:24px }
     #math .step { min-height:72svh }
     #math #expand { min-height:196svh }
-    #math .copy { top:calc(var(--focus) - 135px) }
+    #math .copy { top:calc(var(--focus) - 106px) }
     #math p i,#code p code { white-space:nowrap }
     #math h2,#code h2 { font-size:clamp(25px,2.65vw,36px) }
-    .math-display { width:100%; text-align:center }
-    table { border-collapse:collapse; width:100%; table-layout:fixed; text-align:center; font-variant-numeric:tabular-nums }
-    tr { border-bottom:1px solid var(--rule) }
-    td,th { padding:12px 0; font-weight:400 }
-    th { text-align:left; color:#c8c9cb; width:18%; font-size:15px }
-    td { color:#a3a6aa; font-size:20px }
-    td.lit { color:white; background:#17181b }
-    td.removed { color:#696c73; text-decoration:line-through }
-    tr:last-child td.removed { text-decoration:none }
-    .equation { font:italic clamp(22px,2.45vw,33px)/1.65 Georgia,var(--book); margin-top:32px; min-height:3.3em; display:flex; flex-direction:column; justify-content:center }
-    .equation span { font-style:normal }
-    .equation .relation { font:15px system-ui,sans-serif; letter-spacing:.04em; color:#bbbcc1; margin-bottom:6px }
-    #calculation .relation { display:block; margin:8px 0 0 }
-    .position-matrix { --pitch:clamp(31px,5.5svh,49px); --glyph:clamp(19px,3.1svh,26px) }
-    .position-matrix thead th { font-size:14px; padding:0 0 12px; color:var(--muted); white-space:nowrap }
-    .position-matrix th { width:auto; text-align:center }
-    .position-matrix th:first-child { width:15%; text-align:left }
-    .position-matrix th:last-child { width:18%; text-align:right }
-    .position-matrix tbody tr { border:none }
-    .position-matrix tbody tr:first-child > * { padding-top:8px }
-    .position-matrix tbody tr:last-child > * { padding-bottom:8px }
-    .position-matrix tbody { border-bottom:1px solid var(--rule) }
-    .position-matrix tbody tr > * { font:400 16px/1.2 system-ui,sans-serif; height:var(--pitch); padding:0; color:#afb1b6 }
-    .position-matrix .outcome { text-align:right; font:18px var(--mono) }
-    .position-matrix svg { display:block; margin:auto; height:var(--glyph); overflow:visible; fill:currentColor }
-    .position-matrix .pin { fill:#2c2e33 }
-    .position-matrix .person { fill:#53565c }
-    .position-matrix .survivor .person { fill:#c0c4cb }
-    .position-matrix tr[data-state="future"] th { color:#777b81 }
-    .position-matrix [data-state="future"] :is(.person,.outcome span),
-    .position-matrix tr:not([data-state="future"]) td:not(.vacant) .pin { visibility:hidden }
-    .position-matrix [data-state="active"] .person { fill:#898c91 }
-    .position-matrix [data-state="active"] .survivor .person { fill:white; filter:drop-shadow(0 0 4px #ffffff88) }
-    .position-matrix tr[data-state="active"] :is(th,.outcome),.position-matrix thead .focus {
-      color:white; text-shadow:0 0 10px #ffffff80; font-weight:600
+    .position-matrix {
+      --pitch:clamp(48px,8.6svh,76px); --glyph:clamp(20px,3.7svh,31px);
+      width:100%; table-layout:fixed; border-collapse:collapse; text-align:center;
+      font:15px/1.25 system-ui,sans-serif; font-variant-numeric:tabular-nums
     }
+    .position-matrix th { font-weight:400; white-space:nowrap }
+    .position-matrix thead { color:#b5b8bd; font-size:14px; border-bottom:1px solid var(--rule) }
+    .position-matrix thead th { padding:0 0 14px }
+    .position-matrix thead th:nth-child(2) { width:10% }
+    .position-matrix th:first-child { width:13%; text-align:left }
+    .position-matrix th:last-child { width:17%; text-align:right }
+    .position-matrix tbody { border-bottom:1px solid var(--rule) }
+    .position-matrix tbody tr { height:var(--pitch); color:#6f7278 }
+    .position-matrix td { padding:0; position:relative }
+    .position-matrix .vacant::after { content:""; display:block; margin:auto; width:3px; height:3px; border-radius:50%; background:#26272b }
+    .position-matrix .outcome { text-align:right; white-space:nowrap }
+    .position-matrix .person { display:block; height:var(--glyph); margin:auto; fill:#37393f; overflow:visible }
+    .position-matrix td span { display:block; height:calc(var(--pitch) * .32); line-height:calc(var(--pitch) * .38); font-size:14px; visibility:hidden }
+    .position-matrix [data-state="quiet"] .outcome { visibility:hidden }
+    .position-matrix [data-state="past"] { color:#9b9fa5 }
+    .position-matrix [data-state="pair"] { color:#d4d5d9 }
+    .position-matrix [data-state="active"] { color:white }
+    .position-matrix :is([data-state="pair"],[data-state="active"]) td span { visibility:visible; color:#a3a6ac }
+    .position-matrix :is([data-state="pair"],[data-state="active"]) .person { fill:#7c8086 }
+    .position-matrix tr:not([data-state="quiet"]) .survivor .person { fill:white; filter:drop-shadow(0 0 4px #ffffff66) }
+    .position-matrix tr:not([data-state="quiet"]) .survivor span { color:white }
+    .position-matrix [data-state="active"] .outcome { font-weight:600 }
+    .position-matrix[data-scene="expand"] td span { visibility:hidden }
+    .position-matrix .route {
+      display:none; position:absolute; pointer-events:none; top:0; left:0; height:100%;
+      fill:none; stroke:#c8cbd0; stroke-linecap:round; stroke-linejoin:round
+    }
+    .position-matrix .route path { vector-effect:non-scaling-stroke }
+    .position-matrix:not([data-scene="expand"]) [data-state="active"] .route,
+    .position-matrix:not([data-scene="expand"]) [data-state="pair"] .route:not(.lap) { display:block }
+    #calculation { display:block; color:white; font-variant-numeric:tabular-nums }
+    #recurrence .formula { color:white; font:italic clamp(20px,2vw,28px)/1.5 Georgia,serif; white-space:nowrap }
+    .formula span { font-style:normal }
     @media(prefers-reduced-motion:no-preference) {
-      .position-matrix tr[data-state="active"] .person { animation:reveal-person .28s ease-out both; transform-origin:50% 50% }
-      .position-matrix tr[data-state="active"] .survivor .person { animation:illuminate .55s ease-out both }
-      @keyframes reveal-person { from { opacity:.25; transform:scaleY(.35) } to { opacity:1; transform:scaleY(1) } }
-      @keyframes illuminate { from { opacity:.45 } 40% { filter:drop-shadow(0 0 7px white) } }
+      .position-matrix .route path { animation:hop .24s calc(var(--step)*.19s) both }
+      @keyframes hop { from { opacity:0 } to { opacity:1 } }
+      .position-matrix [data-state="active"] .survivor .person { animation:illuminate .55s ease-out }
+      @keyframes illuminate { 40% { filter:drop-shadow(0 0 7px white) } }
     }
     [hidden] { display:none!important }
     code { font-family:var(--mono) }
@@ -163,9 +165,6 @@
       small,small span { font-size:13px }
       .question { font-size:20px; margin:8px 0 0 }
       .hint { margin-top:18px; font-size:13px }
-      td { font-size:18px }
-      th { font-size:14px }
-      .equation { margin-top:18px }
       p { max-width:none }
     }
     @media(max-width:365px) {
@@ -174,8 +173,6 @@
       header { white-space:nowrap }
       nav { gap:10px }
       nav a { font-size:12px }
-      .equation { font-size:20px }
-      td,th { padding:7px 0 }
     }
     @media(max-width:760px) and (max-height:650px) and (orientation:portrait) {
       #counting .overlay { font-size:39px }
@@ -189,8 +186,6 @@
       #math #expand { min-height:215svh }
       .round { min-height:113svh }
       .hint { margin-top:10px }
-      td,th { font-size:14px }
-      .equation { font-size:18px; margin-top:16px }
     }
     @media(max-width:760px), (max-height:560px) {
       #code figure { --gap:clamp(6px,1.65svh,15px); --cell:clamp(24px,4.6svh,40px) }
@@ -199,17 +194,14 @@
       #evaluation { font-size:clamp(13px,2.1svh,17px) }
       #items { font-size:clamp(15px,2.3svh,20px) }
       .memory { font-size:12px; row-gap:3px }
-      .position-matrix { --pitch:min(4.1svh,36px); --glyph:min(2.55svh,21px) }
-      .position-matrix thead th { font-size:12px; padding:0 0 6px }
-      .position-matrix th:last-child { width:19% }
-      .position-matrix tbody tr > * { font-size:14px }
-      .position-matrix tbody tr:first-child > * { padding-top:3px }
-      .position-matrix tbody tr:last-child > * { padding-bottom:3px }
-      #calculation { font-size:clamp(18px,2.8svh,23px); min-height:2.8em; margin-top:1.4svh }
-      #calculation .relation { font-size:13px; margin-top:2px }
+      .position-matrix { --pitch:min(5.75svh,50px); --glyph:min(2.35svh,22px); font-size:clamp(11px,1.7svh,14px) }
+      .position-matrix thead { font-size:12px }
+      .position-matrix thead th { padding-bottom:6px }
+      .position-matrix td span { line-height:calc(var(--pitch) * .35); font-size:clamp(10px,1.55svh,13px) }
     }
     @media(max-height:490px) and (orientation:landscape) {
       pre { font-size:clamp(10px,1.77vw,13px) }
+      .position-matrix { --pitch:11svh; --glyph:5svh }
       #code .step { min-height:110svh }
       #code .step:has(.copy) { min-height:145svh }
       #code #tail { min-height:205svh }
@@ -252,51 +244,35 @@
   </div>
   <div class="chapter" id="math">
     <figure>
-      <div id="compare" class="math-display">
-        <table aria-label="同一座号的旧位置和新位置"><!-- mapping --></table>
-        <div class="equation" id="relation"></div>
-      </div>
-      <div id="values" class="math-display" hidden>
-        <!-- positions -->
-        <div class="equation" id="calculation"><!-- calculations --></div>
-      </div>
+      <!-- positions -->
     </figure>
     <article>
-      <section class="step" id="origin" data-column="4">
+      <section class="step" id="origin" data-size="7">
         <small>数学推导</small>
-        <h2>先把七人圈缩成六人圈</h2>
-        <p>3 号出列后，从 4 号重新报数。谁能留在这个六人圈里，谁就能留到最后。</p>
-        <p>起点的位置记作 0。换了起点，4 号的座号没变，位置却从 3 变成了 0。</p>
-        <template><span class="relation">4 号成为新起点</span><span>旧位置 3 → 新位置 0</span></template>
+        <h2>为什么要加 3 步？</h2>
+        <p>每行从报 1 的人排起。看最下面两行，亮着的都是 4 号。</p>
+        <p>3 号出列后，4 号就是起点，走 0 步。换回七人圈，得先从 1 号走 <strong>3 步</strong>，才能到这个新起点。</p>
       </section>
-      <section class="step" id="offset" data-column="5">
+      <section class="step" id="wrap" data-size="4">
         <small>数学推导</small>
-        <h2>为什么要加 3？</h2>
-        <p>从原起点 1 号走到新起点 4 号，要走 3 步。</p>
-        <p>比如 5 号离新起点只有 1 步。从原起点算，就得把前面那 3 步加回来。</p>
-        <template><span class="relation">5 号的新位置 → 旧位置</span><span>1 + 3 = 4</span></template>
-      </section>
-      <section class="step" id="wrap" data-column="1">
-        <small>数学推导</small>
-        <h2>为什么还要取余？</h2>
-        <p>1 号的新位置是 4。加 3 得到 7，正好绕完一圈，回到位置 0。</p>
-        <p>除以人数，余数就是走完整圈后多走的步数。取余记作 <i>mod</i>。</p>
-        <template><span class="relation">1 号回到原起点</span><span>(4 + 3) mod 7 = 0</span></template>
-      </section>
-      <section class="step" id="recurrence">
-        <small>数学推导</small>
-        <h2>只需要知道小一圈的答案</h2>
-        <p>用 <i>f(n)</i> 表示 <i>n</i> 个人中最后留下的位置。</p>
-        <p>第一轮过后，剩下 <i>n − 1</i> 人。把小圈的答案 <i>f(n − 1)</i> 换回原来的位置，就得到了递推式。</p>
-        <template><span class="relation">n ≥ 2</span><i>f(n) = (f(n − 1) + 3) <span>mod</span> n</i></template>
+        <h2>走了一圈，还是原地</h2>
+        <p>3 人时，从 1 号走 1 步就到 4 号。换回 4 人圈，要走 1 + 3 = 4 步。</p>
+        <p>从 4 号出发，经过 5 号、7 号、1 号，又回到 4 号。去掉这一整圈，<strong>余下 0 步</strong>。</p>
       </section>
       <section class="step" id="expand">
         <div class="copy">
-          <small>代入计算</small>
-          <h2>从一个人算起</h2>
-          <p>只有一个人，他就在位置 0。</p>
-          <p>每行亮起的是最后留下的人。位置从 0 数，座号从 1 数。</p>
+          <small>数学推导</small>
+          <h2>不看座号，只算步数</h2>
+          <p>每轮都从报 3 的下一位重新数。所以从一人圈往回推，每多一人，就加 3 步，再去掉整圈。</p>
+          <p id="calculation"><!-- calculations --></p>
         </div>
+      </section>
+      <section class="step" id="recurrence">
+        <small>数学推导</small>
+        <h2>从 1 号走 3 步，就是 4 号</h2>
+        <p>用 <i>f(n)</i> 表示 <i>n</i> 人时，从起点走到最后留下的人要走几步。一个人时 <i>f(1) = 0</i>。</p>
+        <p>从两个人起，用 <i>mod</i> 对人数取余，就能去掉走完的整圈。</p>
+        <p class="formula">f(n) = (f(n − 1) + 3) <span>mod</span> n</p>
       </section>
     </article>
   </div>
@@ -379,12 +355,9 @@
     const finishAngle = winnerAngle+360*Math.ceil((lastAngle-winnerAngle)/360)
     const reduced = matchMedia('(prefers-reduced-motion:reduce)')
     const math = all('#math .step')
-    const mapping = all('#compare tr')
     const calculations = all('#calculation > span')
+    const matrix = one('.position-matrix')
     const groups = all('.position-matrix tbody tr')
-    const positions = all('.position-matrix thead th')
-    const view = one('#values')
-    const compare = one('#compare')
     const frames = <!-- frames -->
     const walkthrough = all('#code .step')
     const lines = all('pre [data-line]')
@@ -457,26 +430,16 @@
       lastMath = key
       const step = math[index]
       math.forEach(node => node.toggleAttribute('data-inactive',node!==step))
-      const expanding = step.id==='expand'
-      compare.hidden = expanding
-      view.hidden = !expanding
-      if (expanding) {
-        calculations.forEach((line,i) => { line.hidden = i!==term })
-        groups.forEach((row,i) => {
-          row.dataset.state = i<term ? 'past' : i===term ? 'active' : 'future'
-          row.setAttribute('aria-hidden',String(i>term))
-        })
-        const column = groups[term].querySelector('.survivor').cellIndex
-        positions.forEach((label,i) => label.classList.toggle('focus',i===column))
-        return
-      }
-      one('#relation').replaceChildren(step.querySelector('template').content.cloneNode(true))
-      mapping.forEach(row => {
-        for (const cell of row.cells) {
-          cell.classList.toggle('lit',cell.cellIndex===Number(step.dataset.column))
-          cell.classList.toggle('removed',cell.cellIndex===3)
-        }
+      matrix.dataset.scene = step.id
+      const target = step.id==='expand' ? term : Number(step.dataset.size || groups.length)-1
+      const solved = step.id==='expand' || step.id==='recurrence'
+      groups.forEach((row,i) => {
+        const state = i===target ? 'active' : i===target-1 ? 'pair' : solved && i<target ? 'past' : 'quiet'
+        if (row.dataset.state!==state) row.dataset.state = state
+        row.setAttribute('aria-hidden',String(state==='quiet'))
       })
+      const shown = step.id==='recurrence' ? calculations.length-1 : term
+      calculations.forEach((line,i) => { line.hidden = i!==shown })
     }
 
     // Index labels stay fixed. Each seat keeps its own element across splices

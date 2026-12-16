@@ -153,17 +153,18 @@ test('the displayed JavaScript and every animated array state agree with the dia
   ])
 })
 
-test('the offline derivation keeps seats fixed while changing origin and substituting terms',async()=>{
+test('the offline derivation keeps one person matrix from the first step to the formula',async()=>{
   const {readFileSync}=await import('node:fs')
   const {buildJosephus,ring}=await import('./josephus.mjs')
   const html=buildJosephus(readFileSync(new URL('./josephus.html',import.meta.url),'utf8'))
-  const mapping=html.match(/<table aria-label="同一座号[^>]*>([\s\S]*?)<\/table>/)[1]
-  const rows=[...mapping.matchAll(/<tr>(.*?)<\/tr>/g)].map(([,row])=>
-    [...row.matchAll(/<td>(.*?)<\/td>/g)].map(([,value])=>value).join(''))
-  assert.deepEqual(rows,['1234567','0123456','45—0123'])
-  const {positionMatrix}=await import('./position-matrix.mjs')
-  assert.ok(html.includes(positionMatrix([0,1,1,0,3,0,3])))
-  assert.match(html,/f\(7\) = \(0 \+ 3\) mod 7 = 3/)
+  const math=html.slice(html.indexOf('id="math"'),html.indexOf('id="code"'))
+  assert.equal(math.match(/<figure>/g).length,1)
+  assert.equal(math.match(/<table/g).length,1)
+  assert.doesNotMatch(math,/旧位置|新位置|id="compare"/)
+  assert.equal(math.match(/f\(n\) =/g).length,1)
+  assert.match(math,/4 人　1 \+ 3 = 4 步，绕一圈余 0 步/)
+  assert.match(math,/7 人　0 \+ 3 = 3 步/)
+  assert.equal(math.match(/class="survivor" data-seat="4"/g).length,7)
   assert.equal(html.match(/出列顺序/g).length,1)
   assert.match(html,/3 → 6 → 2 → 7 → 5 → 1/)
   assert.equal(html.match(/<li data-seat=/g).length,18)
@@ -180,27 +181,41 @@ test('the offline derivation keeps seats fixed while changing origin and substit
   }
 })
 
-test('each matrix row shows its group size and only the survivor at the computed zero-based position',async()=>{
+test('the first speaker stays on the left and the survivor keeps their seat across every row',async()=>{
   const {positionMatrix}=await import('./position-matrix.mjs')
+  const {roundOrders,trace,survivorPositions}=await import('./josephus.mjs')
   const {default:parse5}=await import('parse5')
   const children=(node,tag)=>node.childNodes.filter(el=>el.tagName===tag)
-  const role=node=>node.attrs.find(a=>a.name==='class')?.value
-  for(const positions of [[0,1,1,0,3,0,3],[0,0,2]]){
-    const [table]=children(parse5.parseFragment(positionMatrix(positions)),'table')
+  const attr=(node,key)=>node.attrs.find(a=>a.name===key)?.value
+  for(const [size,interval] of [[7,3],[3,2],[5,11]]){
+    const frames=[]
+    const {survivor}=trace(size,interval,frame=>frames.push(frame))
+    const orders=roundOrders(frames)
+    const positions=survivorPositions(size,interval)
+    if(size===7)assert.deepEqual(orders,[
+      [4],[1,4],[1,4,5],[4,5,7,1],[7,1,2,4,5],[4,5,6,7,1,2],[1,2,3,4,5,6,7]
+    ])
+    const [table]=children(parse5.parseFragment(positionMatrix(positions,orders)),'table')
     const rows=children(children(table,'tbody')[0],'tr')
-    assert.equal(rows.length,positions.length)
+    assert.equal(rows.length,size)
     rows.forEach((row,i)=>{
       const cells=children(row,'td')
       const result=cells.pop()
-      assert.equal(children(result,'span')[0].childNodes[0].value,String(positions[i]))
-      assert.equal(cells.length,positions.length)
+      assert.equal(result.childNodes[0].value,positions[i]+' 步')
+      assert.equal(cells.length,size)
+      assert.deepEqual(cells.slice(0,i+1).map(cell=>Number(attr(cell,'data-seat'))),orders[i])
+      assert.equal(orders[i][positions[i]],survivor)
       cells.forEach((cell,column)=>{
-        assert.equal(role(cell),column===positions[i]?'survivor':column<=i?'member':'vacant')
-        assert.equal(children(children(cell,'svg')[0],'g').length,column<=i?1:0)
+        assert.equal(attr(cell,'class'),column===positions[i]?'survivor':column<=i?'member':'vacant')
       })
+      if(size===7 && (i===3||i===6)){
+        const route=children(cells[0],'svg')[0]
+        assert.equal(attr(route,'class'),i===3?'route lap':'route')
+        assert.equal(children(route,'path').length,i===3?4:3)
+      }
     })
   }
-  assert.throws(()=>positionMatrix([0,2]),RangeError)
+  assert.throws(()=>positionMatrix([0,2],[[1],[1,2]]),RangeError)
 })
 
 test('zero-based Josephus recurrence matches the seats left by simulation',async()=>{

@@ -79,29 +79,29 @@ function roundText(calls,i){
   </section>`
 }
 
-function row(label,values){
-  return `<tr><th scope="row">${label}</th>${values.map(v=>`<td>${v}</td>`).join('')}</tr>`
+// Reading clockwise from the next starter makes the two origins comparable.
+// The JS display keeps array order instead, so the two views share one trace.
+export function roundOrders(frames){
+  return frames.filter(frame=>frame.line==='init'||frame.line==='splice')
+    .map(({ring,i})=>ring.slice(i).concat(ring.slice(0,i))).reverse()
 }
 
 export function buildJosephus(template){
   const positions=survivorPositions(size,interval)
-  // Keep columns in the original seat order while changing the starting point.
-  const old=positions.map((_,i)=>i)
-  const remaining=old.slice(interval).concat(old.slice(0,interval-1))
-  const next=old.map(i=>remaining.includes(i)?remaining.indexOf(i):'—')
-  const calculations=positions.map((p,i)=>{
-    if(!i)return '<span>f(1) = 0</span>'
-    const answer=i===positions.length-1 ? `<span class="relation">位置 ${p} 对应 ${p+1} 号</span>` : ''
-    return `<span hidden>f(${i+1}) = (${positions[i-1]} + ${interval}) mod ${i+1} = ${p}
-      ${answer}</span>`
+  const indices=positions.map((_,i)=>i)
+  const calculations=positions.map((steps,i)=>{
+    if(!i)return '<span>1 人　自己就是起点，走 0 步。</span>'
+    const total=positions[i-1]+interval
+    const turns=Math.floor(total/(i+1))
+    const remainder=turns ? `，绕${turns===1?'一':turns}圈余 ${steps} 步` : ''
+    return `<span hidden>${i+1} 人　${positions[i-1]} + ${interval} = ${total} 步${remainder}</span>`
   })
   return template.replace('<!-- ring -->',ring(false))
     .replace('<!-- rounds -->',callsFor(rounds,size).map(roundText).join('\n'))
-    .replace('<!-- mapping -->',row('座号',old.map(i=>i+1))+row('旧位置',old)+row('新位置',next))
-    .replace('<!-- positions -->',positionMatrix(positions))
+    .replace('<!-- positions -->',positionMatrix(positions,roundOrders(frames)))
     .replace('<!-- frames -->',JSON.stringify(frames))
-    .replace('<!-- indices -->',old.map(i=>`<span>${i}</span>`).join(''))
-    .replace('<!-- items -->',old.map(i=>`<span style="--slot:${i}">${i+1}</span>`).join(''))
+    .replace('<!-- indices -->',indices.map(i=>`<span>${i}</span>`).join(''))
+    .replace('<!-- items -->',indices.map(i=>`<span style="--slot:${i}">${i+1}</span>`).join(''))
     .replace('<!-- calculations -->',calculations.join(''))
     .replaceAll('<!-- survivor -->',String(survivor))
     .replace('<!-- order -->',rounds.map(r=>r.out).join(' → '))
