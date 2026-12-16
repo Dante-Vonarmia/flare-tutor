@@ -8,109 +8,142 @@
     * { box-sizing:border-box }
     :root {
       color-scheme:dark;
-      --ink:#080a0c; --paper:#f4f6f7; --muted:#a1adb1; --rule:#2b3236;
-      --mint:#a3ffdf; --exit:#ff916e;
+      --ink:#060709; --paper:#fff; --muted:#a0a3a9; --rule:#26272a;
       --book:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",serif;
       --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+      --focus:50svh; --header:76px;
     }
     body { margin:0 auto; width:min(89%,1230px); background:var(--ink); color:var(--paper); font:18px/1.85 system-ui,sans-serif }
-    a { color:var(--paper); text-decoration:none; font-size:15px }
-    a:hover,a:focus-visible,strong { color:var(--mint) }
-    strong { font-weight:550 }
+    a { color:#d0d1d5; text-decoration:none; font-size:15px }
+    a:hover,a:focus-visible,strong { color:#fff }
+    a:hover,a:focus-visible { text-decoration:underline; text-underline-offset:5px }
     header,footer { display:flex; align-items:center; justify-content:space-between; padding:24px 0 }
-    header { border-bottom:1px solid var(--rule) }
-    .brand { font:bold 25px Georgia,serif; letter-spacing:-1px; display:flex; align-items:center; gap:10px }
+    header { border-bottom:1px solid var(--rule); height:var(--header) }
+    .brand { font:bold 25px Georgia,serif; letter-spacing:-1px; display:flex; align-items:center; gap:10px; color:white }
     .brand svg { width:25px }
-    header a:last-child,footer a { color:#ccd5d6 }
-    header a:last-child:hover,footer a:hover { color:var(--mint) }
-    main,.panel { display:grid; grid-template-columns:1.18fr 1fr; gap:8%; align-items:start }
-    main { --space:80svh }
+    nav { display:flex; gap:26px }
+    .chapter,#code { display:grid; grid-template-columns:1.18fr 1fr; gap:8%; align-items:start }
     figure {
-      margin:0; position:sticky; top:0; height:calc(100svh - 76px); display:grid;
-      align-content:center; justify-items:center; background:var(--ink); z-index:1;
+      margin:0; position:sticky; top:0; height:100svh; display:flex; flex-direction:column;
+      align-items:center; justify-content:center; background:var(--ink); z-index:1;
     }
-    .dial { display:block; width:100%; max-height:calc(100svh - 165px); overflow:visible }
-    #status { text-shadow:0 0 21px #a3ffdf30 }
-    .out #status { text-shadow:0 0 21px #ff916e38 }
-    figcaption { display:flex; align-items:center; gap:clamp(10px,1.5vw,21px); font-size:14px; color:var(--muted); margin-top:20px }
-    figcaption i { color:#61696c; font:17px var(--mono); min-width:1.1em; text-align:center }
-    i.done { color:#d7dfe0 }
-    i.recent { color:var(--exit) }
-    .step { min-height:var(--space); padding:42px 0; display:flex; flex-direction:column; align-items:start; justify-content:center; scroll-margin-top:10svh }
-    .step:first-child { min-height:calc(100svh - 76px) }
-    .step + .step,.panel,footer { border-top:1px solid var(--rule) }
-    small { color:var(--mint); font:500 14px/1.6 system-ui,sans-serif; letter-spacing:.1em; display:flex; gap:12px; align-items:center }
+    #counting figure { height:calc(100svh - var(--header)); top:calc(var(--header)/2) }
+    .dial { display:block; width:100%; max-height:calc(100svh - var(--header) - 55px) }
+    figcaption { display:flex; align-items:center; gap:clamp(10px,1.5vw,21px); font-size:14px; color:var(--muted); margin-top:8px }
+    figcaption i { color:#65676b; font:17px var(--mono); min-width:1.1em; text-align:center }
+    i.done { color:#ddd }
+    .step { display:flex; flex-direction:column; align-items:start; justify-content:center; min-height:75svh; padding:32px 0; scroll-margin-top:14svh }
+    .round { scroll-margin-top:24svh }
+    #expand { scroll-margin-top:39svh }
+    #intro { min-height:calc(100svh - var(--header)) }
+    .step + .step,#math,#code,footer { border-top:1px solid var(--rule) }
+    small { color:#c7c9cd; font:400 14px/1.6 system-ui,sans-serif; letter-spacing:.12em; display:flex; gap:12px; align-items:center }
     small::before { content:""; width:26px; height:1px; background:currentColor }
     small span { color:var(--muted); font:14px var(--mono) }
     h1,h2 { font:600 clamp(27px,3vw,40px)/1.36 var(--book); margin:20px 0 10px; text-wrap:balance }
     h1 { font-size:clamp(46px,5vw,72px); letter-spacing:.06em; margin:20px 0 16px }
-    p { margin:8px 0; color:#ccd3d6; max-width:23em; text-wrap:pretty }
+    p { margin:8px 0; color:#cbccd0; max-width:23em; text-wrap:pretty }
     .question { font:600 23px/1.7 var(--book); color:white; margin:12px 0 }
     .hint { color:var(--muted); font-size:14px; margin-top:42px; display:flex; align-items:center; gap:14px }
-    .hint svg { width:14px; color:var(--mint) }
+    .hint svg { width:14px }
+    .round,#expand { min-height:104svh; justify-content:start; padding:26px 0 }
+    .copy { position:sticky; top:calc(var(--focus) - 142px); width:100% }
     .sequence { list-style:none; padding:0; margin:32px 0 0; display:grid; grid-template-columns:repeat(3,1fr); width:min(100%,22em); gap:14px }
-    .sequence li { border-top:1px solid #515e62; padding:12px 0; font-size:22px; color:#afbbbf; font-variant-numeric:tabular-nums }
+    .sequence li { border-top:1px solid #393a3d; padding:12px 0; font-size:22px; color:#9a9ca1; font-variant-numeric:tabular-nums }
     .sequence span { display:block; font-size:14px }
     .sequence em { font:13px system-ui,sans-serif; margin-left:8px }
-    .sequence li.reached { color:var(--mint); border-color:currentColor }
-    .sequence li.reached:last-child { color:var(--exit) }
-    #result a { margin-top:24px; color:var(--mint) }
-    .panel { align-items:center; padding:clamp(54px,7vw,100px) 0 }
-    .panel p { font-size:17px }
-    #math { grid-template-areas:"map intro" "formula reason"; row-gap:44px }
-    #math .intro { grid-area:intro }
-    table { grid-area:map; border-collapse:collapse; width:100%; text-align:center; font-variant-numeric:tabular-nums }
+    .sequence b { font-weight:400 }
+    .sequence .waiting b { visibility:hidden }
+    .sequence .now { color:#fff; border-color:currentColor }
+    #result a { margin-top:24px }
+    #math .step { min-height:72svh }
+    #math #expand { min-height:196svh }
+    #math .copy { top:calc(var(--focus) - 135px) }
+    #math h2,#code h2 { font-size:clamp(25px,2.65vw,36px) }
+    .math-display { width:100%; text-align:center }
+    table { border-collapse:collapse; width:100%; table-layout:fixed; text-align:center; font-variant-numeric:tabular-nums }
     tr { border-bottom:1px solid var(--rule) }
-    td,th { padding:10px 0; font-weight:400 }
-    th { width:24%; text-align:left; font-size:14px; color:var(--muted) }
-    tr:last-child td { color:var(--mint) }
-    .formula { grid-area:formula; text-align:center }
-    .equation { margin-bottom:18px; font:italic clamp(21px,2.4vw,32px)/1.7 Georgia,serif; color:var(--mint) }
-    .formula span { font-style:normal }
+    td,th { padding:12px 0; font-weight:400 }
+    th { text-align:left; color:#c8c9cb; width:18%; font-size:15px }
+    td { color:#a3a6aa; font-size:20px }
+    td.lit { color:white; background:#17181b }
+    td.removed { color:#696c73; text-decoration:line-through }
+    tr:last-child td.removed { text-decoration:none }
+    .equation { font:italic clamp(22px,2.45vw,33px)/1.65 Georgia,var(--book); margin-top:32px; min-height:3.3em; display:flex; flex-direction:column; justify-content:center }
+    .equation span { font-style:normal }
+    .equation .relation { font:15px system-ui,sans-serif; letter-spacing:.04em; color:#bbbcc1; margin-bottom:6px }
+    #calculation .relation { display:block; margin:8px 0 0 }
+    [hidden] { display:none!important }
+    .concealed { visibility:hidden }
+    #code { align-items:center; padding:clamp(54px,7vw,100px) 0 }
+    #code p { font-size:17px }
     code { font-family:var(--mono) }
-    pre { margin:0; background:#101518; padding:clamp(14px,2.6vw,36px); font:16px/1.85 var(--mono); overflow:auto; border:1px solid var(--rule); border-radius:4px }
-    pre b { color:var(--mint); font-weight:500 }
-    pre span { color:var(--exit) }
+    pre { margin:0; background:#0d0e11; padding:clamp(14px,2.6vw,36px); font:16px/1.85 var(--mono); overflow:auto; border:1px solid var(--rule); border-radius:4px; color:#c0c2c7 }
+    pre b { color:white }
     @media(max-width:960px) {
       body { width:91%; font-size:17px }
-      main,.panel { gap:5% }
+      .chapter,#code { gap:5% }
       pre { font-size:14px }
       .sequence { gap:8px }
       .sequence li { font-size:19px }
     }
-    @media(max-width:760px) {
+    @media(max-width:760px) and (min-height:491px), (max-width:760px) and (orientation:portrait) {
+      :root { --focus:73svh; --header:56px }
       body { font-size:16px; width:89% }
       header,footer { padding:16px 0 }
       .brand { font-size:20px; gap:8px }
       .brand svg { width:20px }
-      header a:last-child { font-size:13px }
-      main { display:block; --space:54svh }
-      figure { height:46svh; border-bottom:1px solid var(--rule) }
-      .dial { max-height:calc(46svh - 46px) }
-      figcaption { gap:12px; font-size:13px; margin-top:6px }
+      nav { gap:15px }
+      nav a { font-size:13px }
+      .chapter { display:block }
+      figure,#counting figure { top:0; height:46svh; border-bottom:1px solid var(--rule) }
+      .dial { max-height:calc(46svh - 38px) }
+      figcaption { gap:12px; font-size:13px; margin-top:0 }
       figcaption i { font-size:15px }
-      .step,.step:first-child { min-height:var(--space); padding:30px 0; scroll-margin-top:46svh }
-      .step:first-child { min-height:calc(54svh - 56px) }
+      .step,#math .step { min-height:56svh; padding:26px 0; scroll-margin-top:46svh }
+      #intro { min-height:calc(54svh - var(--header)) }
+      .round { min-height:89svh }
+      .copy,#math .copy { top:max(47svh,calc(var(--focus) - 114px)) }
+      #math #expand { min-height:182svh; scroll-margin-top:56svh }
       h1 { font-size:40px; margin:10px 0 }
       h2 { margin:14px 0 6px }
       small,small span { font-size:13px }
       .question { font-size:20px; margin:8px 0 0 }
       .hint { margin-top:18px; font-size:13px }
-      .sequence { margin-top:22px }
+      .sequence { margin-top:18px }
       .sequence em { font-size:12px; margin-left:4px }
-      .panel { display:flex; flex-direction:column; gap:24px; align-items:stretch; padding:42px 0 }
-      .panel p { font-size:16px }
-      #math { row-gap:20px }
+      td { font-size:18px }
+      th { font-size:14px }
+      .equation { margin-top:18px }
+      #code { display:flex; flex-direction:column; gap:24px; align-items:stretch; padding:42px 0 }
+      #code p { font-size:16px }
       pre { font-size:clamp(12px,3.45vw,15px); order:2 }
       p { max-width:none }
     }
+    @media(max-width:365px) {
+      .brand { font-size:17px; gap:5px }
+      .brand svg { width:17px }
+      header { white-space:nowrap }
+      nav { gap:10px }
+      nav a { font-size:12px }
+      .equation { font-size:20px }
+      td,th { padding:7px 0 }
+    }
+    @media(max-width:760px) and (max-height:650px) and (orientation:portrait) {
+      #counting .overlay { font-size:39px }
+    }
     @media(max-height:490px) and (orientation:landscape) {
-      main { display:grid; gap:4%; grid-template-columns:43% 1fr }
-      figure { height:100svh; border:0 }
-      .dial { max-height:calc(100svh - 60px) }
-      .step,.step:first-child { min-height:100svh; padding:24px 0; scroll-margin-top:0 }
-      figcaption { gap:6px; margin-top:6px }
+      :root { --header:52px }
+      #counting figure { height:100svh; top:0 }
+      .chapter { grid-template-columns:44% 1fr }
+      .dial { max-height:calc(100svh - 48px) }
+      .step,#math .step { min-height:100svh }
+      #math #expand { min-height:215svh }
+      .round { min-height:155svh }
+      figcaption { gap:6px; margin-top:0 }
       .hint,.sequence { margin-top:10px }
+      td,th { font-size:14px }
+      .equation { font-size:18px; margin-top:16px }
     }
   </style>
 </head>
@@ -120,22 +153,23 @@
       <svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M0 0h36L18 18H0zM0 22h14L0 36z"/><path fill="#a3ffdf" d="M22 18 36 4v14z"/></svg>
       FLARE Tutor
     </a>
-    <a href="#code">JavaScript 代码 ↘</a>
+    <nav><a href="#math">数学推导 ↓</a><a href="#code">JavaScript ↘</a></nav>
   </header>
   <main>
+  <div id="counting" class="chapter">
     <figure aria-hidden="true">
       <!-- ring -->
-      <figcaption>出列顺序 <!-- ledger --></figcaption>
+      <figcaption class="concealed">出列顺序 <!-- ledger --></figcaption>
     </figure>
     <article>
-      <section class="step">
+      <section class="step" id="intro">
         <small>算法图解 <span>/</span> 循环与取模</small>
         <h1>约瑟夫环</h1>
-        <p>7 个人围成一圈，从 1 号开始顺时针报数。<br>每次<strong>报到 3</strong> 的人出列，下一位重新报 1。</p>
+        <p>7 个人围成一圈。1 号先报 1，接着顺时针报数。报到 3 的人出列，下一位重新报 1。</p>
         <p class="question">谁会留到最后？</p>
         <div class="hint">
           <svg viewBox="0 0 14 26" aria-hidden="true"><path d="M7 0v24m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-          向下滚动，逐轮查看
+          向下滚动报数，向上回看
         </div>
       </section>
       <!-- rounds -->
@@ -146,28 +180,80 @@
         <a href="#top">重新推演 ↑</a>
       </section>
     </article>
+  </div>
+  <div class="chapter" id="math">
+    <figure>
+      <div id="compare" class="math-display">
+        <table aria-label="同一座号的旧位置和新位置"><!-- mapping --></table>
+        <div class="equation" id="relation"></div>
+      </div>
+      <div id="values" class="math-display" hidden>
+        <table aria-label="不同人数下最后留下的位置"><!-- positions --></table>
+        <div class="equation" id="calculation"><!-- calculations --></div>
+      </div>
+    </figure>
+    <article>
+      <section class="step" id="origin" data-column="4">
+        <small>数学推导 <span>01 / 06</span></small>
+        <h2>4 号为什么在位置 3？</h2>
+        <p>座号写在椅子上，始终不变。位置只看从起点走了几步。</p>
+        <p>从 1 号出发，到自己不用走，所以起点是位置 0。到 4 号要走三步，所以他在位置 3。</p>
+        <template><span class="relation">从 1 号出发</span><span>1 号 → 2 号 → 3 号 → 4 号</span></template>
+      </section>
+      <section class="step" id="restart" data-column="4">
+        <small>数学推导 <span>02 / 06</span></small>
+        <h2>同一个人，换了位置</h2>
+        <p>第一轮，3 号出列。下一位 4 号先报 1，他就成了新起点。</p>
+        <p>从这里开始，剩下六个人按原来的规则报数。只要知道六人圈里谁留下，就知道原来七人圈里谁留下。</p>
+        <template><span class="relation">4 号成为起点</span><span>旧位置 3 → 新位置 0</span></template>
+      </section>
+      <section class="step" id="offset" data-column="5">
+        <small>数学推导 <span>03 / 06</span></small>
+        <h2>怎么换回旧位置？</h2>
+        <p>先从 1 号走到新起点 4 号，已经走了 3 步。再走 1 步，才到 5 号。</p>
+        <p>所以 5 号的新位置是 1，旧位置是 3 加 1。这里多出来的 3，就是两个起点之间的距离。</p>
+        <template><span class="relation">5 号　从新位置换回旧位置</span><span>1 + 3 = 4</span></template>
+      </section>
+      <section class="step" id="wrap" data-column="1">
+        <small>数学推导 <span>04 / 06</span></small>
+        <h2>加到 7 怎么办？</h2>
+        <p>从新起点数，1 号在位置 4。加上 3 得到 7，可旧位置只有 0 到 6。</p>
+        <p>原来一圈有 7 人，走满 7 步正好回到位置 0。除以 7 取余，就能去掉走完的整圈。这个运算记作 <i>mod</i>。</p>
+        <template><span class="relation">1 号　绕完一圈，余下 0 步</span><span>(4 + 3) mod 7 = 0</span></template>
+      </section>
+      <section class="step" id="six-to-seven">
+        <small>数学推导 <span>05 / 06</span></small>
+        <h2>把最后留下的人换回来</h2>
+        <p>先不管留下的是谁，把六人圈里最后留下的位置记作 <i>f(6)</i>。在七人圈里，同一个人的位置记作 <i>f(7)</i>。</p>
+        <p>换算方法和刚才一样。把六人圈的位置加 3，再对原来的人数 7 取余。</p>
+        <template><span class="relation">六人圈 → 七人圈</span><i>f(7) = (f(6) + 3) <span>mod</span> 7</i></template>
+      </section>
+      <section class="step" id="recurrence">
+        <small>数学推导 <span>06 / 06</span></small>
+        <h2>换成任意人数呢？</h2>
+        <p>一开始有 <i>n</i> 人，第一轮过后就剩 <i>n − 1</i> 人。每次都报到 3，从小圈换回来就仍然加 3，这次对 <i>n</i> 取余。</p>
+        <p>这样，只要知道少一个人时的答案，就能算出多一个人时的答案。</p>
+        <template><span class="relation">从 n − 1 人换回 n 人，n ≥ 2</span><i>f(n) = (f(n − 1) + 3) <span>mod</span> n</i></template>
+      </section>
+      <section class="step" id="expand">
+        <div class="copy">
+          <small>代入计算</small>
+          <h2>从一个人算起</h2>
+          <p>只剩一个人时，他既是起点，也是最后留下的人。所以 <i>f(1) = 0</i>。</p>
+          <p>每多一人，就用上一格的结果加 3，再除以现在的人数取余。</p>
+        </div>
+      </section>
+      <section class="step" id="answer" data-column="4">
+        <small>换回座号</small>
+        <h2>位置 3，就是 4 号</h2>
+        <p>六人圈留下的位置是 0。换回七人圈，0 加 3 得到 3，小于 7，余数仍是 3。</p>
+        <p>座号从 1 开始，位置从 0 开始。最后把位置加 1，就得到了刚才留在圈里的 <strong><!-- survivor --> 号</strong>。</p>
+        <template><span class="relation">位置 + 1 = 座号</span><span>3 + 1 = 4</span></template>
+      </section>
+    </article>
+  </div>
   </main>
-  <section class="panel" id="math">
-    <div class="intro">
-      <small>数学推导</small>
-      <h2>少一个人，还是同一道题</h2>
-      <p>座号不变，位置从 0 数起。3 号出列后，剩下六个人。新起点是 4 号，他的新位置是 0，旧位置是 3。</p>
-      <p>所以，把新位置<strong>加 3</strong> 就能找回旧位置，满 7 就绕回去。比如 1 号的新位置是 4，4 加 3 正好是 7，绕回来就是 0。</p>
-    </div>
-    <table aria-label="第一轮出列后，六个人的新旧位置">
-      <!-- mapping -->
-    </table>
-    <div class="formula">
-      <div class="equation">f(1) = 0<br>f(n) = ( f(n − 1) + 3 ) <span>mod</span> n</div>
-      <table aria-label="从一人环逐步算到七人环"><!-- positions --></table>
-    </div>
-    <div>
-      <h2>从一个人往回推</h2>
-      <p>用 <i>f(n)</i> 表示 <i>n</i> 个人里最后留下的位置。只有一人时，位置就是 0。每多一人，就把上一次的位置加 3，再除以当前人数取余。</p>
-      <p>六人时留下的位置是 0。换回七人环，0 加 3 得到位置 3，也就是 <strong><!-- survivor --> 号</strong>。</p>
-    </div>
-  </section>
-  <section class="panel" id="code">
+  <section id="code">
     <pre lang="en"><code>const ring = [1, 2, 3, 4, 5, 6, 7]
 let i = 0
 
@@ -176,111 +262,145 @@ while (ring.length &gt; 1) {
   ring.splice(i, 1)
 }
 
-console.log(ring[0]) <span>// <!-- survivor --></span></code></pre>
+console.log(ring[0]) // <!-- survivor --></code></pre>
     <div>
       <small>JavaScript <span>/</span> 逐轮模拟</small>
       <h2>公式加 3，代码为什么加 2？</h2>
-      <p>公式加 3，是因为<strong>下一轮的起点</strong>往前移了三位。这段代码要找<strong>本轮出列的人</strong>。起点已经报了 1，往前走两步就报到 3。</p>
-      <p><code>splice</code> 删掉出列者，下一人补到原下标。<code>%</code> 负责绕回开头。</p>
+      <p>看第一轮。1 号已经报了 1。往前走两步，到达<strong>出列的 3 号</strong>。再走一步，才到<strong>新起点 4 号</strong>。</p>
+      <p>代码用 <code>i + 2</code> 找出列的人。<code>splice</code> 删掉他，下一人就补到这个下标。<code>%</code> 负责绕回开头。</p>
+      <p>公式里的 3 则是从旧起点到新起点走的步数。</p>
     </div>
   </section>
   <footer><a href="./">← 全部示例</a><a href="#top">回到开头 ↑</a></footer>
   <script>
-    const steps = [...document.querySelectorAll('.step')]
-    const seats = [...document.querySelectorAll('.seat')]
-    const ledger = [...document.querySelectorAll('figcaption i')]
-    const hand = document.querySelector('#hand')
-    const trail = document.querySelector('#trail')
-    const readout = document.querySelector('#readout')
-    const statusText = document.querySelector('#status')
-    const detail = document.querySelector('#detail')
+    const one = selector => document.querySelector(selector)
+    const all = selector => [...document.querySelectorAll(selector)]
+    const steps = all('#counting .step')
+    const calls = all('.sequence li')
+    const seats = all('#seats .seat')
+    const ledger = all('figcaption i')
+    const hand = one('#hand')
+    const restingAngle = Number(hand.getAttribute('transform').slice(7,-1))
     const reduced = matchMedia('(prefers-reduced-motion:reduce)')
-    const stacked = matchMedia('(max-width:760px) and (min-height:491px), (max-width:760px) and (orientation:portrait)')
-    let active = -1
-    let frame
+    const math = all('#math .step')
+    const mapping = all('#compare tr')
+    const calculations = all('#calculation > span')
+    const view = one('#values')
+    const compare = one('#compare')
+    let current = null
+    let angleNow = restingAngle
+    let lastMath = ''
+    let motion
 
-    function point(angle, start) {
+    function aim(angle) {
+      angleNow = angle
       hand.setAttribute('transform','rotate(' + angle + ')')
-      trail.setAttribute('transform','rotate(' + start + ')')
-      trail.setAttribute('stroke-dasharray',Math.max(0,angle-start) + ' 360')
+      const percent = ((angle-18)%360 + 360)%360/3.6
+      one('#pointer-angle-readout').textContent = percent.toFixed(3)
     }
 
-    function display(number,label,out=false) {
-      statusText.textContent = String(number).padStart(2,'0')
-      detail.textContent = label
-      readout.classList.toggle('out',out)
-    }
-
-    function show(index) {
-      cancelAnimationFrame(frame)
-      const {stops,winner} = steps[index].dataset
-      const gone = steps.slice(1,index).map(step => step.dataset.out)
-      seats.forEach(seat => seat.setAttribute('class',gone.includes(seat.dataset.seat) ? 'seat empty' : 'seat'))
-      ledger.forEach((slot,i) => {
-        slot.textContent = gone[i] || '–'
-        slot.className = gone[i] ? 'done' : ''
+    function settle(index) {
+      const intro = index < 0
+      const result = index === calls.length
+      const count = index%3+1
+      const seat = result ? steps.at(-1).dataset.winner : calls[index]?.dataset.seat
+      const gone = steps.slice(1,1+Math.floor((index+1)/3)).map(step => step.dataset.out)
+      one('#seats').setAttribute('opacity',intro ? '0' : '1')
+      one('figcaption').classList.toggle('concealed',intro)
+      one('#who').textContent = intro ? '七人围成一圈' : seat + ' 号'
+      one('#what').textContent = intro ? '报到三就出列' : result ? '最后留下' : count===3 ? '报 3 出列' : '报 ' + count
+      seats.forEach(node => {
+        const selected = node.dataset.seat === seat
+        node.classList.toggle('current',selected)
+        node.classList.toggle('empty',!selected && gone.includes(node.dataset.seat))
       })
-      if (!stops) {
-        const number = Number(winner || 1)
-        const angle = (number-1)*360/seats.length
-        seats[number-1].classList.add('called')
-        point(angle,angle)
-        display(winner || seats.length,winner ? '最后留下' : '圈内人数')
-        return
-      }
-
-      const angles = stops.split(',').map(Number)
-      const calls = [...steps[index].querySelectorAll('li')]
-      calls.forEach(call => call.classList.remove('reached'))
-      function arrive(i) {
-        const number = calls[i].dataset.number
-        const last = i === calls.length-1
-        calls[i].classList.add('reached')
-        seats[number-1].classList.add(last ? 'out' : 'called')
-        display(number,last ? '本轮出列' : '报 ' + (i+1),last)
-        if (last) {
-          ledger[index-1].textContent = number
-          ledger[index-1].className = 'recent'
-        }
-      }
-      if (reduced.matches) {
-        angles.forEach((_,i) => arrive(i))
-        point(angles.at(-1),angles[0])
-        return
-      }
-
-      // Move past empty seats without registering a count. Only arrivals count.
-      let from = gone.length ? (gone.at(-1)-1)*360/seats.length : angles[0]
-      if (from > angles[0]) from -= 360
-      let next = 0
-      let start = performance.now()
-      display(seats.length-gone.length,'圈内人数')
-      function sweep(now) {
-        const distance = angles[next]-from
-        const duration = 175 + distance*1.4
-        const t = Math.max(0,Math.min(1,(now-start)/duration))
-        point(from+distance*t*t*(3-2*t),angles[0])
-        if (t === 1) {
-          arrive(next)
-          from = angles[next++]
-          if (next === angles.length) return
-          start = now+320
-        }
-        frame = requestAnimationFrame(sweep)
-      }
-      frame = requestAnimationFrame(sweep)
+      ledger.forEach((node,i) => {
+        node.textContent = gone[i] || '–'
+        node.classList.toggle('done',i < gone.length)
+      })
+      calls.forEach((node,i) => {
+        node.classList.toggle('now',i === index)
+        node.classList.toggle('waiting',i > index)
+      })
     }
 
+    // Each stop is selected by scroll position. There is no timer advancing
+    // the count. A short hand movement only connects two adjacent stops.
+    function show(index,instant=false) {
+      if (!instant && current===index) return
+      cancelAnimationFrame(motion)
+      const previous = current
+      current = index
+      const target = index<0 ? restingAngle : index===calls.length
+        ? (Number(steps.at(-1).dataset.winner)-1)*360/seats.length
+        : Number(calls[index].dataset.angle)
+      const start = angleNow
+      function finish() {
+        aim(target)
+        settle(index)
+        one('#readout').setAttribute('opacity','1')
+      }
+      if (instant || reduced.matches || previous===null || Math.abs(index-previous)!==1 ||
+          Math.min(previous,index)<0 || Math.max(previous,index)>=calls.length ||
+          Math.abs(target-start)>260) return finish()
+      const began = performance.now()
+      const duration = 165 + Math.abs(target-start)*.75
+      function sweep(now) {
+        const t = Math.min(1,Math.max(0,(now-began)/duration))
+        if (t===1) return finish()
+        aim(start+(target-start)*t*t*(3-2*t))
+        one('#readout').setAttribute('opacity',String(Math.max(0,1-4*t)))
+        motion = requestAnimationFrame(sweep)
+      }
+      motion = requestAnimationFrame(sweep)
+    }
+
+    function explain(index,term) {
+      const key = index + '/' + term
+      if (key===lastMath) return
+      lastMath = key
+      const step = math[index]
+      const expanding = step.id==='expand'
+      compare.hidden = expanding
+      view.hidden = !expanding
+      if (expanding) {
+        calculations.forEach((line,i) => { line.hidden = i!==term })
+        all('#values tr').forEach((row,r) => {
+          Array.from(row.cells).forEach((cell,i) => {
+            cell.classList.toggle('lit',i===term+1)
+            cell.classList.toggle('concealed',r===1 && i>term+1)
+          })
+        })
+        return
+      }
+      one('#relation').replaceChildren(step.querySelector('template').content.cloneNode(true))
+      mapping[2].classList.toggle('concealed',index===0)
+      mapping.forEach(row => {
+        for (const cell of row.cells) {
+          cell.classList.toggle('lit',cell.cellIndex===Number(step.dataset.column))
+          cell.classList.toggle('removed',cell.cellIndex===3 && index>0)
+        }
+      })
+    }
+
+    function locate(group,focus) {
+      const index = Math.max(0,group.findLastIndex(step => step.getBoundingClientRect().top<=focus))
+      const box = group[index].getBoundingClientRect()
+      return [index, Math.min(1,Math.max(0,(focus-box.top)/box.height))]
+    }
     function follow() {
-      const focus = innerHeight*(stacked.matches ? .73 : .50)
-      const index = Math.max(0,steps.findLastIndex(step => step.getBoundingClientRect().top <= focus))
-      if (active === index) return
-      active = index
+      const stacked = getComputedStyle(one('#counting')).display==='block'
+      const focus = innerHeight*(stacked ? .73 : .50)
+      const [round,phase] = locate(steps,focus)
+      const index = round===0 ? -1 : round===steps.length-1 ? calls.length :
+        (round-1)*3 + Math.min(2,Math.floor(phase*3))
       show(index)
+      const [proof,part] = locate(math,focus)
+      explain(proof,math[proof].id==='expand' ? Math.min(calculations.length-1,Math.floor(part*calculations.length)) : 0)
     }
     addEventListener('scroll',follow,{passive:true})
     addEventListener('resize',follow)
-    reduced.addEventListener('change',() => show(active))
+    reduced.addEventListener('change',() => show(current,true))
     follow()
   </script>
 </body>

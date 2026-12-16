@@ -110,6 +110,37 @@ test('the Josephus dial moves clockwise across gaps and makes the final full tur
   assert.equal(paths.at(-1).at(-1),360)
 })
 
+test('all 18 scroll stops pair the pointer with a seat and an unambiguous count',async()=>{
+  const {trace,callsFor}=await import('./josephus.mjs')
+  const {rounds}=trace(7,3)
+  const stops=callsFor(rounds,7).flat()
+  assert.equal(stops.length,18)
+  stops.forEach(({seat,angle,count,leaves},i)=>{
+    if(i)assert.ok(angle>stops[i-1].angle)
+    assert.equal(Math.round(angle*7/360)%7+1,seat)
+    assert.equal(count,i%3+1)
+    assert.equal(leaves,count===3)
+  })
+  assert.deepEqual(stops.filter(stop=>stop.leaves).map(stop=>stop.seat),[3,6,2,7,5,1])
+  assert.equal(stops.at(-1).angle-stops.at(-3).angle,360)
+})
+
+test('the offline derivation keeps seats fixed while changing origin and substituting terms',async()=>{
+  const {readFileSync}=await import('node:fs')
+  const {buildJosephus,ring}=await import('./josephus.mjs')
+  const html=buildJosephus(readFileSync(new URL('./josephus.html',import.meta.url),'utf8'))
+  const rows=[...html.matchAll(/<tr>(.*?)<\/tr>/g)].map(([,row])=>
+    [...row.matchAll(/<td>(.*?)<\/td>/g)].map(([,value])=>value).join(''))
+  assert.deepEqual(rows,['1234567','0123456','45—0123','1234567','0110303'])
+  assert.match(html,/f\(7\) = \(0 \+ 3\) mod 7 = 3/)
+  assert.doesNotMatch(html,/<(?:script|img) [^>]*src=|setTimeout|setInterval/)
+  for(const svg of [ring(true),ring(false)]){
+    assert.equal(svg.match(/<stop offset=/g).length,13)
+    assert.equal(svg.match(/id="waveform-ticks" d="([^"]+)"/)[1].match(/M/g).length,360)
+    assert.equal(svg.match(/id="inner-index-ticks" d="([^"]+)"/)[1].match(/M/g).length,180)
+  }
+})
+
 test('zero-based Josephus recurrence matches the seats left by simulation',async()=>{
   const {trace,survivorPositions}=await import('./josephus.mjs')
   assert.deepEqual(survivorPositions(7,3),[0,1,1,0,3,0,3])
