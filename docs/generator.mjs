@@ -5,7 +5,8 @@ import {generate,authorPrompt,examples,listStyles,storyText} from './demo-engine
 
 const byId=id=>document.getElementById(id)
 const form=byId('composer'), question=byId('question'), answer=byId('reference')
-const ai=byId('ai'), draft=byId('draft'), prompt=byId('prompt')
+const draft=byId('draft'), prompt=byId('prompt')
+const editor=byId('story-editor'), colors=byId('colors')
 const reader=byId('reader'), lesson=byId('lesson'), error=byId('error')
 const presets=listStyles()
 let urls=[],lastFocus
@@ -30,8 +31,20 @@ function updateLabels(){
   slate.textContent=cards?'连续线段':layout
   form.classList.toggle('geometry',triangle)
 }
-// Only tokenize the serializer's JSON. Text nodes keep pasted content inert.
+// The textarea owns edits. Viewing a template alone never changes the generation mode.
+function currentDraft(){
+  return draft.value===draft.defaultValue ? null : draft.value
+}
+function syncScroll(){
+  colors.scrollTop=draft.scrollTop
+  colors.scrollLeft=draft.scrollLeft
+}
+// Use text nodes even for unfinished JSON. Bound highlighting work on large pastes.
 function highlight(text){
+  if(text.length>64000){
+    colors.textContent=text
+    return
+  }
   const parts=text.split(/("(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?(?:e[+-]?\d+)?|true|false|null)/g)
   const fragment=document.createDocumentFragment()
   parts.forEach((part,i)=>{
@@ -41,33 +54,45 @@ function highlight(text){
     token.textContent=part
     fragment.append(token)
   })
-  prompt.replaceChildren(fragment)
+  if(text.endsWith('\n'))fragment.append(' ')
+  colors.replaceChildren(fragment)
 }
 function present(name,label,text){
   byId('source-name').textContent=name
   byId('copy-label').textContent=label
   copy.hidden=!label
+  copy.disabled=false
   prompt.textContent=text
   prompt.scrollTop=0
 }
 function refreshSource(){
   clear()
   if(activeTab===tabs[0])return
+  editor.hidden=true
+  prompt.hidden=false
   const problem=question.value.trim()
   if(!problem)return present('原题为空','','请先在「原题」中输入题目。')
   if(activeTab.id==='prompt-tab'){
     return present('分镜规范与原题','复制提示词',authorPrompt(problem))
   }
-  const reply=ai.open && draft.value.trim() ? draft.value : null
-  let result
-  try{
-    result=storyText(problem,reply)
-  }catch{
-    return present('暂无可用分镜','','请检查原题和分镜内容。')
+  if(currentDraft()===null){
+    try{
+      const result=storyText(problem)
+      draft.defaultValue=result.ok?result.text:''
+      draft.value=draft.defaultValue
+    }catch{
+      return present('暂无可用分镜','','请检查原题。')
+    }
   }
-  if(!result.ok)return present('暂无可用分镜','',result.issue.hint)
-  present(reply===null?'本地示例':'导入的分镜','复制 JSON','')
-  highlight(result.text)
+  present('编辑或粘贴分镜','复制 JSON','')
+  prompt.hidden=true
+  editor.hidden=false
+  refreshDraft()
+}
+function refreshDraft(){
+  copy.disabled=!draft.value.trim()
+  highlight(draft.value)
+  syncScroll()
 }
 function selectTab(tab){
   activeTab=tab
@@ -95,19 +120,19 @@ question.addEventListener('invalid',()=>selectTab(tabs[0]))
 function resetSource(){
   updateLabels()
   answer.value=''
+  draft.defaultValue=''
+  draft.value=''
   refreshSource()
 }
 question.addEventListener('input',resetSource)
 answer.addEventListener('input',clear)
-draft.addEventListener('input',refreshSource)
-ai.addEventListener('toggle',()=>{
-  refreshSource()
-  byId('make').textContent=ai.open?'用分镜生成图解':'生成图解'
+draft.addEventListener('input',()=>{
+  clear()
+  refreshDraft()
 })
+draft.addEventListener('scroll',syncScroll)
 function chooseExample(id){
   question.value=examples[id]
-  ai.open=false
-  draft.value=''
   resetSource()
   form.elements.styleId.value=id==='triangle'?'slate':'paper'
   if(activeTab===tabs[0])question.focus()
@@ -120,19 +145,24 @@ updateLabels()
 copy.onclick=async()=>{
   clear()
   const request=copyRequest
-  const text=prompt.textContent
+  const text=activeTab.id==='json-tab'?draft.value:prompt.textContent
   try{
     await navigator.clipboard.writeText(text)
     if(request===copyRequest)byId('copied').textContent=
       activeTab.id==='json-tab'?'已复制分镜 JSON。':'已复制提示词，请粘贴给你的 AI。'
   }catch{
     if(request!==copyRequest)return
-    prompt.focus()
-    const range=document.createRange()
-    range.selectNodeContents(prompt)
-    const selection=window.getSelection()
-    selection.removeAllRanges()
-    selection.addRange(range)
+    if(activeTab.id==='json-tab'){
+      draft.focus()
+      draft.select()
+    }else{
+      prompt.focus()
+      const range=document.createRange()
+      range.selectNodeContents(prompt)
+      const selection=window.getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+    }
     byId('copied').textContent='已全选，请手动复制。'
   }
 }
@@ -165,21 +195,24 @@ form.addEventListener('submit',event=>{
   if(!reader.hidden)return
   const problem=question.value.trim()
   if(!problem){selectTab(tabs[0]);error.textContent='请先填写原题。';question.focus();return}
-  if(ai.open&&!draft.value.trim()){
-    error.textContent='请粘贴 AI 返回的分镜，或收起「使用自己的 AI」试用本地模板。'
-    draft.focus()
-    return
-  }
+  const reply=currentDraft()
   const style=form.elements.styleId.value
   const preset=presets.find(entry=>entry.id===style)
   let data
   try{
-    data=generate(problem,ai.open?draft.value:null,{style,reference:answer.value.trim()})
+    data=generate(problem,reply,{style,reference:answer.value.trim()})
   }catch{
     error.textContent='这份内容无法生成图解，请检查题目和分镜。'
     return
   }
-  if(!data.ok){error.textContent=data.issue.hint;return}
+  if(!data.ok){
+    if(reply!==null && data.issue.code!=='reference'){
+      selectTab(byId('json-tab'))
+      draft.focus()
+    }
+    error.textContent=data.issue.hint
+    return
+  }
   file('save-page',data.html,'text/html','FLARE-Tutor-'+preset.name+'.html')
   file('save-json',JSON.stringify(data.lesson,null,2)+'\n','application/json','FLARE-Tutor.json')
   byId('review').textContent=data.answerCheck==='verified'?'已核对最终答案，请复核推导和图示。':'讲解草稿，请复核答案和推导。'

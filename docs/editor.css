@@ -56,10 +56,8 @@ details {border-bottom:1px solid #d8dcd5;color:var(--green);font-size:14px}
 details[open] {padding-bottom:15px}
 summary {padding:14px 0;width:fit-content}
 summary::marker {font-size:12px}
-details p,.hint {color:var(--muted);font-size:14px;line-height:1.75;margin:0 0 10px}
+.hint {color:var(--muted);font-size:14px;line-height:1.75;margin:0 0 10px}
 details input {font-size:16px}
-#ai label {display:block;color:var(--ink);margin:18px 0 7px}
-#ai textarea {font:14px/1.6 ui-monospace,monospace}
 #composer .source-bar {flex-wrap:wrap;gap:10px 16px;margin:0 0 14px}
 .source-bar [role="tablist"] {display:flex;gap:clamp(14px,2vw,22px)}
 .source-bar [role="tab"] {color:var(--muted);font-size:15px;font-weight:550;line-height:38px;border-bottom:2px solid transparent}
@@ -68,16 +66,28 @@ details input {font-size:16px}
 #listing {background:#172c2b;color:#e4eeea;border-radius:7px;overflow:hidden}
 .code-bar {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 16px;background:#203b38;color:#bfdbd3;font-size:13px}
 #copy {display:inline-flex;gap:6px;align-items:center;min-height:44px;color:#dcfff1;font-size:14px;font-weight:550}
-#copy:hover {color:#86eac1}
+#copy:enabled:hover {color:#86eac1}
+#copy:disabled {cursor:default;opacity:.55}
 #listing :focus-visible {outline-color:#8fe1c6;outline-offset:-2px}
-#prompt {max-height:min(320px,44vh);margin:0;padding:16px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;scrollbar-color:#73938b #172c2b}
-#prompt .key {color:#95ccff}
-#prompt .string {color:#a3edc9}
-#prompt .value {color:#ffc58d}
+#story-editor {display:grid;height:min(320px,44vh)}
+#draft,#colors {grid-area:1 / 1;min-width:0;min-height:0;height:100%;border:0;border-radius:0;resize:none;tab-size:2}
+#colors {pointer-events:none;user-select:none}
+#draft {position:relative;background:transparent;color:transparent;caret-color:#fff}
+#draft::placeholder {color:#b4c9c2}
+#draft::selection {background:#426c69;color:white}
+@media(forced-colors:active){
+  #draft {color:CanvasText;background:Canvas}
+  #colors {visibility:hidden}
+}
+#prompt {max-height:min(320px,44vh)}
+#prompt,#draft,#colors {margin:0;padding:16px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace;scrollbar-color:#73938b #172c2b}
+#colors .key {color:#95ccff}
+#colors .string {color:#a3edc9}
+#colors .value {color:#ffc58d}
 #copied:not(:empty) {padding:9px 16px;color:#b2f4d7;font-size:13px;border-top:1px solid #41605a}
 @media(max-width:540px){
   #composer .source-bar {align-items:start;flex-direction:column}
-  #prompt {padding:12px;font-size:13px}
+  #prompt,#draft,#colors {padding:12px;font-size:13px}
   .code-bar {padding:0 12px}
 }
 fieldset {border:0;padding:0;margin:20px 0;min-width:0}

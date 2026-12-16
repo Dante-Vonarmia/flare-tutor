@@ -175,7 +175,7 @@
       <p class="mode">本地模拟 · 未接入在线 AI</p>
       <h2 id="create-title">生成图解</h2>
       <p>改一改和差题或折扣题的数字，用本地模板生成图解。题目不会上传。</p>
-      <p>切换到「分镜 JSON」查看并复制，或用「AI 提示词」让自己的 AI 写分镜。</p>
+      <p>在「分镜 JSON」中直接编辑，或粘贴 AI 返回的分镜。</p>
       <a class="offline soft" href="tutor.html" download="FLARE-Tutor.html">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 12v5h16v-5"/></svg>
         下载离线生成器
@@ -206,6 +206,10 @@
               <span id="copy-label">复制 JSON</span>
             </button>
           </div>
+          <div id="story-editor" hidden>
+            <pre id="colors" aria-hidden="true"></pre>
+            <textarea id="draft" aria-label="分镜 JSON" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="在这里编辑或粘贴分镜 JSON"></textarea>
+          </div>
           <pre id="prompt" tabindex="0" aria-labelledby="source-name"></pre>
           <div id="copied" role="status"></div>
         </div>
@@ -213,12 +217,6 @@
       <details id="check">
         <summary>核对参考答案（选填）</summary>
         <input type="text" id="reference" aria-label="参考答案" maxlength="500" placeholder="小林有 22 张，小悦有 14 张。">
-      </details>
-      <details id="ai">
-        <summary>使用自己的 AI</summary>
-        <p>去掉原题中的个人信息，将「AI 提示词」复制给你的 AI，再把返回的 JSON 粘贴到这里。授课前请核对推导。</p>
-        <label for="draft">AI 分镜 JSON</label>
-        <textarea id="draft" rows="5" spellcheck="false" placeholder="粘贴与原题对应的分镜 JSON"></textarea>
       </details>
       <fieldset>
         <legend>图示与动画</legend>

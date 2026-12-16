@@ -136,3 +136,32 @@ test('Pages links track content, preserve anchors and reject missing assets',asy
   files.delete('generator.js')
   assert.throws(()=>assetLinks(home,files),/Broken link: generator\.js/)
 })
+
+test('the source panel has one editable JSON field and no separate AI import',async()=>{
+  const {readFileSync}=await import('node:fs')
+  const {default:parse5}=await import('parse5')
+  const document=parse5.parse(readFileSync(new URL('./index.html',import.meta.url),'utf8'))
+  const elements=node=>[node,...(node.childNodes??[]).flatMap(elements)]
+  const attr=(node,key)=>node.attrs?.find(a=>a.name===key)?.value
+  const all=elements(document)
+  const drafts=all.filter(node=>attr(node,'id')==='draft')
+  assert.equal(drafts.length,1)
+  const [draft]=drafts
+  const panel=all.find(node=>attr(node,'id')==='source-panel')
+  assert.ok(elements(panel).includes(draft))
+  assert.equal(draft.tagName,'textarea')
+  assert.equal(attr(draft,'readonly'),undefined)
+  assert.equal(attr(draft,'aria-label'),'分镜 JSON')
+  assert.equal(all.some(node=>attr(node,'id')==='ai'),false)
+})
+
+test('edited JSON renders as written and invalid drafts never revert to examples',async()=>{
+  const {storyText}=await import('./demo-engine.mjs')
+  const story=JSON.parse(storyText(variant).text)
+  story.title='两人相差十二张卡片'
+  const edited=JSON.stringify(story)
+  assert.deepEqual(generate(variant,edited,paper).lesson.story,story)
+  assert.equal(generate(variant,edited.slice(0,-1),paper).issue.code,'json')
+  assert.equal(generate(variant,'',paper).issue.code,'json')
+  assert.match(generate('求圆锥的体积。',null,paper).issue.hint,/分镜 JSON/)
+})

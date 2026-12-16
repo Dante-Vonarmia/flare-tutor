@@ -107,7 +107,7 @@ function simulate(problem){
   if(discount)return {ok:true,lesson:{problem,story:discountStory(discount)}}
   const facts=parseSumDifference(problem)
   if(!facts)return review('scope','problem',
-    '本地演示支持整数和差题、单次折扣题和三角形例题。请按例题格式填写，其他题目可导入自己的 AI 分镜。')
+    '本地演示支持整数和差题、单次折扣题和三角形例题。请按例题格式填写，其他题目请在「分镜 JSON」中粘贴分镜。')
   return {ok:true,lesson:{problem,story:sumStory(problem,facts)}}
 }
 
@@ -138,6 +138,6 @@ export function generate(problem,reply=null,{style,reference=''}={}){
   const {lesson}=draft
   const result=renderWith(lesson,()=>__VIEWER__,{style})
   if(!result.ok && reply===null && result.issue.code==='layout')
-    return review('layout','problem','这组数量按比例画出时太窄。请调整例题中的数量，或导入自己的 AI 分镜。')
+    return review('layout','problem','这组数量按比例画出时太窄。请调整例题中的数量，或在「分镜 JSON」中调整图示。')
   return result.ok ? {...result,lesson} : result
 }
