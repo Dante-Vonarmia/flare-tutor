@@ -120,8 +120,12 @@ function Section({ q, single, last, presentation }) {
     ))
     return [boards,prose]
   }
-  // Ensure the last step can reach the focus threshold even on a tall screen.
-  return <section id={"q"+q.number} sx={{paddingBottom:last?["max(0px, calc(30vh - 350px))","max(0px, calc(50vh - 350px))"]:0}}>
+  // Keep the title above the viewport when centering the first 400px step.
+  // Leave enough space for the last step to reach the focus threshold.
+  return <section id={"q"+q.number} sx={{
+    paddingTop:single?[0,"max(0px, calc(50vh - 280px))"]:0,
+    paddingBottom:last?["max(0px, calc(30vh - 350px))","max(0px, calc(50vh - 350px))"]:0
+  }}>
     <Wave columnComponents={[Board,BarScroller]} childrenToStepColumns={columns}/>
   </section>
 }
@@ -129,8 +133,12 @@ function Section({ q, single, last, presentation }) {
 export default function Lesson({questions,intro,presentation}) {
   React.useEffect(()=>{
     // The final section can be shorter than the viewport. Recompute after fonts load.
+    // A preview or a saved file has no gallery link to supply its first step.
+    const openLesson=questions.length===1 &&
+      (location.href==="about:srcdoc" || location.protocol==="file:")
     const sync=()=>{
-      const match=/^#(q\d+)(?:-s([1-9]\d*))?$/.exec(location.hash)
+      const anchor=location.hash || (openLesson ? "#q1-s1" : "")
+      const match=/^#(q\d+)(?:-s([1-9]\d*))?$/.exec(anchor)
       if (match) {
         const section=document.getElementById(match[1])
         if (section) {
