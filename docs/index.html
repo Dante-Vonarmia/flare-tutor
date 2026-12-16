@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
-  <title>FLARE Tutor · 数学图解</title>
+  <title>FLARE Tutor · 数学与算法图解</title>
   <style>
     * { box-sizing: border-box }
     body {
@@ -24,13 +24,13 @@
     a { color: inherit; text-decoration: none }
     a:focus-visible { outline: 3px solid #14855e; outline-offset: 6px }
     nav a:hover, main a:hover h2 { text-decoration: underline; text-underline-offset: 5px }
-    main {
+    .examples {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(28px, 4vw, 52px);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(18px, 2.3vw, 32px);
       margin: clamp(36px, 8vh, 88px) 0;
     }
-    main svg, main img { display: block; width: 100%; height: auto; border-radius: 5px }
+    .examples svg, .examples img { display: block; width: 100%; height: auto; border-radius: 5px }
     .caption { margin-top: 21px; gap: 12px; color: #49645b; font-size: 14px }
     .caption::after { content: "↗"; margin-left: auto; font: 24px/1 system-ui }
     .number { font: italic 21px Georgia, serif }
@@ -49,7 +49,7 @@
       h1 { gap: 8px; font-size: 23px }
       h1 svg { width: 26px }
       nav { gap: 14px; font-size: 13px }
-      main { grid-template-columns: 1fr; margin: 28px 0; gap: 36px }
+      .examples { grid-template-columns: 1fr; margin: 28px 0; gap: 36px }
       .caption { margin-top: 14px }
       h2 { margin-top: 5px }
     }
@@ -75,7 +75,8 @@
     </nav>
   </header>
 
-  <main id="gallery" aria-label="数学例题">
+  <main aria-label="图解与探索">
+  <section class="examples" id="gallery" aria-label="数学与算法示例">
     <article>
       <a href="triangle.html#q1-s1">
         <svg viewBox="0 0 500 304" role="img" aria-label="沿对角线分开的两个直角三角形，直角边分别长 6 厘米和 8 厘米">
@@ -100,7 +101,7 @@
             <text x="85" y="169">6 cm</text>
           </g>
         </svg>
-        <div class="caption"><span class="number">01</span> 平面几何 · 旋转拼合</div>
+        <div class="caption"><span class="number">01</span> 平面几何</div>
         <h2>底乘高，为什么还要除以 2？</h2>
       </a>
       <div class="secondary">
@@ -112,22 +113,69 @@
     <article>
       <a href="cards.html#q1-s1">
         <img src="cards.svg" width="500" height="304" alt="小林和小悦共有 36 张卡片，小林比小悦多 8 张">
-        <div class="caption"><span class="number">02</span> 和差问题 · 逐张分组</div>
+        <div class="caption"><span class="number">02</span> 和差问题</div>
         <h2>小林和小悦各有几张卡片？</h2>
       </a>
       <div class="secondary">
         <a href="cards.html" download="和差问题-点阵纸.html">下载课件</a>
-        <a href="cards-lines.html#q1-s1">用连续线段看同一道题 ↗</a>
+        <a href="cards-lines.html#q1-s1">线段图解 ↗</a>
       </div>
     </article>
+    <article>
+      <a href="josephus.html">
+        <img src="josephus.svg" width="500" height="304" alt="7 人围成一圈，顺时针报数，3 号先出列">
+        <div class="caption"><span class="number">03</span> 编程 · 约瑟夫环</div>
+        <h2>报到 3 就出列，谁会留下？</h2>
+      </a>
+      <div class="secondary">
+        <a href="josephus.html" download="约瑟夫环.html">下载课件</a>
+        <a href="josephus.html#code">JavaScript 代码 ↗</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="explore" aria-labelledby="explore-title">
+    <div class="row">
+      <h2 id="explore-title">探索更多可能</h2>
+      <a class="soft" href="https://github.com/Dante-Vonarmia/flare-tutor/issues/new?title=图解合作提议&amp;body=想一起做的图解%EF%BC%9A%0A%0A可以提供的素材或经验%EF%BC%9A%0A" aria-label="寻找合作伙伴，在 GitHub 公开提议">寻找合作伙伴 ↗</a>
+    </div>
+    <ul>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M4 9h40v30H4zM21 9l-6 30M19 24h25"/>
+          <path fill="#c1e6d6" d="M24 5h17a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4h-9l-6 4v-4h-2a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/>
+          <path d="M27 11h10M9 25l4-6m13 15 5-6 3 3 3-2 4 5"/>
+        </svg>
+        <div><h3>互动漫画</h3><p>滑动画面，人物和对白依次入场。</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="m5 32 19 10 19-10-19-10Zm0-9 19 10 19-10-19-10Z" fill="#faf9f5"/>
+          <path d="m5 14 19 10 19-10L24 4Z" fill="#c1e6d6"/>
+          <ellipse cx="24" cy="14" rx="6" ry="3" fill="#faf9f5"/>
+          <path stroke-dasharray="2 3" d="M5 14v18m38-18v18M24 24v18"/>
+        </svg>
+        <div><h3>机械与工程</h3><p>逐件拆开，看清零件如何配合。</p></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M9 37C0 14 25 9 42 5c-2 21-6 40-33 32Z" fill="#c1e6d6"/>
+          <path d="M4 43 36 12M16 31l1-12m5 6 11-1m-6-4 1-7m-12 18 11 1"/>
+          <circle cx="34" cy="32" r="9" fill="#faf9f5"/>
+          <path d="m40.5 38.5 5 5M31 32h6m-3-3v6"/>
+        </svg>
+        <div><h3>科学与解剖</h3><p>从外到内，逐层观察生物结构。</p></div>
+      </li>
+    </ul>
+  </section>
   </main>
 
   <section id="create" aria-labelledby="create-title">
     <div class="intro">
       <p class="mode">本地模拟 · 未接入在线 AI</p>
       <h2 id="create-title">生成图解</h2>
-      <p>试着改一改和差题或折扣题的数字。浏览器会用内置模板模拟 AI 生成图解的过程，题目不会上传。</p>
-      <p>想讲别的题？可以让自己的 AI 按规范编写分镜，再导入这里预览。</p>
+      <p>改一改和差题或折扣题的数字，用本地模板生成图解。题目不会上传。</p>
+      <p>也可以导入 AI 编写的分镜。</p>
       <a class="offline soft" href="tutor.html" download="FLARE-Tutor.html">
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 12v5h16v-5"/></svg>
         下载离线生成器

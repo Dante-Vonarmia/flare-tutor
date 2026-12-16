@@ -1,5 +1,6 @@
 import {mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:fs'
 import {build} from 'esbuild'
+import {buildJosephus,ring} from './josephus.mjs'
 import {renderLesson} from '../index.mjs'
 import {loadViewerAssets} from '../src/viewer-assets.mjs'
 
@@ -11,6 +12,8 @@ const css=read('docs/editor.css')
 files.set('index.html',home)
 files.set('editor.css',css)
 files.set('cards.svg',read('docs/cards.svg'))
+files.set('josephus.svg',ring(true))
+files.set('josephus.html',buildJosephus(read('docs/josephus.html')))
 
 for(const [name,source,style,animation] of [
   ['triangle','triangle','slate','continuous'],

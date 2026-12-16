@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>约瑟夫环 · FLARE Tutor</title>
+  <style>
+    * { box-sizing:border-box }
+    :root { --paper:#faf9f5; --green:#155942; --rule:#c9cec6; --book:"Songti SC","Noto Serif CJK SC",serif }
+    body { max-width:1100px; margin:auto; padding:0 clamp(18px,5vw,58px); background:var(--paper); color:#202624; font:17px/1.8 system-ui,sans-serif }
+    a,small { color:var(--green); font-size:15px; font-weight:600; text-underline-offset:4px }
+    header { display:flex; justify-content:space-between; align-items:center; padding:22px 0; border-bottom:1px solid var(--rule) }
+    header a:first-child { font:bold 23px Georgia,serif; letter-spacing:-1px; text-decoration:none }
+    h1,h2 { font:600 clamp(26px,3vw,36px)/1.4 var(--book); margin:10px 0 }
+    h1 { font-size:clamp(34px,4vw,48px) }
+    p { margin:12px 0; max-width:27em }
+    main { display:grid; grid-template-columns:1.15fr 1fr; align-items:start; gap:8% }
+    figure { margin:0; position:sticky; top:0; height:100svh; display:grid; align-content:center; justify-items:center }
+    svg { display:block; width:100%; max-height:70svh; border-radius:6px; background:#222b46 }
+    figcaption { color:#52685e; font-size:15px; margin-top:14px; font-variant-numeric:tabular-nums }
+    .seat circle { transition:fill .24s,stroke .24s,transform .24s }
+    .seat.empty circle { fill:none; stroke:#7888ae; stroke-dasharray:3 4; transform:scale(.86) }
+    .seat.empty text { fill:#98a5c5 }
+    .seat.call circle,.seat.last circle { fill:#adf4d6; stroke:#adf4d6; transform:scale(1.12) }
+    .seat.out circle { fill:#ffac79; stroke:#ffac79; transform:scale(1.12) }
+    .seat.call text,.seat.out text,.seat.last text { fill:#192743 }
+    .step { min-height:72svh; display:flex; flex-direction:column; align-items:start; justify-content:center; padding:36px 0 }
+    .step + .step { border-top:1px solid var(--rule) }
+    .step:first-child { min-height:85svh }
+    .sequence { font-weight:600; color:var(--green); margin-top:6px; font-variant-numeric:tabular-nums }
+    .hint { margin-top:12px; font-size:15px; color:#52685e }
+    #code { padding:48px 0; border-top:1px solid var(--rule); display:grid; grid-template-columns:1.15fr 1fr; gap:8%; align-items:center }
+    pre { margin:0; background:#222b46; color:#eff3ff; padding:clamp(14px,2vw,26px); border-radius:6px; font:15px/1.8 ui-monospace,monospace; overflow:auto }
+    pre b { color:#adf4d6 }
+    pre span { color:#ffbc94 }
+    footer { border-top:1px solid var(--rule); padding:22px 0 36px; display:flex; justify-content:space-between }
+    @media(max-width:760px){
+      body { font-size:16px }
+      header { padding:14px 0 }
+      main { display:block }
+      figure { height:44svh; background:var(--paper); border-bottom:1px solid var(--rule); z-index:1 }
+      svg { max-height:calc(44svh - 52px); width:auto; max-width:100% }
+      figcaption { margin-top:6px; font-size:14px }
+      .step,.step:first-child { min-height:52svh; padding:24px 0 }
+      #code { display:flex; flex-direction:column-reverse; gap:18px; align-items:stretch; padding:30px 0 }
+      pre { font-size:clamp(12px,3vw,15px) }
+    }
+    @media(prefers-reduced-motion:reduce){.seat circle { transition:none }}
+  </style>
+</head>
+<body>
+  <header id="top">
+    <a href="./" aria-label="返回 FLARE Tutor 首页">← FLARE Tutor</a>
+    <a href="#code">JavaScript 代码 ↓</a>
+  </header>
+  <main>
+    <figure aria-hidden="true">
+      <!-- ring -->
+      <figcaption>顺时针报数</figcaption>
+    </figure>
+    <article>
+      <section class="step">
+        <small>编程 · 循环与取模</small>
+        <h1>约瑟夫环</h1>
+        <p>7 个人围成一圈，从 1 号开始顺时针报数。报到 3 就出列，下一人从 1 重新报起。</p>
+        <h2>谁会留到最后？</h2>
+        <div class="hint">↓ 向下滚动，逐轮报数</div>
+      </section>
+      <!-- rounds -->
+      <section class="step" data-winner="<!-- survivor -->">
+        <small>最后一人</small>
+        <h2><!-- survivor --> 号留在圈里</h2>
+        <p>出列顺序为 <!-- order -->。</p>
+        <a href="#top">重新推演 ↑</a>
+      </section>
+    </article>
+  </main>
+  <section id="code">
+    <pre lang="en"><code>const ring = [1, 2, 3, 4, 5, 6, 7]
+let i = 0
+
+while (ring.length &gt; 1) {
+  <b>i = (i + 2) % ring.length</b>
+  ring.splice(i, 1)
+}
+
+console.log(ring[0]) <span>// <!-- survivor --></span></code></pre>
+    <div>
+      <small>JavaScript</small>
+      <h2>为什么只加 2？</h2>
+      <p>起点已经报了 1，再走两步就报到 3。用剩余人数取模，走到末尾就能绕回开头。</p>
+      <p><code>splice</code> 删除出列者，后一人补到原下标。若删掉的是末位，下一轮取模时就会绕回去。</p>
+    </div>
+  </section>
+  <footer><a href="./">← 全部示例</a><a href="#top">回到开头 ↑</a></footer>
+  <script>
+    const steps = [...document.querySelectorAll('.step')]
+    const seats = [...document.querySelectorAll('.seat')]
+    const caption = document.querySelector('figcaption')
+    const statusText = document.querySelector('#status')
+    const detail = document.querySelector('#detail')
+    const compact = matchMedia('(max-width:760px)')
+    const reduced = matchMedia('(prefers-reduced-motion:reduce)')
+    let active = -1
+    let timer
+
+    function display(number, state, title, subtitle) {
+      seats.forEach(seat => seat.classList.remove('call','out','last'))
+      if (number) seats[number - 1].classList.add(state)
+      statusText.textContent = title
+      detail.textContent = subtitle
+    }
+
+    function count(numbers, index) {
+      const seat = numbers[index]
+      if (index === numbers.length - 1) {
+        display(seat, 'out', seat + ' 号', '报 3 · 出列')
+        return
+      }
+      display(seat, 'call', seat + ' 号', '报 ' + (index + 1))
+      timer = setTimeout(() => count(numbers, index + 1), 540)
+    }
+
+    function show(index) {
+      clearTimeout(timer)
+      const { counted, winner } = steps[index].dataset
+      const gone = steps.slice(1,index).map(step => step.dataset.out)
+      seats.forEach(seat => seat.classList.toggle('empty',gone.includes(seat.dataset.seat)))
+      caption.textContent = '顺时针报数'
+      if (winner) {
+        caption.textContent = '出列顺序　' + gone.join(' → ')
+        return display(winner, 'last', winner + ' 号', '最后一人')
+      }
+      if (!counted) return display(null, '', '7 人围圈', '报 3 出列')
+      const numbers = counted.split(',')
+      caption.textContent = '第 ' + index + ' 轮　' + numbers.join(' 号 → ') + ' 号'
+      count(numbers, reduced.matches ? numbers.length - 1 : 0)
+    }
+
+    function follow() {
+      const focus = innerHeight * (compact.matches ? .72 : .50)
+      const index = Math.max(0,steps.findLastIndex(step => step.getBoundingClientRect().top <= focus))
+      if (active === index) return
+      active = index
+      show(index)
+    }
+    addEventListener('scroll', follow, { passive:true })
+    addEventListener('resize', follow)
+    follow()
+  </script>
+</body>
+</html>

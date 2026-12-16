@@ -88,3 +88,15 @@ test('import never silently substitutes a local example or ignores the original 
   assert.equal(generate(examples.cards,JSON.stringify(saved.story),paper).issue.code,'answer')
   assert.equal(generate(examples.cards,null,paper).answerCheck,'verified')
 })
+
+test('Josephus counts clockwise, skips empty seats and resumes at the next person',async()=>{
+  const {trace}=await import('./josephus.mjs')
+  const {rounds,survivor}=trace(7,3)
+  assert.deepEqual(rounds.map(round=>round.counted),[
+    [1,2,3],[4,5,6],[7,1,2],[4,5,7],[1,4,5],[1,4,1]
+  ])
+  assert.deepEqual(rounds.map(round=>round.out),[3,6,2,7,5,1])
+  assert.equal(survivor,4)
+  assert.deepEqual(trace(1,3),{rounds:[],survivor:1})
+  assert.equal(trace(5,2).survivor,3)
+})
