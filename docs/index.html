@@ -24,6 +24,12 @@
     a { color: inherit; text-decoration: none }
     a:focus-visible { outline: 3px solid #14855e; outline-offset: 6px }
     nav a:hover, main a:hover h2 { text-decoration: underline; text-underline-offset: 5px }
+    .comic { display: flex; align-items: center; gap: 14px; width: 100% }
+    .comic h3::after { content: " ↗"; color: var(--green); font: 16px system-ui }
+    .comic:hover h3 { color: var(--green); text-decoration: underline; text-underline-offset: 5px }
+    @media (min-width: 741px) and (max-width: 1000px) {
+      .comic { display: block }
+    }
     .examples {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -141,12 +147,14 @@
     </div>
     <ul>
       <li>
+        <a class="comic" href="comic.html">
         <svg viewBox="0 0 48 48" aria-hidden="true">
           <path d="M4 9h40v30H4zM21 9l-6 30M19 24h25"/>
           <path fill="#c1e6d6" d="M24 5h17a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4h-9l-6 4v-4h-2a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z"/>
           <path d="M27 11h10M9 25l4-6m13 15 5-6 3 3 3-2 4 5"/>
         </svg>
-        <div><h3>互动漫画</h3><p>滑动画面，人物和对白依次入场。</p></div>
+        <div><h3>互动漫画</h3><p>滑动画面，争抢最后一个篮板。</p></div>
+        </a>
       </li>
       <li>
         <svg viewBox="0 0 48 48" aria-hidden="true">

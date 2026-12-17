@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>スラムダンク第84話「勝敗」</title>
+<style>
+  * { box-sizing:border-box }
+  :root { color-scheme:light; --ink:#121210; --paper:#faf9f5; --song:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Songti SC","STSong","Noto Serif CJK SC",serif }
+  body { margin:0; color:var(--ink); background:var(--paper); font:14px/1.4 system-ui,sans-serif }
+  button { display:flex; align-items:center; gap:8px; background:none; border:none; font:inherit; color:inherit; min-height:44px; cursor:pointer; padding:0 4px }
+  button:focus-visible,a:focus-visible { outline:2px solid; outline-offset:2px }
+  main { height:100vh; height:100dvh; overflow:auto; overflow-anchor:none; overscroll-behavior:contain; scrollbar-width:none }
+  main::-webkit-scrollbar { display:none }
+  main::after { content:""; display:block; height:416vh; height:416dvh }
+  .stage { height:100%; position:sticky; top:0; display:grid; grid-template-rows:auto minmax(0,1fr) auto; margin:auto;
+    width:min(100%,1280px,calc(153dvh - 155px)); padding:0 clamp(8px,1.5vw,24px) }
+  header,footer { display:flex; align-items:center; justify-content:space-between; gap:15px; min-height:54px }
+  header { padding-top:env(safe-area-inset-top); font-size:13px }
+  footer { padding-bottom:env(safe-area-inset-bottom) }
+  .match { display:flex; align-items:center; gap:14px; font:900 16px var(--song); letter-spacing:.14em }
+  .match i { font:italic bold 19px Georgia; letter-spacing:-.03em }
+  .match span { font:italic 12px Georgia }
+  #sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on { display:none }
+  #next { font-weight:600; white-space:nowrap }
+  #track { display:flex; flex:1; gap:4px }
+  #track i { flex:1; height:3px; background:#d9d7d0 }
+  #track b { display:block; height:100%; background:var(--ink); transform-origin:left }
+  article { position:relative; container-type:size; container-name:page; overflow:hidden; background:#fff; border:3px solid; isolation:isolate }
+  article::after { content:""; pointer-events:none; position:absolute; inset:0; mix-blend-mode:overlay;
+    background:radial-gradient(#0008 .72px,transparent .98px) 0 0/3px 3px,radial-gradient(#0007 .72px,transparent .98px) 1.5px 1.5px/3px 3px }
+  [hidden] { display:none!important }
+  .scene { position:absolute; inset:0 }
+  figure { position:absolute; inset:0; margin:0; overflow:hidden; container-type:size }
+  .still { position:absolute; width:max(var(--zoom,100%),134cqh); aspect-ratio:992/741;
+    top:50%; left:50%; overflow:hidden;
+    clip-path:polygon(0 17%,40% 0,100% 0,100% 100%,0 100%);
+    transform:translate(clamp(50cqw - 100%, -1 * var(--x,50%), -50cqw),clamp(50cqh - 100%, -1 * var(--y,50%), -50cqh)) }
+  .still img { width:100%; position:absolute; display:block; top:calc(-100% * var(--row)); filter:grayscale(1) contrast(1.17) brightness(.96) }
+  .hero .still,.side .still,.hands .still,.bounce .still { top:0; transform:translateX(clamp(50cqw - 100%, -1 * var(--x,50%), -50cqw)) }
+  .hero img { filter:grayscale(1) contrast(1.55) }
+  #light { position:absolute; inset:0; width:100%; height:100%; opacity:0 }
+  .release { --x:50%; --y:58%; --zoom:107% }
+  .chapter { position:absolute; top:0; left:3%; margin:0; padding:3.5cqh 2.5cqw 6cqh; color:#090909; background:white;
+    text-align:center; white-space:nowrap; clip-path:polygon(0 0,100% 0,91% 93%,2% 100%);
+    font:900 min(3.6cqw,5cqh)/1.25 var(--song); letter-spacing:-.06em }
+  .chapter small { display:block; margin:.36em 8% 0; padding-top:.38em; border-top:2px solid;
+    font:700 min(1.8cqw,3cqh)/1.2 var(--song); letter-spacing:.15em }
+  .chapter strong { display:block; margin:.12em auto 0; font:900 min(15cqw,22cqh)/1 var(--song);
+    writing-mode:vertical-rl; transform:skew(-6deg) rotate(-3deg); -webkit-text-stroke:.034em }
+  .chapter i { font:900 .38em/1 var(--song) }
+  .caption { position:absolute; top:7%; right:5%; margin:0; writing-mode:vertical-rl; padding:.78em .45em .25em;
+    background:white; color:black; font:900 clamp(16px,min(3.8cqh,2.8cqw),38px)/1.5 var(--song); letter-spacing:.1em; border:2px solid }
+  .sfx { position:absolute; font:1000 min(14cqw,22cqh)/.92 "Hiragino Kaku Gothic ProN","Noto Sans CJK JP",sans-serif;
+    color:#080808; letter-spacing:-.15em; -webkit-text-stroke:.092em white; paint-order:stroke fill;
+    text-shadow:.027em .012em black,-.02em .01em black; transform:rotate(-14deg) skew(-18deg) }
+  .sfx i { font-style:normal; font-size:.65em }
+  .lines { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+  .bounce { --x:50% }
+  .bounce .still { top:-8% }
+  .bounce img { filter:grayscale(1) contrast(1.4) }
+  .iron { left:54%; top:10%; transform:rotate(13deg) skew(-12deg) scale(var(--clang)) }
+  .reaction { position:absolute; inset:63% -2% -7%; background:white; border-top:.9cqh solid white;
+    transform:rotate(-4deg) }
+  .look { border-top:4px solid; --x:52%; --y:35%; --zoom:113% }
+  .shock { top:4%; left:19%; color:white; -webkit-text-stroke:.066em #111; font:bold italic min(14cqw,24cqh)/1 Georgia; letter-spacing:-.08em }
+  /* Same drawing in two exposures. The chest starts 380 source pixels below the hands. */
+  .ascent { position:absolute; left:50%; top:calc(var(--reach) * 1cqh);
+    width:111cqh; aspect-ratio:992/1121; transform:translate(-50%,-9.28%); mix-blend-mode:multiply }
+  .ascent .hands,.ascent .hero { height:66.102%; width:100%;
+    mask-image:linear-gradient(90deg,transparent 8%,black 18% 89%,transparent 99%) }
+  .ascent .hands img { filter:grayscale(1) contrast(1.55) }
+  .ascent .hands { clip-path:polygon(0 0,100% 0,100% 54%,0 58%) }
+  .ascent .hero { top:auto; clip-path:polygon(0 6.7%,100% 2.7%,100% 100%,0 100%) }
+  .ascent .hands .still,.ascent .hero .still { width:100%; --x:50%; top:0 }
+  .ascent .loose { top:calc(11.9% - var(--gap) * 1cqh); left:50%; width:18.5%; height:auto; bottom:auto; aspect-ratio:1;
+    transform:translate(-50%,-50%); clip-path:circle(49.8%) }
+  #ball { display:block; width:100%; height:auto }
+  .bounce #ball { position:absolute; left:49.02%; top:50.32%; width:13.15%; transform:translate(-50%,-50%) }
+  .glass { inset:0 auto auto 0; width:min(42cqw,59cqh); height:min(32cqw,44cqh);
+    transform-origin:top left; transform:translate(-12%,calc(-18% - 19% * var(--up))) scale(calc(1 - .27 * var(--up)));
+    clip-path:polygon(0 0,100% 0,100% 62%,80% 100%,0 100%) }
+  .glass .still { top:0; left:0; transform:none; width:225% }
+  .glass img { filter:grayscale(1) contrast(1.5) }
+  .wind { position:absolute; inset:-35% 0; height:170%; width:100%; opacity:calc(.88 * var(--sweep));
+    transform:translateY(calc(-18% + var(--up) * 30%)); pointer-events:none }
+  .whoosh { right:8%; top:40%; writing-mode:vertical-rl; transform:skew(-12deg) rotate(-3deg) }
+  #rise .lines { opacity:var(--burst); mask-image:radial-gradient(ellipse 18cqh 21cqh at 50% 15%,transparent 54%,black 84%); transform:scale(calc(1.42 - .42 * var(--burst))) }
+  .rumble { left:5%; top:22%; writing-mode:vertical-rl; font-size:min(15cqw,21cqh); letter-spacing:-.07em;
+    transform:skew(7deg) rotate(-13deg) scale(calc(.6 + .4 * var(--burst))); transform-origin:top left }
+  .rumble i:last-child { font-size:.48em }
+  .catch { transform:scale(calc(1 + .49 * var(--grip))); position:absolute; inset:0 0 auto auto; width:30%; height:46%; background:#111;
+    clip-path:polygon(4% 0,100% 0,100% 85%,14% 100%); transform-origin:top right }
+  .catch figure { inset:0 0 5px 5px; clip-path:polygon(4% 0,100% 0,100% 85%,14% 100%); --x:54%; --y:53% }
+  .snap { right:4%; top:calc(34% + 14% * var(--grip)); font-size:min(9cqw,13cqh) }
+  /* Leave a white gutter and an ink rule along the diagonal. All edges enter together. */
+  .faces,.cut,.cut::before { position:absolute; inset:0 }
+  .cut { background:white; --dx:0px; --dy:0px; --gutter:clamp(9px,1.9cqh,19px) }
+  .cut::before,.cut figure { clip-path:inherit }
+  .cut::before { content:""; background:#090909; transform:translate(calc(.64 * var(--dx)),calc(.64 * var(--dy))) }
+  .cut figure { transform:translate(var(--dx),var(--dy)) }
+  #rise[data-panel] .ascent { width:140cqh; top:0; transform:translate(-48%,-33%) }
+  #rise[data-panel] .lines { opacity:.62; transform:none }
+  #rise[data-panel=right] .ascent { left:25% }
+  #rise[data-panel=left] .ascent { left:75% }
+  #rise[data-panel=right] .cut { left:44%; --dx:var(--gutter); clip-path:polygon(19% 0,100% 0,100% 100%,0 100%) }
+  #rise[data-panel=left] .cut { right:44%; --dx:calc(-1 * var(--gutter)); clip-path:polygon(0 0,100% 0,81% 100%,0 100%) }
+  #rise[data-panel=wide] .ascent { top:16%; left:50%; width:96cqh; transform:translateX(-48%) }
+  #rise[data-panel=wide] .cut { bottom:44%; --dy:calc(-1 * var(--gutter)); clip-path:polygon(0 0,100% 0,100% 81%,0 100%) }
+  .cut img { filter:grayscale(1) contrast(1.29) }
+  .akagi { --x:50%; --y:41%; --zoom:max(152%,164cqh) }
+  .rukawa { --x:44%; --y:23%; --zoom:max(149%,339cqh) }
+  .sideline { --x:60%; --y:73%; --zoom:max(272%,354cqh) }
+  .haruko { --x:43%; --y:21%; --zoom:max(250%,323cqh) }
+  .stare { --x:50%; --y:76%; --zoom:max(120%,329cqh) }
+  #side { background:repeating-linear-gradient(95deg,#111 0 1px,#343434 1px 2px,#080808 3px 7px,#888 8px,#000 9px 16px) }
+  .side { margin:auto; width:min(100cqw,133.87cqh); height:min(74.7cqw,100cqh) }
+  .side .still { width:100% }
+  .side img { filter:grayscale(1) contrast(1.44) }
+  .bang { top:12%; right:6%; font-size:min(13cqw,17cqh); writing-mode:vertical-rl; letter-spacing:-.12em;
+    transform-origin:center; transform:rotate(-8deg) skew(6deg) scale(var(--slam)) }
+  .bang b { font:bold italic .72em Georgia; letter-spacing:-.09em; writing-mode:horizontal-tb }
+  .score { position:absolute; bottom:5%; left:33%; padding:.15em .42em; border:2px solid white; background:#101010; color:white; font:italic 800 min(3.7cqw,5.4cqh) Georgia }
+  aside { font-size:12px; line-height:1.7 }
+  a { color:inherit; text-underline-offset:3px }
+  @container page (aspect-ratio < 1/1) {
+    .wind { mask-image:linear-gradient(90deg,black,transparent 24% 76%,black) }
+    .release { --x:60% }
+    .chapter { left:0; font-size:6cqw; padding:3cqw 3cqw 5cqw }
+    .chapter small { font-size:3.35cqw; border-width:1px }
+    .chapter strong { writing-mode:horizontal-tb; font-size:14cqw }
+    .caption { top:5%; right:4%; font-size:5cqw }
+    .bounce .still { top:0; width:max(162%,105cqh); --x:41% }
+    .iron { left:auto; top:8%; right:8%; writing-mode:vertical-rl; font-size:17cqw }
+    .look { --x:54% }
+    .look .still { width:max(182%,194cqh) }
+    .shock,#reach .shock { left:8%; font-size:21cqw }
+    .whoosh { top:46%; right:8%; font-size:18cqw }
+    .rumble { left:4%; top:50%; font-size:17cqw; transform:rotate(-10deg) skew(4deg) }
+    .glass { width:52cqw; height:40cqw; transform:translate(-37%,calc(-19% - 21% * var(--up))) scale(calc(1 - .23 * var(--up))) }
+    #side { background:linear-gradient(110deg,#111,#3b3b3b 19%,#eee 30% 67%,#111 81%) }
+    .side { height:86cqw; max-height:100%; width:100%; border-block:3px solid #111; box-shadow:0 0 0 5px white }
+    .side .still { width:116%; --x:47% }
+    .bang { writing-mode:horizontal-tb; font-size:17cqw; top:max(1%,calc(50% - 57cqw)); right:4%; transform:rotate(-9deg) skew(-17deg) scale(var(--slam)) }
+    .score { bottom:4%; left:34%; font-size:7cqw }
+    #rise[data-panel] .ascent { top:16%; left:50%; width:96cqh; transform:translateX(-48%) }
+    #rise[data-panel] .faces .cut { inset:0 0 44%; --dx:0px; --dy:calc(-1 * var(--gutter));
+      clip-path:polygon(0 0,100% 0,100% 81%,0 100%) }
+    #rise[data-panel] .cut:nth-child(even) { clip-path:polygon(0 0,100% 0,100% 100%,0 81%) }
+    .akagi { --y:40% }
+    .sideline { --x:59%; --y:74% }
+    .haruko { --zoom:350cqh }
+    .stare { --x:68%; --y:80%; --zoom:314cqh }
+    .catch { inset:auto 0 0 auto; width:33%; height:min(21%,40cqw); transform:none }
+    .catch figure { --x:56%; --y:52% }
+    .snap { top:auto; bottom:min(16%,31cqw); right:2%; font-size:15cqw }
+  }
+  @media (max-width:680px) {
+    .match { gap:7px; font-size:14px }
+    .match i { font-size:16px }
+    aside { font-size:11px; line-height:1.4; padding-block:5px }
+    header,footer { min-height:50px; gap:8px }
+    footer { min-height:70px }
+  }
+  @media (max-height:500px) {
+    header,footer { min-height:38px }
+    button { min-height:35px }
+    .stage { width:min(100%,149dvh) }
+    aside { font-size:10px }
+  }
+</style>
+</head>
+<body>
+<main tabindex="0" aria-label="《灌篮高手》TV 动画第 84 集「勝敗」，滑动阅读">
+<div class="stage">
+<header>
+  <div class="match">湘北 <i id="points">68</i><span>VS</span><i>66</i> 陵南</div>
+  <button id="sound" aria-label="音效" aria-pressed="false">
+    <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 9h4l6-5v16l-6-5H3Z"/><path class="off" d="m17 10 5 5m0-5-5 5"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/>
+    </svg>
+    <span class="off">开启音效</span><span class="on">关闭音效</span>
+  </button>
+</header>
+<article lang="ja">
+  <template>
+    <img src="rebound.webp" alt="仰拍与起跳">
+    <img src="reaction.webp" alt="抓球和场边反应">
+    <img src="finish.webp" alt="补扣与落球">
+  </template>
+  <div class="scene" id="shot">
+    <figure class="release" data-frame="0:3" aria-label="ボールが指先を離れる"></figure>
+    <h1 class="chapter">スラムダンク<small>第84話</small><strong><i>「</i>勝敗<i>」</i></strong></h1>
+    <p class="caption">残り十秒。<br>湘北、二点のリード。</p>
+  </div>
+  <div class="scene" id="miss" hidden>
+    <figure class="bounce" data-frame="0:4" aria-label="シュートがリングに弾かれる">
+      <canvas id="ball" width="384" height="384" aria-hidden="true"></canvas>
+    </figure>
+    <svg class="lines" aria-hidden="true" viewBox="0 0 1000 750" preserveAspectRatio="none"></svg>
+    <div class="sfx iron">カ<i>ンッ</i></div>
+  </div>
+  <div class="scene" id="rise" hidden>
+    <figure class="glass" data-frame="0:4" aria-hidden="true"></figure>
+    <svg class="wind" aria-hidden="true" viewBox="0 0 1000 750" preserveAspectRatio="none"></svg>
+    <div class="ascent">
+      <figure class="hands" data-frame="0:1" aria-label="頭上に伸びる二本の腕"></figure>
+      <figure class="hero" data-frame="0:2" aria-label="从篮下仰望樱木，球衣上的 SHOHOKU 和 10 号泛起蓝光">
+        <svg id="light" viewBox="0 0 992 741" aria-hidden="true" fill="#fff" fill-rule="evenodd">
+            <defs>
+              <path id="shohoku" transform="translate(320 130) scale(.333333)" d="
+                M214 275 Q161 299 159 331 L156 354 Q157 380 187 367 L186 386 L153 407 L151 438 Q207 413 211 366 Q218 319 182 335 L184 317 L213 303 Z
+                M230 265 L258 250 L248 298 L274 286 L280 240 L304 229 L279 343 L250 361 L259 324 L237 335 L225 377 L204 386 Z
+                M318 217 Q338 200 371 192 L377 205 L350 311 L301 336 L289 330 Z M326 230 L311 305 L336 294 L352 219 Z
+                M397 185 L423 180 L415 221 L465 211 L463 168 L492 164 L479 282 L450 289 L456 238 L407 253 L402 292 L375 298 Z
+                M508 162 Q529 151 572 162 L588 175 L570 280 L508 285 L498 268 Z M529 178 L521 260 L568 261 L575 181 Z
+                M607 166 L633 170 L625 218 L660 173 L685 185 L649 224 L698 300 L665 302 L625 239 L630 291 L599 286 Z
+                M700 201 L731 216 L726 288 Q745 313 761 298 L752 224 L780 235 L784 318 Q774 361 717 327 L709 309 Z"/>
+              <path id="ten" d="M429 280 Q448 273 441 293 L434 346 Q446 366 431 369 L411 372 Q404 368 414 345 L418 315 Q407 308 429 280 Z M465 287 Q470 270 490 274 L504 275 Q516 279 512 304 L510 346 Q506 363 491 362 L472 363 Q458 357 461 333 Z M484 295 L494 294 493 336 482 337Z"/>
+            </defs>
+            <g style="filter:drop-shadow(0 0 4px #00eaff) drop-shadow(0 0 9px #00bfff) drop-shadow(0 0 32px #006fff)">
+              <use href="#shohoku"/>
+              <use href="#ten"/>
+            </g>
+            <path fill="#32537b" d="M484 295 494 294 493 336 482 337Z"/>
+          </svg>
+      </figure>
+      <figure class="loose" aria-label="指先に迫るボール"></figure>
+    </div>
+    <svg class="lines" aria-hidden="true" viewBox="0 0 1000 750" preserveAspectRatio="none"></svg>
+    <div class="sfx whoosh" hidden>バ<i>ッ</i></div>
+    <div class="sfx rumble" hidden>ゴ<i>ォォ</i><i>ッ</i></div>
+    <div class="catch" hidden><figure data-frame="1:2" aria-label="两只手从篮筐旁抓住了球"></figure></div>
+    <div class="sfx snap" hidden>ガ<i>シッ</i></div>
+    <div class="faces">
+      <div class="cut" data-panel="right" hidden><figure class="akagi" data-frame="1:0" aria-label="赤木抬头"></figure></div>
+      <div class="cut" data-panel="wide" hidden><figure class="rukawa" data-frame="1:3" aria-label="流川枫瞪大双眼"></figure></div>
+      <div class="cut" data-panel="left" hidden><figure class="sideline" data-frame="1:4" aria-label="场边的人怔住了"></figure></div>
+      <div class="cut" data-panel="right" hidden><figure class="haruko" data-frame="1:5" aria-label="晴子屏住呼吸"></figure></div>
+      <div class="cut" data-panel="wide" hidden><figure class="stare" data-frame="1:6" aria-label="所有目光都落在篮下"></figure></div>
+    </div>
+  </div>
+  <div class="reaction" hidden>
+    <figure class="look" data-frame="0:0" aria-label="陵南の選手が影に気づき、顔を上げる"></figure>
+    <div class="sfx shock">!?</div>
+  </div>
+  <div class="scene" id="side" hidden>
+    <figure class="side" data-frame="2:2" aria-label="桜木が両手でリングにつかまり、ボールがネットを抜けて落ちる"></figure>
+    <svg class="lines" aria-hidden="true" viewBox="0 0 1000 750" preserveAspectRatio="none"></svg>
+    <div class="sfx bang">ガ<i>シャ</i>ーン<b>!!</b></div>
+    <div class="score">70 – 66</div>
+  </div>
+</article>
+<footer>
+  <div id="track" aria-hidden="true"></div>
+  <aside hidden>
+    <a href="https://itplanning.co.jp/works/sd_21/" target="_blank" rel="noopener">井上雄彦 · 第184話</a>
+    <a href="https://lineup.toei-anim.co.jp/ja/tv/movie_slumdunk/episode/84/" target="_blank" rel="noopener">東映アニメーション</a><br>
+    <a href="https://www.bilibili.com/video/BV1X9gqzTEt4/?t=309" target="_blank" rel="noopener">小川4K超清修复</a> · <a href="https://www.youtube.com/watch?v=-8Z1kwrTDno&amp;t=17s" target="_blank" rel="noopener" title="MixedHighlight Video">音声 · YouTube</a> · 台詞改編
+  </aside>
+  <button id="next">向下滑动 ↓</button>
+</footer>
+</div>
+</main>
+<audio id="flyby" preload="auto" src="flyby.mp3"></audio>
+<audio id="dunk" preload="auto" src="dunk.mp3"></audio>
+<script id="sequence">
+  const clamp=value=>Math.max(0,Math.min(1,value))
+  const end=8
+  const missed=.64
+  const takeoff=2.55
+  const caught=4.72
+  const scored=7.68
+  const cutStarts=[5.1,5.6,6.1,6.6,7.1]
+  const cutTimes=[0,155,345,480,650]
+  function faceAt(progress,reduceMotion,elapsed=Infinity){
+    if(progress<cutStarts[0]||progress>=scored)return 0
+    if(reduceMotion)return cutStarts.findLastIndex(start=>progress>=start)+1
+    return cutTimes.findLastIndex(start=>elapsed>=start)+1
+  }
+  function createReactions(){
+    let armed=true
+    let started=null
+    return (progress,now,reduceMotion=false)=>{
+      if(progress<=5.02)armed=true
+      const inside=progress>=cutStarts[0]&&progress<scored
+      if(!inside||reduceMotion)started=null
+      else if(armed)started=now
+      if(progress>=cutStarts[0])armed=false
+      const elapsed=started===null?Infinity:now-started
+      const state=stateAt(progress,reduceMotion,elapsed)
+      const delay=state.faces&&state.faces<cutTimes.length&&!reduceMotion?cutTimes[state.faces]-elapsed:0
+      return {...state,delay}
+    }
+  }
+  function spinRate(progress,reduceMotion=false){
+    if(reduceMotion||progress<missed||progress>=3.995)return 0
+    return (4.7-1.15*clamp(progress-missed))*clamp((4-progress)/.55)
+  }
+  function nextStop(progress,reduceMotion=false){
+    if(progress>=scored)return 0
+    if(progress<5-.02)return Math.floor(progress+.02)+1
+    if(!reduceMotion)return progress<cutStarts[0]?6.35:end
+    const nextCut=cutStarts[faceAt(progress,true)]
+    return nextCut===undefined?end:nextCut+.2
+  }
+  function viewAt(progress){
+    if(progress<missed)return 'shot'
+    if(progress<takeoff)return 'miss'
+    if(progress<3.45)return 'reach'
+    return progress<scored?'rise':'side'
+  }
+  function jumpAt(progress,reduceMotion){
+    const foreground=Number(progress>=1.52&&progress<takeoff)
+    if(reduceMotion)progress=Math.floor(progress+.28)
+    const launch=clamp((progress-takeoff)/.45)
+    const follow=clamp(progress-3)
+    const up=1-(1-follow)**2
+    return {
+      reach:74-36*launch-25*up,
+      gap:34-9*launch-25*up,
+      foreground,
+      up,
+      sweep:clamp((progress-takeoff)/.32)*(1-clamp((progress-3.36)/.6))
+    }
+  }
+  function stateAt(progress,reduceMotion=false,elapsed=Infinity){
+    const view=viewAt(progress)
+    const faces=faceAt(progress,reduceMotion===true,elapsed)
+    const stage=view==='reach'?'rise':view
+    const jump=jumpAt(progress,reduceMotion===true)
+    return {
+      view,stage,jump,
+      clang:1+.32*clamp((1-progress)/.36),
+      light:clamp((progress-3.45)/.47),
+      burst:clamp((progress-3.38)/.54)*clamp((caught-progress)/.44),
+      slam:1+.24*clamp((end-progress)/(end-scored)),
+      faces,
+      rumble:view==='rise'&&progress<caught,
+      grip:clamp((5.55-progress)/.65),
+      grab:progress>=caught&&progress<cutStarts[0],
+      snap:progress>=caught&&progress<cutStarts[0]
+    }
+  }
+  function impact(from,to){
+    if(from<scored&&to>=scored)return 'rim'
+    if(from<caught&&to>=caught)return 'catch'
+    if(from<takeoff&&to>=takeoff)return 'flyby'
+    if(from<missed&&to>=missed)return 'iron'
+    return null
+  }
+</script>
+<script>
+  const pick=selector=>document.querySelector(selector)
+  const reader=pick('main')
+  const sheets=pick('template').content.querySelectorAll('img')
+  const light=pick('#light')
+  const sound=pick('#sound')
+  const next=pick('#next')
+  const track=pick('#track')
+  const cuts=Array.from(document.querySelectorAll('.cut'))
+  const scenes=Array.from(document.querySelectorAll('.scene'))
+  const clips=new Map([['flyby',pick('#flyby')],['rim',pick('#dunk')]])
+  // Tapered pen strokes, fixed on the paper when scrolling back.
+  function ink(svg){
+    const path=document.createElementNS(svg.namespaceURI,'path')
+    const strokes=Array.from({length:248},(_,i)=>{
+      const a=(i+Math.sin(i*12)*.44)*Math.PI/124
+      const x=500*Math.cos(a)
+      const y=375*Math.sin(a)
+      const tip=.91+.24*Math.sin(i*47)+.09*Math.cos(i*11)
+      const weight=i%7===0?.018:.006
+      return 'M'+(500+x*tip)+' '+(375+y*tip)+'L'+(500+x*1.5-y*weight)+' '+(375+y*1.5+x*weight)+'l'+(2*y*weight)+' '+(-2*x*weight)+'Z'
+    })
+    path.setAttribute('d',strokes.join(''))
+    svg.append(path)
+  }
+  document.querySelectorAll('.lines').forEach(ink)
+  function wind(svg){
+    const path=document.createElementNS(svg.namespaceURI,'path')
+    const strokes=Array.from({length:106},(_,i)=>{
+      const offset=245+241*((i*37)%107)/107
+      const x=500+Math.sign(i%2-.5)*offset
+      const y=157+Math.cos(i*33)*204
+      const width=i%9===0?3.4:1.2
+      const drift=(x-500)*.24
+      return 'M'+x+' '+y+'l'+(drift*.6-width)+' 344 '+(drift*.4+width)+' 229 '+(width-drift*.4)+' -229Z'
+    })
+    path.setAttribute('d',strokes.join(''))
+    svg.append(path)
+  }
+  wind(pick('.wind'))
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  const bars=Array.from({length:end},()=>{
+    const mark=document.createElement('i')
+    const fill=document.createElement('b')
+    mark.append(fill)
+    track.append(mark)
+    return fill
+  })
+  document.querySelectorAll('[data-frame]').forEach(frame=>{
+    const [index,row]=frame.dataset.frame.split(':')
+    const layer=document.createElement('div')
+    layer.className='still'
+    layer.style.setProperty('--row',row)
+    const picture=sheets[index].cloneNode()
+    picture.alt=''
+    layer.append(picture,...frame.children)
+    frame.append(layer)
+  })
+  // Project the rotating channels on the visible hemisphere. The light stays over the court.
+  const ball=pick('#ball')
+  const surface=ball.getContext('2d')
+  const rimBall=pick('.bounce .still')
+  const risingBall=pick('.loose')
+  const shade=surface.createRadialGradient(136,45,5,181,157,223)
+  shade.addColorStop(0,'#fafafa')
+  shade.addColorStop(.38,'#ababab')
+  shade.addColorStop(.47,'#848484')
+  shade.addColorStop(.49,'#505050')
+  shade.addColorStop(.88,'#292929')
+  shade.addColorStop(1,'#545454')
+  const channels=Array.from({length:4},(_,line)=>Array.from({length:161},(_,i)=>{
+    const a=i*Math.PI/80
+    const x=Math.cos(a)
+    const z=Math.sin(a)
+    if(line===0)return [x,0,z]
+    if(line===1)return [0,x,z]
+    const y=(line===2?1:-1)*(.32+.49*x*x)
+    const radius=Math.sqrt(1-y*y)
+    return [radius*x,y,radius*z]
+  }))
+  function project(channel,cos,sin){
+    let visible=false
+    channel.forEach(([x,y,z])=>{
+      const u=x*cos+z*sin
+      const depth=z*cos-x*sin
+      const front=.94*depth+.34*y>=0
+      const v=.94*y-.34*depth
+      if(front&&visible)surface.lineTo(u,v)
+      else surface.moveTo(u,v)
+      visible=front
+    })
+  }
+  function drawBall(angle){
+    surface.clearRect(0,0,384,384)
+    surface.save()
+    surface.beginPath()
+    surface.arc(192,192,187,0,2*Math.PI)
+    surface.fillStyle=shade
+    surface.fill()
+    surface.lineWidth=10
+    surface.strokeStyle='#121212'
+    surface.stroke()
+    surface.clip()
+    surface.translate(192,192)
+    surface.scale(187,187)
+    surface.rotate(-.59)
+    surface.beginPath()
+    const cos=Math.cos(angle)
+    const sin=Math.sin(angle)
+    channels.forEach(channel=>project(channel,cos,sin))
+    surface.lineWidth=.046
+    surface.lineJoin='round'
+    surface.stroke()
+    surface.restore()
+  }
+  let angle=.63
+  let frame=0
+  let lastTick=0
+  function spin(now){
+    const speed=spinRate(position,reduced.matches)
+    frame=0
+    if(!speed||document.hidden)return
+    angle+=speed*clamp((now-lastTick)/1000)
+    lastTick=now
+    drawBall(angle)
+    frame=requestAnimationFrame(spin)
+  }
+  function stopSpin(){
+    cancelAnimationFrame(frame)
+    frame=0
+  }
+  function placeBall(state){
+    const holder=state.view==='miss'?rimBall:risingBall
+    if(ball.parentElement!==holder)holder.append(ball)
+    if(position<missed&&angle!==.63){
+      angle=.63
+      drawBall(angle)
+    }
+    if(document.hidden||!spinRate(position,reduced.matches))return stopSpin()
+    if(frame)return
+    lastTick=performance.now()
+    frame=requestAnimationFrame(spin)
+  }
+  drawBall(angle)
+  let audio
+  let bus
+  let position=0
+  let enabled=false
+  function stopOutput(node){
+    if(!node)return
+    node.gain.cancelScheduledValues(audio.currentTime)
+    node.gain.setTargetAtTime(0,audio.currentTime,.014)
+  }
+  function quiet(){
+    stopOutput(bus)
+    bus=null
+    clips.forEach(clip=>{
+      clip.pause()
+      if(clip.currentTime)clip.currentTime=0
+    })
+  }
+  function tone(output,hz,end,duration,gain,delay=0){
+    const start=audio.currentTime+delay
+    const node=audio.createOscillator()
+    const level=audio.createGain()
+    node.frequency.setValueAtTime(hz,start)
+    node.frequency.exponentialRampToValueAtTime(end,start+duration)
+    level.gain.setValueAtTime(.001,start)
+    level.gain.linearRampToValueAtTime(gain,start+.006)
+    level.gain.exponentialRampToValueAtTime(.001,start+duration)
+    node.connect(level).connect(output)
+    node.start(start)
+    node.stop(start+duration)
+  }
+  function rush(output,hz,end,duration,gain,attack,delay=0){
+    const start=audio.currentTime+delay
+    const source=audio.createBufferSource()
+    const buffer=audio.createBuffer(1,Math.ceil(audio.sampleRate*duration),audio.sampleRate)
+    const samples=buffer.getChannelData(0)
+    samples.forEach((_,i)=>{samples[i]=Math.random()*2-1})
+    source.buffer=buffer
+    const filter=audio.createBiquadFilter()
+    filter.type='bandpass'
+    filter.Q.value=.95
+    filter.frequency.setValueAtTime(hz,start)
+    filter.frequency.exponentialRampToValueAtTime(end,start+duration)
+    const level=audio.createGain()
+    level.gain.setValueAtTime(.001,start)
+    level.gain.linearRampToValueAtTime(gain,start+attack)
+    level.gain.exponentialRampToValueAtTime(.001,start+duration)
+    source.connect(filter).connect(level).connect(output)
+    source.start(start)
+  }
+  const hits={
+    iron(output){
+      rush(output,2600,890,.11,.36,.002)
+      tone(output,233,106,.21,.32)
+      tone(output,713,689,.56,.19)
+      tone(output,1219,1197,.36,.094,.009)
+    },
+    catch(output){
+      rush(output,3200,600,.18,.5,.004)
+      tone(output,177,65,.28,.42)
+      tone(output,264,119,.2,.15,.014)
+    }
+  }
+  function hit(kind){
+    quiet()
+    const clip=clips.get(kind)
+    if(clip){
+      clip.play().catch(error=>{
+        if(error.name!=='AbortError')sound.title='原声音效播放失败'
+      })
+      return
+    }
+    bus=audio.createGain()
+    bus.connect(audio.destination)
+    hits[kind](bus)
+  }
+  function listen(previous){
+    if(!enabled||document.hidden||audio.state!=='running')return
+    if(position<previous&&impact(position,previous))quiet()
+    const kind=impact(previous,position)
+    if(kind)hit(kind)
+  }
+  const sampleReaction=createReactions()
+  let cutTimer
+  function showReaction({faces,delay}){
+    clearTimeout(cutTimer)
+    const active=cuts[faces-1]
+    cuts.forEach(cut=>{cut.hidden=cut!==active})
+    if(active)pick('#rise').dataset.panel=active.dataset.panel
+    else delete pick('#rise').dataset.panel
+    if(delay>0)cutTimer=setTimeout(renderCurrent,Math.ceil(delay))
+  }
+  function paint(state){
+    const finish=state.view==='side'
+    scenes.forEach(scene=>{scene.hidden=scene.id!==state.stage})
+    pick('#points').textContent=finish?'70':'68'
+    const scene=pick('#'+state.stage)
+    const reaction=pick('.reaction')
+    const {foreground,...motion}=state.jump
+    reaction.hidden=foreground===0
+    pick('.iron').hidden=foreground===1
+    pick('.glass').hidden=state.grab||state.faces>0
+    Object.entries(motion).forEach(([key,value])=>scene.style.setProperty('--'+key,value))
+    scene.style.setProperty('--grip',reduced.matches?0:state.grip)
+    scene.style.setProperty('--clang',reduced.matches?1:state.clang)
+    scene.style.setProperty('--burst',reduced.matches?Math.round(state.burst):state.burst)
+    scene.style.setProperty('--slam',reduced.matches?1:state.slam)
+    pick('.whoosh').hidden=state.view!=='reach'
+    pick('.hero').setAttribute('aria-hidden',String(state.view==='reach'))
+    pick('.rumble').hidden=!state.rumble
+    pick('.catch').hidden=!state.grab
+    pick('.snap').hidden=!state.snap
+    light.style.opacity=state.light
+    placeBall(state)
+    showReaction(state)
+    track.hidden=finish
+    pick('aside').hidden=!finish
+    bars.forEach((bar,i)=>{bar.style.transform='scaleX('+clamp(position-i)+')'})
+    next.textContent=finish?'再看一次 ↺':'向下滑动 ↓'
+  }
+  function renderCurrent(){
+    const state=sampleReaction(position,performance.now(),reduced.matches||document.hidden)
+    paint(state)
+    return state
+  }
+  function read(){
+    const previous=position
+    position=end*clamp(reader.scrollTop/(reader.scrollHeight-reader.clientHeight))
+    renderCurrent()
+    listen(previous)
+  }
+  async function toggle(){
+    sound.disabled=true
+    try{
+      audio??=new AudioContext()
+      if(enabled){
+        enabled=false
+        quiet()
+        await audio.suspend()
+      }else{
+        await audio.resume()
+        enabled=audio.state==='running'
+      }
+      sound.setAttribute('aria-pressed',String(enabled))
+    }catch{
+      quiet()
+      sound.hidden=true
+    }finally{
+      sound.disabled=false
+    }
+  }
+  function advance(){
+    const destination=nextStop(position,reduced.matches)
+    reader.scrollTo({top:destination*(reader.scrollHeight-reader.clientHeight)/end,
+      behavior:reduced.matches||destination===0?'instant':'smooth'})
+  }
+  function pausePage(){
+    clearTimeout(cutTimer)
+    stopSpin()
+    quiet()
+  }
+  function visibility(){
+    if(document.hidden)pausePage()
+    else read()
+  }
+  reader.addEventListener('scroll',read,{passive:true})
+  window.addEventListener('resize',()=>{
+    reader.scrollTop=position*(reader.scrollHeight-reader.clientHeight)/end
+    read()
+  })
+  sound.addEventListener('click',toggle)
+  next.addEventListener('click',advance)
+  document.addEventListener('visibilitychange',visibility)
+  reduced.addEventListener('change',read)
+  window.addEventListener('pagehide',pausePage)
+  window.addEventListener('pageshow',visibility)
+  read()
+</script>
+</body>
+</html>
