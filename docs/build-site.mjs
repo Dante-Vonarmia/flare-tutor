@@ -16,7 +16,7 @@ files.set('josephus.svg',ring(true))
 files.set('josephus.html',buildJosephus(read('docs/josephus.html')))
 const comic=read('docs/comic.html').replace(/src="([a-z]+\.webp)"/g,(_,name)=>
   'src="data:image/webp;base64,'+readFileSync('docs/'+name).toString('base64')+'"')
-  .replace(/src="(flyby|dunk)\.mp3"/g,(_,name)=>
+  .replace(/src="(flyby|catch|dunk)\.mp3"/g,(_,name)=>
     'src="data:audio/mpeg;base64,'+readFileSync('docs/'+name+'.mp3').toString('base64')+'"')
 files.set('comic.html',comic)
 

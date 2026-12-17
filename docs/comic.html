@@ -85,7 +85,10 @@
   .wind { position:absolute; inset:-35% 0; height:170%; width:100%; opacity:calc(.88 * var(--sweep));
     transform:translateY(calc(-18% + var(--up) * 30%)); pointer-events:none }
   .whoosh { right:8%; top:40%; writing-mode:vertical-rl; transform:skew(-12deg) rotate(-3deg) }
-  #rise .lines { opacity:var(--burst); mask-image:radial-gradient(ellipse 18cqh 21cqh at 50% 15%,transparent 54%,black 84%); transform:scale(calc(1.42 - .42 * var(--burst))) }
+  #rise .lines { opacity:var(--burst); transform:scale(calc(1.42 - .42 * var(--burst)));
+    mask-image:radial-gradient(ellipse 18cqh 21cqh at 50% 15%,transparent 54%,black 84%),
+      radial-gradient(ellipse 21cqh 21cqh at 48% 74%,transparent 85%,black);
+    mask-composite:intersect }
   .rumble { left:5%; top:22%; writing-mode:vertical-rl; font-size:min(15cqw,21cqh); letter-spacing:-.07em;
     transform:skew(7deg) rotate(-13deg) scale(calc(.6 + .4 * var(--burst))); transform-origin:top left }
   .rumble i:last-child { font-size:.48em }
@@ -99,14 +102,9 @@
   .cut::before,.cut figure { clip-path:inherit }
   .cut::before { content:""; background:#090909; transform:translate(calc(.64 * var(--dx)),calc(.64 * var(--dy))) }
   .cut figure { transform:translate(var(--dx),var(--dy)) }
-  #rise[data-panel] .ascent { width:140cqh; top:0; transform:translate(-48%,-33%) }
-  #rise[data-panel] .lines { opacity:.62; transform:none }
-  #rise[data-panel=right] .ascent { left:25% }
-  #rise[data-panel=left] .ascent { left:75% }
-  #rise[data-panel=right] .cut { left:44%; --dx:var(--gutter); clip-path:polygon(19% 0,100% 0,100% 100%,0 100%) }
-  #rise[data-panel=left] .cut { right:44%; --dx:calc(-1 * var(--gutter)); clip-path:polygon(0 0,100% 0,81% 100%,0 100%) }
-  #rise[data-panel=wide] .ascent { top:16%; left:50%; width:96cqh; transform:translateX(-48%) }
-  #rise[data-panel=wide] .cut { bottom:44%; --dy:calc(-1 * var(--gutter)); clip-path:polygon(0 0,100% 0,100% 81%,0 100%) }
+  .cut[data-panel=right] { left:44%; --dx:var(--gutter); clip-path:polygon(19% 0,100% 0,100% 100%,0 100%) }
+  .cut[data-panel=left] { right:44%; --dx:calc(-1 * var(--gutter)); clip-path:polygon(0 0,100% 0,81% 100%,0 100%) }
+  .cut[data-panel=wide] { bottom:44%; --dy:calc(-1 * var(--gutter)); clip-path:polygon(0 0,100% 0,100% 81%,0 100%) }
   .cut img { filter:grayscale(1) contrast(1.29) }
   .akagi { --x:50%; --y:41%; --zoom:max(152%,164cqh) }
   .rukawa { --x:44%; --y:23%; --zoom:max(149%,339cqh) }
@@ -143,10 +141,9 @@
     .side .still { width:116%; --x:47% }
     .bang { writing-mode:horizontal-tb; font-size:17cqw; top:max(1%,calc(50% - 57cqw)); right:4%; transform:rotate(-9deg) skew(-17deg) scale(var(--slam)) }
     .score { bottom:4%; left:34%; font-size:7cqw }
-    #rise[data-panel] .ascent { top:16%; left:50%; width:96cqh; transform:translateX(-48%) }
-    #rise[data-panel] .faces .cut { inset:0 0 44%; --dx:0px; --dy:calc(-1 * var(--gutter));
+    .faces .cut { inset:0 0 44%; --dx:0px; --dy:calc(-1 * var(--gutter));
       clip-path:polygon(0 0,100% 0,100% 81%,0 100%) }
-    #rise[data-panel] .cut:nth-child(even) { clip-path:polygon(0 0,100% 0,100% 100%,0 81%) }
+    .cut:nth-child(even) { clip-path:polygon(0 0,100% 0,100% 100%,0 81%) }
     .akagi { --y:40% }
     .sideline { --x:59%; --y:74% }
     .haruko { --zoom:350cqh }
@@ -216,13 +213,24 @@
                 M508 162 Q529 151 572 162 L588 175 L570 280 L508 285 L498 268 Z M529 178 L521 260 L568 261 L575 181 Z
                 M607 166 L633 170 L625 218 L660 173 L685 185 L649 224 L698 300 L665 302 L625 239 L630 291 L599 286 Z
                 M700 201 L731 216 L726 288 Q745 313 761 298 L752 224 L780 235 L784 318 Q774 361 717 327 L709 309 Z"/>
-              <path id="ten" d="M429 280 Q448 273 441 293 L434 346 Q446 366 431 369 L411 372 Q404 368 414 345 L418 315 Q407 308 429 280 Z M465 287 Q470 270 490 274 L504 275 Q516 279 512 304 L510 346 Q506 363 491 362 L472 363 Q458 357 461 333 Z M484 295 L494 294 493 336 482 337Z"/>
+              <path id="ten" d="M429 280 Q448 273 441 293 L434 346 Q446 366 431 369 L411 372 Q404 368 414 345 L418 315 Q407 308 429 280 Z M465 287 Q470 270 490 274 L504 275 Q516 279 512 304 L510 346 Q506 363 491 362 L472 363 Q458 357 461 333 Z M483 298 Q484 292 492 294 Q496 295 495 301 L493 333 Q492 339 484 338 Q480 338 481 332 Z"/>
+              <g id="markings">
+                <use href="#shohoku"/>
+                <use href="#ten"/>
+              </g>
+              <filter id="halo" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="edge"/>
+                <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="soft"/>
+                <feGaussianBlur in="SourceGraphic" stdDeviation="25" result="outer"/>
+                <feMerge>
+                  <feMergeNode in="outer"/>
+                  <feMergeNode in="soft"/>
+                  <feMergeNode in="edge"/>
+                </feMerge>
+              </filter>
             </defs>
-            <g style="filter:drop-shadow(0 0 4px #00eaff) drop-shadow(0 0 9px #00bfff) drop-shadow(0 0 32px #006fff)">
-              <use href="#shohoku"/>
-              <use href="#ten"/>
-            </g>
-            <path fill="#32537b" d="M484 295 494 294 493 336 482 337Z"/>
+            <use href="#markings" fill="#36baff" filter="url(#halo)"/>
+            <use href="#markings" fill="#fff"/>
           </svg>
       </figure>
       <figure class="loose" aria-label="指先に迫るボール"></figure>
@@ -263,6 +271,7 @@
 </div>
 </main>
 <audio id="flyby" preload="auto" src="flyby.mp3"></audio>
+<audio id="catch" preload="auto" src="catch.mp3"></audio>
 <audio id="dunk" preload="auto" src="dunk.mp3"></audio>
 <script id="sequence">
   const clamp=value=>Math.max(0,Math.min(1,value))
@@ -273,6 +282,7 @@
   const scored=7.68
   const cutStarts=[5.1,5.6,6.1,6.6,7.1]
   const cutTimes=[0,155,345,480,650]
+  const stareHold=400
   function faceAt(progress,reduceMotion,elapsed=Infinity){
     if(progress<cutStarts[0]||progress>=scored)return 0
     if(reduceMotion)return cutStarts.findLastIndex(start=>progress>=start)+1
@@ -281,16 +291,22 @@
   function createReactions(){
     let armed=true
     let started=null
+    let finishAt=null
     return (progress,now,reduceMotion=false)=>{
       if(progress<=5.02)armed=true
       const inside=progress>=cutStarts[0]&&progress<scored
-      if(!inside||reduceMotion)started=null
-      else if(armed)started=now
+      if(!inside||reduceMotion){
+        started=null
+        finishAt=null
+      }else if(armed)started=now
       if(progress>=cutStarts[0])armed=false
       const elapsed=started===null?Infinity:now-started
       const state=stateAt(progress,reduceMotion,elapsed)
-      const delay=state.faces&&state.faces<cutTimes.length&&!reduceMotion?cutTimes[state.faces]-elapsed:0
-      return {...state,delay}
+      if(started===null)return {...state,delay:0,autoDunk:false}
+      // Start the hold when the eyes actually appear, even after a delayed frame.
+      if(state.faces===cutTimes.length)finishAt??=now+stareHold
+      const delay=finishAt===null?cutTimes[state.faces]-elapsed:Math.max(0,finishAt-now)
+      return {...state,delay,autoDunk:finishAt!==null&&now>=finishAt}
     }
   }
   function spinRate(progress,reduceMotion=false){
@@ -332,7 +348,7 @@
     return {
       view,stage,jump,
       clang:1+.32*clamp((1-progress)/.36),
-      light:clamp((progress-3.45)/.47),
+      light:clamp((progress-2.85)/.8),
       burst:clamp((progress-3.38)/.54)*clamp((caught-progress)/.44),
       slam:1+.24*clamp((end-progress)/(end-scored)),
       faces,
@@ -346,7 +362,6 @@
     if(from<scored&&to>=scored)return 'rim'
     if(from<caught&&to>=caught)return 'catch'
     if(from<takeoff&&to>=takeoff)return 'flyby'
-    if(from<missed&&to>=missed)return 'iron'
     return null
   }
 </script>
@@ -360,7 +375,7 @@
   const track=pick('#track')
   const cuts=Array.from(document.querySelectorAll('.cut'))
   const scenes=Array.from(document.querySelectorAll('.scene'))
-  const clips=new Map([['flyby',pick('#flyby')],['rim',pick('#dunk')]])
+  const clips=new Map([['flyby',pick('#flyby')],['catch',pick('#catch')],['rim',pick('#dunk')]])
   // Tapered pen strokes, fixed on the paper when scrolling back.
   function ink(svg){
     const path=document.createElementNS(svg.namespaceURI,'path')
@@ -494,84 +509,28 @@
     frame=requestAnimationFrame(spin)
   }
   drawBall(angle)
-  let audio
-  let bus
   let position=0
   let enabled=false
-  function stopOutput(node){
-    if(!node)return
-    node.gain.cancelScheduledValues(audio.currentTime)
-    node.gain.setTargetAtTime(0,audio.currentTime,.014)
-  }
-  function quiet(){
-    stopOutput(bus)
-    bus=null
-    clips.forEach(clip=>{
+  function quiet(except){
+    clips.forEach((clip,kind)=>{
+      if(kind===except)return
       clip.pause()
       if(clip.currentTime)clip.currentTime=0
     })
   }
-  function tone(output,hz,end,duration,gain,delay=0){
-    const start=audio.currentTime+delay
-    const node=audio.createOscillator()
-    const level=audio.createGain()
-    node.frequency.setValueAtTime(hz,start)
-    node.frequency.exponentialRampToValueAtTime(end,start+duration)
-    level.gain.setValueAtTime(.001,start)
-    level.gain.linearRampToValueAtTime(gain,start+.006)
-    level.gain.exponentialRampToValueAtTime(.001,start+duration)
-    node.connect(level).connect(output)
-    node.start(start)
-    node.stop(start+duration)
-  }
-  function rush(output,hz,end,duration,gain,attack,delay=0){
-    const start=audio.currentTime+delay
-    const source=audio.createBufferSource()
-    const buffer=audio.createBuffer(1,Math.ceil(audio.sampleRate*duration),audio.sampleRate)
-    const samples=buffer.getChannelData(0)
-    samples.forEach((_,i)=>{samples[i]=Math.random()*2-1})
-    source.buffer=buffer
-    const filter=audio.createBiquadFilter()
-    filter.type='bandpass'
-    filter.Q.value=.95
-    filter.frequency.setValueAtTime(hz,start)
-    filter.frequency.exponentialRampToValueAtTime(end,start+duration)
-    const level=audio.createGain()
-    level.gain.setValueAtTime(.001,start)
-    level.gain.linearRampToValueAtTime(gain,start+attack)
-    level.gain.exponentialRampToValueAtTime(.001,start+duration)
-    source.connect(filter).connect(level).connect(output)
-    source.start(start)
-  }
-  const hits={
-    iron(output){
-      rush(output,2600,890,.11,.36,.002)
-      tone(output,233,106,.21,.32)
-      tone(output,713,689,.56,.19)
-      tone(output,1219,1197,.36,.094,.009)
-    },
-    catch(output){
-      rush(output,3200,600,.18,.5,.004)
-      tone(output,177,65,.28,.42)
-      tone(output,264,119,.2,.15,.014)
-    }
-  }
   function hit(kind){
-    quiet()
-    const clip=clips.get(kind)
-    if(clip){
-      clip.play().catch(error=>{
-        if(error.name!=='AbortError')sound.title='原声音效播放失败'
-      })
-      return
-    }
-    bus=audio.createGain()
-    bus.connect(audio.destination)
-    hits[kind](bus)
+    quiet(kind==='catch'?'flyby':null)
+    clips.get(kind).play().catch(error=>{
+      if(error.name!=='AbortError')sound.title='原声音效播放失败'
+    })
   }
   function listen(previous){
-    if(!enabled||document.hidden||audio.state!=='running')return
-    if(position<previous&&impact(position,previous))quiet()
+    if(!enabled||document.hidden)return
+    if(position<previous){
+      const crossed=impact(position,previous)
+      if(crossed)quiet(position>=takeoff?'flyby':null)
+      return
+    }
     const kind=impact(previous,position)
     if(kind)hit(kind)
   }
@@ -581,9 +540,7 @@
     clearTimeout(cutTimer)
     const active=cuts[faces-1]
     cuts.forEach(cut=>{cut.hidden=cut!==active})
-    if(active)pick('#rise').dataset.panel=active.dataset.panel
-    else delete pick('#rise').dataset.panel
-    if(delay>0)cutTimer=setTimeout(renderCurrent,Math.ceil(delay))
+    if(delay>0)cutTimer=setTimeout(read,Math.ceil(delay))
   }
   function paint(state){
     const finish=state.view==='side'
@@ -615,8 +572,11 @@
   }
   function renderCurrent(){
     const state=sampleReaction(position,performance.now(),reduced.matches||document.hidden)
+    if(state.autoDunk){
+      reader.scrollTo({top:reader.scrollHeight,behavior:'instant'})
+      return
+    }
     paint(state)
-    return state
   }
   function read(){
     const previous=position
@@ -624,25 +584,10 @@
     renderCurrent()
     listen(previous)
   }
-  async function toggle(){
-    sound.disabled=true
-    try{
-      audio??=new AudioContext()
-      if(enabled){
-        enabled=false
-        quiet()
-        await audio.suspend()
-      }else{
-        await audio.resume()
-        enabled=audio.state==='running'
-      }
-      sound.setAttribute('aria-pressed',String(enabled))
-    }catch{
-      quiet()
-      sound.hidden=true
-    }finally{
-      sound.disabled=false
-    }
+  function toggle(){
+    enabled=!enabled
+    if(!enabled)quiet()
+    sound.setAttribute('aria-pressed',String(enabled))
   }
   function advance(){
     const destination=nextStop(position,reduced.matches)
